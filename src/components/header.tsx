@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Menu, X, ArrowRight, ChevronDown, Instagram,Linkedin } from 'lucide-react';
+import { Menu, X, ArrowRight, Code, Brush, BarChart, Megaphone, Palette, Gem, LucideIcon } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
@@ -11,21 +11,50 @@ import {
   SheetClose
 } from "@/components/ui/sheet";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu"
+import React from 'react';
+import { cn } from '@/lib/utils';
+import { OrigameIcon } from './icons';
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const services = [
-    { title: 'UX/UI Design', href: '/services/ux-ui-design' },
-    { title: 'Web Development', href: '/services/web-development' },
-    { title: 'Digital Marketing', href: '/services/digital-marketing' },
-    { title: 'Branding & Identity', href: '/services/branding-identity' },
-  ];
+  const services: { title: string; href: string; description: string, icon: LucideIcon }[] = [
+    {
+      title: 'UX/UI Design',
+      href: '/services/ux-ui-design',
+      description:
+        'Crafting intuitive and beautiful user interfaces for seamless digital experiences.',
+      icon: Palette
+    },
+    {
+      title: 'Web Development',
+      href: '/services/web-development',
+      description:
+        'Building robust, high-performance websites and applications with modern technologies.',
+        icon: Code
+    },
+    {
+      title: 'Digital Marketing',
+      href: '/services/digital-marketing',
+      description:
+        'Driving growth and engagement through data-driven marketing strategies.',
+        icon: Megaphone
+    },
+    {
+      title: 'Branding & Identity',
+      href: '/services/branding-identity',
+      description: 'Creating memorable brand identities that resonate with your target audience.',
+      icon: Gem
+    },
+  ]
 
   const navLinks = [
     { title: 'Home', href: '/' },
@@ -45,24 +74,43 @@ export default function Header() {
             </Link>
           </div>
           
-          <nav className="hidden md:flex items-center gap-6">
-            <Link href="/" className="text-sm font-medium transition-colors hover:text-primary">Home</Link>
-            <Link href="/#about" className="text-sm font-medium transition-colors hover:text-primary">About</Link>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="text-sm font-medium transition-colors hover:text-primary p-0 h-auto">
-                  Services <ChevronDown className="w-4 h-4 ml-1" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                {services.map((service) => (
-                  <DropdownMenuItem key={service.title} asChild>
-                    <Link href={service.href}>{service.title}</Link>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <Link href="/contact" className="text-sm font-medium transition-colors hover:text-primary">Contact</Link>
+          <nav className="hidden md:flex items-center gap-2">
+            <Link href="/" legacyBehavior passHref>
+                <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                Home
+                </NavigationMenuLink>
+            </Link>
+            <Link href="/#about" legacyBehavior passHref>
+                <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                About
+                </NavigationMenuLink>
+            </Link>
+            <NavigationMenu>
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger>Services</NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
+                      {services.map((component) => (
+                        <ListItem
+                          key={component.title}
+                          title={component.title}
+                          href={component.href}
+                          icon={component.icon}
+                        >
+                          {component.description}
+                        </ListItem>
+                      ))}
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+            <Link href="/contact" legacyBehavior passHref>
+                <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                    Contact
+                </NavigationMenuLink>
+            </Link>
           </nav>
 
           <div className="flex items-center gap-4">
@@ -109,8 +157,8 @@ export default function Header() {
                 </div>
                  <div className="flex justify-around items-center p-4 border-t border-primary-foreground/20">
                     <Link href="#" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><X className="w-8 h-8"/></Link>
-                    <Link href="#" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Instagram className="w-8 h-8"/></Link>
-                    <Link href="#" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Linkedin className="w-8 h-8"/></Link>
+                    <Link href="#" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Megaphone className="w-8 h-8"/></Link>
+                    <Link href="#" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Code className="w-8 h-8"/></Link>
                 </div>
               </SheetContent>
             </Sheet>
@@ -120,3 +168,32 @@ export default function Header() {
     </header>
   );
 }
+
+const ListItem = React.forwardRef<
+  React.ElementRef<"a">,
+  React.ComponentPropsWithoutRef<"a"> & { icon: LucideIcon }
+>(({ className, title, children, icon: Icon, ...props }, ref) => {
+  return (
+    <li>
+      <NavigationMenuLink asChild>
+        <a
+          ref={ref}
+          className={cn(
+            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
+            className
+          )}
+          {...props}
+        >
+          <div className="flex items-center gap-2">
+            <Icon className="h-5 w-5 text-primary" />
+            <div className="text-sm font-medium leading-none">{title}</div>
+          </div>
+          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+            {children}
+          </p>
+        </a>
+      </NavigationMenuLink>
+    </li>
+  )
+})
+ListItem.displayName = "ListItem"
