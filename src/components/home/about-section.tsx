@@ -1,21 +1,38 @@
+
 "use client"
 
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
+import { Card, CardContent } from '@/components/ui/card';
 
 export default function AboutSection() {
     return (
         <section id="about" className="animated-section py-20 md:py-32">
           <div className="container">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
-              <div className="section-content">
-                <Image src="https://placehold.co/600x600.png" alt="Abstract Origami Art" data-ai-hint="origami paper" width={600} height={600} className="rounded-lg shadow-2xl w-full h-auto" />
-              </div>
-              <div className="text-center md:text-left">
-                <h2 className="section-title text-3xl md:text-4xl font-bold tracking-tight">Folding Vision into Reality</h2>
+            <div className="text-center max-w-3xl mx-auto">
+                <h2 className="section-title text-3xl md:text-5xl font-bold tracking-tight">Folding Vision into Reality</h2>
                 <p className="section-content mt-6 text-muted-foreground leading-relaxed">We believe that great design is like origami. It starts with a simple sheet of potential, and with precision, creativity, and care, it's folded into something beautiful, functional, and inspiring. Our mission is to apply this philosophy to the digital world, creating web experiences that are not only visually stunning but also intuitive and effective.</p>
-                <Button variant="outline" className="section-content mt-8">Learn More</Button>
-              </div>
+            </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
+                <Card className="section-content relative group overflow-hidden rounded-lg">
+                    <Image src="https://placehold.co/600x800.png" alt="Creative Potential" data-ai-hint="abstract art" width={600} height={800} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <CardContent className="absolute inset-0 bg-black/40 flex flex-col justify-end p-6">
+                        <h3 className="text-2xl font-bold text-white">Potential</h3>
+                        <p className="text-white/80 mt-2">Every project starts as a blank canvas, full of opportunities waiting to be explored.</p>
+                    </CardContent>
+                </Card>
+                 <Card className="section-content relative group overflow-hidden rounded-lg">
+                    <Image src="https://placehold.co/600x800.png" alt="Design Process" data-ai-hint="design process" width={600} height={800} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <CardContent className="absolute inset-0 bg-black/40 flex flex-col justify-end p-6">
+                        <h3 className="text-2xl font-bold text-white">Precision</h3>
+                        <p className="text-white/80 mt-2">We meticulously craft each element to ensure a flawless and impactful result.</p>
+                    </CardContent>
+                </Card>
+                 <Card className="section-content bg-foreground text-background rounded-lg flex flex-col items-center justify-center p-6 text-center min-h-[400px]">
+                    <h3 className="text-2xl font-bold">What's Your Vision?</h3>
+                    <p className="mt-2 mb-6">Let us help you bring your ideas to life.</p>
+                    <Button variant="secondary" className="bg-background text-foreground hover:bg-background/90">Get in Touch</Button>
+                </Card>
             </div>
           </div>
         </section>
