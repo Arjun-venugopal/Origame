@@ -1,0 +1,23 @@
+
+import ServiceDetailPage from '@/components/service-detail-page';
+import {OrigameIcon} from '@/components/icons';
+
+const webDevService = {
+  title: 'Web Development',
+  icon: OrigameIcon,
+  description: 'We build high-performance, scalable, and secure web applications tailored to your business needs, using the latest technologies and best practices.',
+  image: 'https://placehold.co/600x400.png',
+  imageHint: 'coding screen',
+  features: [
+    'Custom Website and Web App Development',
+    'E-commerce Solutions',
+    'Content Management Systems (CMS)',
+    'Responsive and Mobile-First Design',
+    'Performance Optimization',
+    'Ongoing Maintenance and Support',
+  ],
+};
+
+export default function WebDevelopmentPage() {
+  return <ServiceDetailPage service={webDevService} />;
+}
