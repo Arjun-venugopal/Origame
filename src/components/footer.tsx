@@ -33,7 +33,7 @@ export default function Footer() {
             <nav className="flex gap-6">
               <Link href="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">Home</Link>
               <Link href="#about" className="text-sm text-muted-foreground hover:text-primary transition-colors">About</Link>
-              <Link href="/services" className="text-sm text-muted-foreground hover:text-primary transition-colors">Service</Link>
+              <Link href="#services" className="text-sm text-muted-foreground hover:text-primary transition-colors">Service</Link>
               <Link href="#contact" className="text-sm text-muted-foreground hover:text-primary transition-colors">Contact</Link>
             </nav>
           </div>
@@ -57,3 +57,5 @@ export default function Footer() {
     </footer>
   );
 }
+
+    

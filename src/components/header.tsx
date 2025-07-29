@@ -27,7 +27,7 @@ export default function Header() {
   const navLinks = [
     { name: 'Home', href: '/', number: '01' },
     { name: 'About', href: '#about', number: '02' },
-    { name: 'Services', href: '/services', number: '03' },
+    { name: 'Services', href: '#services', number: '03' },
   ];
 
   const socialLinks = [
@@ -111,3 +111,5 @@ export default function Header() {
     </header>
   );
 }
+
+    
