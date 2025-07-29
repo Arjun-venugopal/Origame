@@ -31,10 +31,10 @@ export default function Footer() {
           <div className="relative flex md:justify-end items-center">
             <AsteriskIcon className="absolute right-0 top-1/2 -translate-y-1/2 w-24 h-24 text-border opacity-50 -z-10" />
             <nav className="flex gap-6">
-              <Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">Home</Link>
-              <Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">About</Link>
-              <Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">Service</Link>
-              <Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">Contact</Link>
+              <Link href="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">Home</Link>
+              <Link href="#about" className="text-sm text-muted-foreground hover:text-primary transition-colors">About</Link>
+              <Link href="/services" className="text-sm text-muted-foreground hover:text-primary transition-colors">Service</Link>
+              <Link href="#contact" className="text-sm text-muted-foreground hover:text-primary transition-colors">Contact</Link>
             </nav>
           </div>
         </div>
