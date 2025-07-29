@@ -66,7 +66,7 @@ export default function Header() {
 
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm shadow-sm border-b border-border/20">
       <div className="container">
         <div className="flex justify-between items-center h-24">
           <div className="flex items-center gap-4">
@@ -79,14 +79,14 @@ export default function Header() {
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
-                  <Link href="/" legacyBehavior passHref>
+                  <Link href="/" passHref legacyBehavior>
                     <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                       Home
                     </NavigationMenuLink>
                   </Link>
                 </NavigationMenuItem>
                 <NavigationMenuItem>
-                  <Link href="/#about" legacyBehavior passHref>
+                  <Link href="/#about" passHref legacyBehavior>
                     <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                       About
                     </NavigationMenuLink>
@@ -110,7 +110,7 @@ export default function Header() {
                   </NavigationMenuContent>
                 </NavigationMenuItem>
                 <NavigationMenuItem>
-                  <Link href="/contact" legacyBehavior passHref>
+                  <Link href="/contact" passHref legacyBehavior>
                     <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                       Contact
                     </NavigationMenuLink>
@@ -163,9 +163,9 @@ export default function Header() {
                   </nav>
                 </div>
                  <div className="flex justify-around items-center p-4 border-t border-primary-foreground/20">
-                    <Link href="#" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><X className="w-8 h-8"/></Link>
-                    <Link href="#" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Megaphone className="w-8 h-8"/></Link>
-                    <Link href="#" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Code className="w-8 h-8"/></Link>
+                    <Link href="#" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Gem className="w-6 h-6"/></Link>
+                    <Link href="#" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Megaphone className="w-6 h-6"/></Link>
+                    <Link href="#" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Code className="w-6 h-6"/></Link>
                 </div>
               </SheetContent>
             </Sheet>
@@ -204,3 +204,4 @@ const ListItem = React.forwardRef<
   )
 })
 ListItem.displayName = "ListItem"
+
