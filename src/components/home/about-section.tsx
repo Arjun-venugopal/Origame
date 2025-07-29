@@ -15,14 +15,14 @@ export default function AboutSection() {
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
                 <Card className="section-content relative group overflow-hidden rounded-lg">
-                    <Image src="https://placehold.co/600x800.png" alt="Creative Potential" data-ai-hint="abstract art" width={600} height={800} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <Image src="https://placehold.co/500x500.png" alt="Creative Potential" data-ai-hint="abstract art" width={500} height={500} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     <CardContent className="absolute inset-0 bg-black/40 flex flex-col justify-end p-6">
                         <h3 className="text-2xl font-bold text-white">Potential</h3>
                         <p className="text-white/80 mt-2">Every project starts as a blank canvas, full of opportunities waiting to be explored.</p>
                     </CardContent>
                 </Card>
                  <Card className="section-content relative group overflow-hidden rounded-lg">
-                    <Image src="https://placehold.co/600x800.png" alt="Design Process" data-ai-hint="design process" width={600} height={800} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <Image src="https://placehold.co/600x800.png" alt="Design Process" data-ai-hint="design process" width={500} height={500} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     <CardContent className="absolute inset-0 bg-black/40 flex flex-col justify-end p-6">
                         <h3 className="text-2xl font-bold text-white">Precision</h3>
                         <p className="text-white/80 mt-2">We meticulously craft each element to ensure a flawless and impactful result.</p>
