@@ -14,11 +14,11 @@ const OrigamiBirdIcon = () => (
       className="w-32 h-32"
     >
       <g id="origami-bird" style={{ transformOrigin: '50% 50%' }}>
-        <path id="bird-wing-blue" fill="#4285F4" d="M102.5,73.5 L46,55.5 L102.5,108.5 L102.5,73.5 Z"/>
-        <path id="bird-body-black" fill="#000000" d="M102.5,108.5 L46,55.5 L100.5,152.5 L102.5,108.5 Z"/>
-        <g id="bird-outline" stroke="#000000" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <path id="outline-main" d="M102.5,108.5 L46,55.5 L2,80 L49,99 L43,109 L100.5,152.5 L182,73 L102.5,108.5 L102.5,73.5 L46,55.5"/>
-          <path id="outline-head" d="M2,80 L24,72 L49,99"/>
+        <path id="bird-wing-blue" fill="#4A77E8" d="m 102.5,73.5 -56.5,-18 56.5,53.5 z" />
+        <path id="bird-body-black" fill="#18181B" d="m 102.5,108.5 -56.5,-53 L 100.5,152.5 Z" />
+        <g id="bird-outline" stroke="white" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path id="outline-main" d="m 102.5,108.5 -56.5,-53 L 2,80 49,99 43,109 100.5,152.5 182,73 102.5,108.5 V 73.5 l -56.5,-18" />
+            <path id="outline-head" d="M 2,80 24,72 49,99" />
         </g>
       </g>
     </svg>
