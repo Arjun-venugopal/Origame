@@ -8,14 +8,14 @@ import Image from 'next/image';
 export default function AboutSection() {
     return (
         <section id="about" className="animated-section py-20 md:py-32 bg-background">
-          <div className="container">
-            <div className="text-left max-w-4xl mx-auto">
-              <p className="section-title text-sm text-muted-foreground mb-4">/ About</p>
-              <h2 className="section-title text-3xl md:text-5xl font-bold tracking-tight leading-tight">
-                Our technology analyzes subtle facial cues, emotional patterns, and visual energy signatures from your photo to generate a personalized aura reading just for you.
+          <div className="container"> 
+            <p className="section-title text-sm text-muted-foreground mb-4">/ About</p>
+            <div className="text-left max-w-4xl mx-auto md:ml-[200] xl:ml-[600]">
+              <h2 className="section-title text-2xl md:text-3xl xl:text-5xl font-bold tracking-tight leading-tight">
+                   Folding Vision into Reality.
               </h2>
               <p className="section-content mt-6 text-muted-foreground max-w-3xl">
-                Think of it as a mirror for your inner world—revealing the colors, moods, and energy you project into the universe. Whether you're here for self-discovery, spiritual curiosity, or just for fun, our mission is simple: to help you see yourself in a whole new light.
+                    We believe that great design is like origami. It starts with a simple sheet of potential—blank, unassuming, and full of promise. With precision, creativity, and care, that sheet is folded, layer by layer, into something beautiful, functional, and inspiring. At the heart of this process is intention: every crease, every angle, every detail is purposeful.
               </p>
             </div>
 
@@ -58,11 +58,11 @@ export default function AboutSection() {
               </div>
 
               {/* Card 3: Upload */}
-              <div className="section-content relative rounded-lg overflow-hidden h-96 bg-black text-white p-6 flex flex-col justify-center items-center text-center">
+              <div className="section-content relative rounded-lg overflow-hidden h-96 bg-black text-white p-6 flex flex-col justify-center  text-center">
                  <div className="space-y-4">
                     <h3 className="font-semibold text-lg">What energy are you radiating today?</h3>
                     <Button variant="secondary" className="bg-white text-black hover:bg-white/90">
-                        <Upload className="mr-2" /> Upload photo
+                         
                     </Button>
                  </div>
               </div>
