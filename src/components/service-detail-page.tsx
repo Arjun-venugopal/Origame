@@ -29,10 +29,10 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
       <main>
         <section className="pt-32 pb-16 md:pt-48 md:pb-24 bg-secondary">
           <div className="container">
-            <div className="grid md:grid-cols-2 gap-8 items-center">
-              <div>
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+            <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+              <div className="text-center md:text-left">
+                <div className="flex items-center justify-center md:justify-start gap-4 mb-4">
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
                     <Icon className="w-6 h-6" />
                   </div>
                   <h1 className="text-3xl md:text-4xl font-bold tracking-tight">{title}</h1>
@@ -42,8 +42,8 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
                   <Button size="lg" className="mt-8">Get Started</Button>
                 </Link>
               </div>
-              <div>
-                <Image src={image} alt={title} data-ai-hint={imageHint} width={600} height={400} className="rounded-lg shadow-2xl w-full" />
+              <div className="order-first md:order-last">
+                <Image src={image} alt={title} data-ai-hint={imageHint} width={600} height={400} className="rounded-lg shadow-2xl w-full h-auto" />
               </div>
             </div>
           </div>
@@ -72,8 +72,8 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
 
          <section className="py-20 md:py-32 bg-secondary">
           <div className="container">
-            <div className="bg-primary rounded-lg shadow-2xl p-12 text-center text-primary-foreground">
-              <h2 className="text-3xl font-bold">Ready to elevate your project?</h2>
+            <div className="bg-primary rounded-lg shadow-2xl p-8 sm:p-12 text-center text-primary-foreground">
+              <h2 className="text-2xl sm:text-3xl font-bold">Ready to elevate your project?</h2>
               <p className="mt-4 max-w-2xl mx-auto">Let's discuss how our {title} service can help you achieve your goals.</p>
               <Link href="/#contact">
                 <Button variant="secondary" size="lg" className="mt-8 bg-primary-foreground text-primary hover:bg-primary-foreground/90">

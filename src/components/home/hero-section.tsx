@@ -9,13 +9,13 @@ export default function HeroSection() {
     return (
         <section id="home" className="hero-section relative pt-32 pb-16 md:pt-48 md:pb-24 bg-background">
           <div className="container">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div className="max-w-xl">
-                <h1 className="hero-title text-5xl md:text-7xl font-bold tracking-tighter text-foreground leading-tight">
-                    Crafting your fantasies with a twist of <span className="inline-flex items-center"><AsteriskIcon className="w-12 h-12 text-primary mx-2" /> creativity</span>
+            <div className="grid lg:grid-cols-2 gap-12 items-center text-center lg:text-left">
+              <div className="max-w-xl mx-auto lg:mx-0">
+                <h1 className="hero-title text-4xl sm:text-5xl md:text-7xl font-bold tracking-tighter text-foreground leading-tight">
+                    Crafting your fantasies with a twist of <span className="inline-flex items-center"><AsteriskIcon className="w-8 h-8 md:w-12 md:h-12 text-primary mx-2" /> creativity</span>
                 </h1>
               </div>
-              <div className="flex flex-col items-start gap-8">
+              <div className="flex flex-col items-center lg:items-start gap-8">
                 <p className="hero-subtitle text-lg text-muted-foreground max-w-md">
                     We are more than just a design studio—we are a creative powerhouse dedicated to transforming ideas into stunning visuals and immersive experiences.
                 </p>
@@ -26,14 +26,14 @@ export default function HeroSection() {
                 </div>
               </div>
             </div>
-             <div className="mt-24">
+             <div className="mt-16 md:mt-24">
                  <Image 
                     src="https://placehold.co/1200x600.png" 
                     alt="Team working together"
                     data-ai-hint="teamwork office"
                     width={1200}
                     height={600}
-                    className="rounded-2xl shadow-2xl w-full"
+                    className="rounded-2xl shadow-2xl w-full h-auto"
                  />
               </div>
           </div>

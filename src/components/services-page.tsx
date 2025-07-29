@@ -4,8 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
-import { ArrowRight, Code, Layers, Smartphone, PenTool, ThumbsUp, Users, Brush } from 'lucide-react';
-import { OrigameIcon } from '@/components/icons';
+import { ArrowRight, Code, Users, ThumbsUp, Brush } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -58,17 +57,17 @@ export default function ServicesPage() {
                 <div className="grid md:grid-cols-2 gap-8">
                   {services.map((service, index) => (
                     <Card key={index} className="bg-card border-border/50 hover:border-primary/50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 rounded-2xl overflow-hidden">
-                      <Link href={service.href}>
-                        <CardContent className="p-6 grid md:grid-cols-2 gap-6 items-center">
-                          <div className="flex flex-col gap-4 justify-between h-full">
+                      <Link href={service.href} className="block h-full">
+                        <CardContent className="p-6 grid sm:grid-cols-2 gap-6 items-center h-full">
+                          <div className="flex flex-col gap-4 justify-between h-full text-center sm:text-left items-center sm:items-start">
                             <div>
-                              <div className="mb-4">
+                              <div className="mb-4 flex justify-center sm:justify-start">
                                 <service.icon className="w-8 h-8 text-primary" />
                               </div>
                               <h3 className="font-bold text-xl mb-2">{service.title}</h3>
                               <p className="text-muted-foreground text-sm mb-4">{service.description}</p>
                             </div>
-                            <Button variant="outline" size="icon" className="rounded-full w-10 h-10">
+                            <Button variant="outline" size="icon" className="rounded-full w-10 h-10 mt-auto">
                               <ArrowRight className="w-4 h-4" />
                             </Button>
                           </div>

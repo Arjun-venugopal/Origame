@@ -31,16 +31,16 @@ import {
         <section id="faq" className="animated-section py-20 md:py-32 bg-secondary">
             <div className="container">
                 <div className="grid md:grid-cols-3 gap-12">
-                    <div className="md:col-span-1">
+                    <div className="md:col-span-1 text-center md:text-left">
                         <h2 className="section-title text-3xl md:text-4xl font-bold tracking-tight">Frequently Asked Questions</h2>
                         <p className="section-content mt-4 text-muted-foreground">Find answers to common questions about our services and process.</p>
                     </div>
                     <div className="md:col-span-2">
                         <Accordion type="single" collapsible className="w-full space-y-4">
                             {faqs.map((faq, index) => (
-                                <AccordionItem key={index} value={`item-${index + 1}`} className="section-content bg-background border-border/50 rounded-xl px-6 transition-all hover:border-primary/50">
-                                    <AccordionTrigger className="text-left text-lg font-semibold hover:no-underline">{faq.question}</AccordionTrigger>
-                                    <AccordionContent className="text-muted-foreground pt-2 pb-4">
+                                <AccordionItem key={index} value={`item-${index + 1}`} className="section-content bg-background border-border/50 rounded-xl px-4 sm:px-6 transition-all hover:border-primary/50">
+                                    <AccordionTrigger className="text-left text-base sm:text-lg font-semibold hover:no-underline">{faq.question}</AccordionTrigger>
+                                    <AccordionContent className="text-muted-foreground pt-2 pb-4 text-sm sm:text-base">
                                         {faq.answer}
                                     </AccordionContent>
                                 </AccordionItem>

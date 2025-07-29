@@ -8,12 +8,12 @@ export default function Footer() {
       <div className="container">
         
         {/* CTA Section */}
-        <div className="grid md:grid-cols-2 gap-8 items-center mb-12 py-16">
-          <div>
+        <div className="grid md:grid-cols-2 gap-8 items-center py-12 md:py-16">
+          <div className="text-center md:text-left">
             <h2 className="text-3xl font-bold tracking-tight">Interested in working together?</h2>
             <p className="text-muted-foreground mt-2">We're excited to hear about your vision and explore how we can bring it to life together.</p>
           </div>
-          <div className="flex md:justify-end">
+          <div className="flex justify-center md:justify-end">
             <Button size="lg" className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg">
               Let's Work Together
             </Button>
@@ -23,14 +23,14 @@ export default function Footer() {
         <hr className="border-border" />
 
         {/* Contact and Nav Section */}
-        <div className="grid md:grid-cols-2 gap-8 items-center my-8">
+        <div className="grid md:grid-cols-2 gap-8 items-center my-8 text-center md:text-left">
           <div>
             <p className="font-semibold">Email Us</p>
             <a href="mailto:example@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">example@gmail.com</a>
           </div>
-          <div className="relative flex md:justify-end items-center">
-            <AsteriskIcon className="absolute right-0 top-1/2 -translate-y-1/2 w-24 h-24 text-border opacity-50 -z-10" />
-            <nav className="flex gap-6">
+          <div className="relative flex justify-center md:justify-end items-center">
+            <AsteriskIcon className="absolute right-0 top-1/2 -translate-y-1/2 w-24 h-24 text-border opacity-50 -z-10 hidden md:block" />
+            <nav className="flex flex-wrap justify-center gap-4 md:gap-6">
               <Link href="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">Home</Link>
               <Link href="#about" className="text-sm text-muted-foreground hover:text-primary transition-colors">About</Link>
               <Link href="#services" className="text-sm text-muted-foreground hover:text-primary transition-colors">Service</Link>
@@ -43,7 +43,7 @@ export default function Footer() {
 
         {/* Branding Section */}
         <div className="py-12 my-4">
-          <h1 className="text-8xl font-bold text-center tracking-tighter">Origame</h1>
+          <h1 className="text-6xl md:text-8xl font-bold text-center tracking-tighter">Origame</h1>
         </div>
 
         <hr className="border-border" />
@@ -57,5 +57,3 @@ export default function Footer() {
     </footer>
   );
 }
-
-    
