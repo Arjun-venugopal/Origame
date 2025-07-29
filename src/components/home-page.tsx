@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import { OrigameIcon } from '@/components/icons';
-import { ArrowRight, Code, Layers, Smartphone, PenTool } from 'lucide-react';
+import { ArrowRight, Code, Layers, Smartphone, PenTool, Palette, Terminal, Megaphone, Sparkles } from 'lucide-react';
 import Image from 'next/image';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -68,6 +68,13 @@ export default function HomePage() {
     { number: "02", title: "Design", description: "We craft a beautiful and intuitive user interface." },
     { number: "03", title: "Develop", description: "Our team brings the designs to life with clean code." },
     { number: "04", title: "Deploy", description: "We launch your project for the world to see." },
+  ];
+
+  const services = [
+    { icon: Palette, title: 'UI/UX Design', description: 'Crafting intuitive and beautiful user interfaces that captivate and engage.', className: 'lg:col-span-2' },
+    { icon: Terminal, title: 'Web Development', description: 'Building responsive and high-performance websites with modern technologies.' },
+    { icon: Megaphone, title: 'Digital Marketing', description: 'Driving growth and engagement for your brand across all digital channels.' },
+    { icon: Sparkles, title: 'Branding & Identity', description: 'Creating a unique and memorable brand story that resonates with your audience.', className: 'lg:col-span-3' }
   ];
 
   return (
@@ -144,6 +151,30 @@ export default function HomePage() {
           </div>
         </section>
         
+        <section id="services" className="animated-section py-20 md:py-32 bg-secondary">
+          <div className="container px-4">
+            <div className="text-center max-w-2xl mx-auto">
+              <h2 className="section-title text-3xl md:text-4xl font-bold tracking-tight">Our Services</h2>
+              <p className="section-content mt-4 text-muted-foreground">From concept to launch, we offer a complete suite of services.</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+              {services.map((service, index) => (
+                <Card key={index} className={`section-content bg-background/50 border-border/50 hover:border-primary/50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 flex flex-col ${service.className || ''}`}>
+                  <CardHeader>
+                    <div className="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4">
+                      <service.icon className="w-6 h-6" />
+                    </div>
+                    <CardTitle>{service.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex-grow">
+                    <p className="text-muted-foreground text-sm">{service.description}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="cta" className="animated-section py-20 md:py-32">
           <div className="container px-4">
             <div className="bg-gradient-to-r from-primary to-accent rounded-lg shadow-2xl p-12 text-center">
@@ -160,3 +191,5 @@ export default function HomePage() {
     </div>
   );
 }
+
+    
