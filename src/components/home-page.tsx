@@ -18,11 +18,13 @@ export default function HomePage() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      // Hero section animations
       gsap.fromTo('.hero-title', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.2 });
       gsap.fromTo('.hero-subtitle', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.4 });
       gsap.fromTo('.hero-cta', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.6 });
-      gsap.fromTo('.hero-image', { opacity: 0, y: 50, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: 'power3.out', delay: 0.8 });
+      gsap.fromTo('.hero-image', { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 1.2, ease: 'power3.out', delay: 0.8 });
       
+      // Generic section animations
       const sections = gsap.utils.toArray<HTMLElement>('.animated-section');
       sections.forEach((section) => {
         const title = section.querySelector('.section-title');
@@ -32,12 +34,22 @@ export default function HomePage() {
           scrollTrigger: {
             trigger: section,
             start: 'top 85%',
-            toggleActions: 'play none none none',
+            end: 'bottom 20%',
+            toggleActions: 'play none none reverse',
           }
         });
 
-        if (title) tl.fromTo(title, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' });
-        if (content.length > 0) tl.fromTo(content, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.2, ease: 'power3.out' }, '-=0.5');
+        if (title) {
+          tl.fromTo(title, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' });
+        }
+        
+        if (content.length > 0) {
+          tl.fromTo(content, 
+            { opacity: 0, y: 40 }, 
+            { opacity: 1, y: 0, duration: 0.8, stagger: 0.2, ease: 'power3.out' }, 
+            title ? '-=0.6' : '0'
+          );
+        }
       });
 
     }, mainRef);
@@ -92,22 +104,20 @@ export default function HomePage() {
         <section id="home" className="hero-section relative pt-32 pb-16 md:pt-48 md:pb-24 overflow-hidden">
           <div className="container px-4">
             <div className="grid md:grid-cols-2 gap-8 items-center">
-              <div className="hero-title">
-                <h1 className="text-5xl md:text-7xl font-bold tracking-tighter leading-tight">
+              <div>
+                <h1 className="hero-title text-5xl md:text-7xl font-bold tracking-tighter leading-tight">
                   Crafting your fantasies with a twist of <span className="text-primary">*</span> creativity
                 </h1>
-              </div>
-              <div className="flex flex-col items-start gap-6">
-                <p className="hero-subtitle text-base md:text-lg text-muted-foreground max-w-md">
+                <p className="hero-subtitle mt-6 text-base md:text-lg text-muted-foreground max-w-md">
                   We are more than just a design studio—we are a creative powerhouse dedicated to transforming ideas into stunning visuals and immersive experiences.
                 </p>
-                <div className="hero-cta">
+                <div className="hero-cta mt-8">
                   <Button size="lg" className="rounded-full shadow-lg shadow-primary/30 hover:shadow-primary/40 transition-all duration-300">Start Project</Button>
                 </div>
               </div>
-            </div>
-            <div className="hero-image mt-16 md:mt-24">
-               <Image src="https://placehold.co/1200x600.png" alt="Team working on a project" data-ai-hint="team collaboration" width={1200} height={600} className="rounded-lg shadow-2xl w-full" />
+              <div className="hero-image">
+                 <Image src="https://placehold.co/600x600.png" alt="Creative abstract art" data-ai-hint="creativity abstract" width={600} height={600} className="rounded-lg shadow-2xl w-full" />
+              </div>
             </div>
           </div>
         </section>
@@ -236,5 +246,3 @@ export default function HomePage() {
     </div>
   );
 }
-
-    
