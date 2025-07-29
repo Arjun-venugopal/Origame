@@ -4,11 +4,12 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { Menu, X, ArrowRight, Twitter, Instagram, Linkedin } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
   SheetTrigger,
+  SheetClose
 } from "@/components/ui/sheet"
 
 export default function Header() {
@@ -24,10 +25,16 @@ export default function Header() {
   }, []);
   
   const navLinks = [
-    { name: 'Features', href: '#features' },
-    { name: 'Process', href: '#process' },
-    { name: 'About', href: '#about' },
+    { name: 'Home', href: '#home', number: '01' },
+    { name: 'About', href: '#about', number: '02' },
+    { name: 'Services', href: '#services', number: '03' },
   ];
+
+  const socialLinks = [
+    { icon: Twitter, href: 'https://twitter.com' },
+    { icon: Instagram, href: 'https://instagram.com' },
+    { icon: Linkedin, href: 'https://linkedin.com' },
+  ]
 
   const NavContent = () => (
     <>
@@ -55,13 +62,34 @@ export default function Header() {
                       <span className="sr-only">Open menu</span>
                     </Button>
                   </SheetTrigger>
-                  <SheetContent side="left">
-                    <div className="flex flex-col gap-6 pt-10">
-                      <Link href="/" className="flex items-center gap-2 mb-4">
-                        <span className="text-xl font-bold tracking-tighter">origame.in</span>
+                  <SheetContent side="left" className="bg-primary text-primary-foreground p-0 flex flex-col">
+                    <div className="flex justify-between items-center p-6 border-b border-primary-foreground/20">
+                      <SheetClose asChild>
+                         <Button variant="ghost" size="icon" className="bg-primary-foreground text-primary rounded-full w-10 h-10 hover:bg-primary-foreground/90">
+                            <X />
+                            <span className="sr-only">Close menu</span>
+                          </Button>
+                      </SheetClose>
+                      <Link href="#contact" onClick={() => setMobileMenuOpen(false)}>
+                        <Button className="rounded-full bg-foreground text-background hover:bg-foreground/80">Contact</Button>
                       </Link>
-                      <NavContent />
-                      <Button>Get in touch <ArrowRight /></Button>
+                    </div>
+                    <div className="flex-1 flex flex-col justify-center">
+                      <nav className="flex flex-col">
+                        {navLinks.map(link => (
+                          <Link key={link.name} href={link.href} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-4 px-6 py-4 text-3xl font-medium border-b border-primary-foreground/20 transition-colors hover:bg-primary/90">
+                            <span className="text-primary-foreground/50">{link.number}</span>
+                            <span>{link.name}</span>
+                          </Link>
+                        ))}
+                      </nav>
+                    </div>
+                    <div className="flex justify-around items-center p-6 mt-auto">
+                        {socialLinks.map((social, index) => (
+                           <Link key={index} href={social.href} target="_blank" rel="noopener noreferrer" className="text-primary-foreground hover:text-primary-foreground/80">
+                             <social.icon className="w-6 h-6" />
+                           </Link>
+                        ))}
                     </div>
                   </SheetContent>
                 </Sheet>

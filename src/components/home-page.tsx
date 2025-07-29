@@ -231,7 +231,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="cta" className="animated-section py-20 md:py-32">
+        <section id="contact" className="animated-section py-20 md:py-32">
           <div className="container">
             <div className="bg-foreground rounded-lg shadow-2xl p-12 text-center">
               <h2 className="section-title text-3xl font-bold text-background">Ready to Fold Your Ideas into Reality?</h2>
