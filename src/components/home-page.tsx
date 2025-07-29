@@ -102,7 +102,7 @@ export default function HomePage() {
       <Header />
       <main>
         <section id="home" className="hero-section relative pt-32 pb-16 md:pt-48 md:pb-24 overflow-hidden">
-          <div className="container px-4">
+          <div className="container">
             <div className="grid md:grid-cols-2 gap-8 items-center mb-12">
               <h1 className="hero-title text-5xl md:text-7xl font-bold tracking-tighter leading-tight">
                 Crafting your fantasies with a twist of <br />
@@ -124,7 +124,7 @@ export default function HomePage() {
         </section>
 
         <section id="about" className="animated-section py-20 md:py-32">
-          <div className="container px-4">
+          <div className="container">
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <div className="section-content">
                 <Image src="https://placehold.co/600x600.png" alt="Abstract Origami Art" data-ai-hint="origami paper" width={600} height={600} className="rounded-lg shadow-2xl" />
@@ -139,7 +139,7 @@ export default function HomePage() {
         </section>
 
         <section id="features" className="animated-section py-20 md:py-32 bg-secondary">
-          <div className="container px-4">
+          <div className="container">
             <div className="text-center max-w-2xl mx-auto">
               <h2 className="section-title text-3xl md:text-4xl font-bold tracking-tight">Core Features</h2>
               <p className="section-content mt-4 text-muted-foreground">Everything you need to build an award-winning digital presence.</p>
@@ -163,7 +163,7 @@ export default function HomePage() {
         </section>
 
         <section id="process" className="animated-section py-20 md:py-32">
-          <div className="container px-4 relative">
+          <div className="container relative">
             <div className="bg-primary text-primary-foreground rounded-3xl p-8 md:p-16 relative overflow-hidden">
               <div className="absolute -top-16 -left-16 w-48 h-48 bg-white/10 rounded-full"></div>
               <div className="absolute -bottom-24 -right-16 w-64 h-64 bg-white/10 rounded-full"></div>
@@ -200,7 +200,7 @@ export default function HomePage() {
         </section>
         
         <section id="services" className="animated-section py-20 md:py-32">
-          <div className="container px-4">
+          <div className="container">
             <div className="mb-12">
               <p className="text-muted-foreground">Explore</p>
               <h2 className="section-title text-4xl md:text-5xl font-bold tracking-tight">Services</h2>
@@ -232,7 +232,7 @@ export default function HomePage() {
         </section>
 
         <section id="cta" className="animated-section py-20 md:py-32">
-          <div className="container px-4">
+          <div className="container">
             <div className="bg-foreground rounded-lg shadow-2xl p-12 text-center">
               <h2 className="section-title text-3xl font-bold text-background">Ready to Fold Your Ideas into Reality?</h2>
               <p className="section-content mt-4 text-background/80 max-w-2xl mx-auto">Let's create something extraordinary together. Contact us to get started on your next project.</p>

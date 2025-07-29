@@ -44,7 +44,7 @@ export default function Header() {
       "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
       scrolled ? "bg-background/80 backdrop-blur-sm shadow-sm" : "bg-transparent"
     )}>
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="flex justify-between items-center h-20">
           <div className="flex items-center gap-4">
               <div className="md:hidden">

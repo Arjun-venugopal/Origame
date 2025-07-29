@@ -5,10 +5,10 @@ import { AsteriskIcon } from './icons';
 export default function Footer() {
   return (
     <footer className="bg-background text-foreground">
-      <div className="container mx-auto px-4 py-16">
+      <div className="container">
         
         {/* CTA Section */}
-        <div className="grid md:grid-cols-2 gap-8 items-center mb-12">
+        <div className="grid md:grid-cols-2 gap-8 items-center mb-12 py-16">
           <div>
             <h2 className="text-3xl font-bold tracking-tight">Interested in working together?</h2>
             <p className="text-muted-foreground mt-2">We're excited to hear about your vision and explore how we can bring it to life together.</p>
@@ -49,7 +49,7 @@ export default function Footer() {
         <hr className="border-border" />
 
         {/* Copyright */}
-        <div className="mt-8 text-center text-sm text-muted-foreground">
+        <div className="mt-8 pb-8 text-center text-sm text-muted-foreground">
           <p>© {new Date().getFullYear()} Origame. All rights reserved.</p>
         </div>
 
