@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import { ArrowRight, Code, Layers, Smartphone, PenTool } from 'lucide-react';
-import { OrigameIcon } from '@/components/icons';
+import { OrigameIcon, AsteriskIcon } from '@/components/icons';
 import Image from 'next/image';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -103,21 +103,22 @@ export default function HomePage() {
       <main>
         <section id="home" className="hero-section relative pt-32 pb-16 md:pt-48 md:pb-24 overflow-hidden">
           <div className="container px-4">
-            <div className="grid md:grid-cols-2 gap-8 items-center">
-              <div>
-                <h1 className="hero-title text-5xl md:text-7xl font-bold tracking-tighter leading-tight">
-                  Crafting your fantasies with a twist of <span className="text-primary">*</span> creativity
-                </h1>
-                <p className="hero-subtitle mt-6 text-base md:text-lg text-muted-foreground max-w-md">
+            <div className="grid md:grid-cols-2 gap-8 items-center mb-12">
+              <h1 className="hero-title text-5xl md:text-7xl font-bold tracking-tighter leading-tight">
+                Crafting your fantasies with a twist of <br />
+                <span className="inline-flex items-center"><AsteriskIcon className="w-16 h-16 mr-4" /> creativity</span>
+              </h1>
+              <div className="flex flex-col items-start gap-6">
+                <p className="hero-subtitle text-base md:text-lg text-muted-foreground max-w-md">
                   We are more than just a design studio—we are a creative powerhouse dedicated to transforming ideas into stunning visuals and immersive experiences.
                 </p>
-                <div className="hero-cta mt-8">
-                  <Button size="lg" className="rounded-full shadow-lg shadow-primary/30 hover:shadow-primary/40 transition-all duration-300">Start Project</Button>
+                <div className="hero-cta">
+                  <Button size="lg" className="rounded-full shadow-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300">Start Project</Button>
                 </div>
               </div>
-              <div className="hero-image">
-                 <Image src="https://placehold.co/600x600.png" alt="Creative abstract art" data-ai-hint="creativity abstract" width={600} height={600} className="rounded-lg shadow-2xl w-full" />
-              </div>
+            </div>
+            <div className="hero-image mt-16">
+                 <Image src="https://placehold.co/1200x600.png" alt="Team working on laptops" data-ai-hint="team collaboration" width={1200} height={600} className="rounded-lg shadow-2xl w-full" />
             </div>
           </div>
         </section>
