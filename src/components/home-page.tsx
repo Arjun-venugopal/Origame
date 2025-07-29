@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import { OrigameIcon } from '@/components/icons';
@@ -18,22 +18,9 @@ export default function HomePage() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo('.hero-title', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.2 });
       gsap.fromTo('.hero-subtitle', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.4 });
       gsap.fromTo('.hero-cta', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.6 });
-      gsap.fromTo('.hero-bg-shape', { opacity: 0, scale: 0.8, rotate: -20 }, { opacity: 1, scale: 1, rotate: 0, duration: 2, ease: 'power3.out', delay: 0.5 });
       
-      gsap.to('.hero-bg-shape', {
-        yPercent: -20,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.hero-section',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
-
       const sections = gsap.utils.toArray<HTMLElement>('.animated-section');
       sections.forEach((section) => {
         const title = section.querySelector('.section-title');
@@ -81,13 +68,11 @@ export default function HomePage() {
     <div ref={mainRef} className="bg-background">
       <Header />
       <main>
-        <section id="home" className="hero-section relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden bg-gradient-to-br from-background via-secondary to-background">
-          <OrigameIcon className="hero-bg-shape absolute -top-1/4 -right-1/4 w-[80vw] h-[80vw] text-primary/5 opacity-50 blur-3xl" />
-          <div className="container z-10 text-center px-4">
-            <h1 className="hero-title text-5xl md:text-7xl font-bold tracking-tighter bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/70">Origame Reimagined</h1>
-            <p className="hero-subtitle mt-6 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">Crafting Digital Experiences with Precision and Flair.</p>
+        <section id="home" className="hero-section relative h-screen min-h-[700px] flex items-center justify-end overflow-hidden bg-background">
+          <div className="container z-10 text-right px-4">
+            <p className="hero-subtitle mt-6 text-lg md:text-xl text-muted-foreground max-w-xl ml-auto">We are more than just a design studio—we are a creative powerhouse dedicated to transforming ideas into stunning visuals and immersive experiences.</p>
             <div className="hero-cta mt-8">
-              <Button size="lg" className="shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-shadow">Explore Our Work <ArrowRight className="ml-2" /></Button>
+              <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 rounded-full shadow-lg shadow-blue-600/30 hover:shadow-blue-600/40 transition-all duration-300">Start Project</Button>
             </div>
           </div>
         </section>
@@ -191,5 +176,3 @@ export default function HomePage() {
     </div>
   );
 }
-
-    
