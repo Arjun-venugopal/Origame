@@ -39,31 +39,31 @@ export default function Header() {
   
   const navLinks = [
     { name: 'Home', href: '/', number: '01' },
-    { name: 'About', href: '#about', number: '02' },
+    { name: 'About', href: '/#about', number: '02' },
   ];
 
   const serviceLinks = [
       { 
         name: 'Website Development', 
-        href: '/services#website-development',
+        href: '/services/website-development',
         description: 'Crafting modern, responsive websites.',
         icon: Code 
       },
       { 
         name: 'Social Media Promotion', 
-        href: '/services#social-media-promotion',
+        href: '/services/social-media-promotion',
         description: 'Boosting your brand\'s online presence.',
         icon: ThumbsUp
       },
       { 
         name: 'Social Media Managing', 
-        href: '/services#social-media-managing',
+        href: '/services/social-media-managing',
         description: 'Engaging your audience effectively.',
         icon: Users
       },
       { 
         name: 'Creative Design', 
-        href: '/services#creative-design',
+        href: '/services/creative-design',
         description: 'Bringing your vision to life with style.',
         icon: Brush
       },
