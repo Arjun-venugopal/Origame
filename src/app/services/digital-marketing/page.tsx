@@ -5,7 +5,7 @@ import {OrigameIcon} from '@/components/icons';
 const marketingService = {
   title: 'Digital Marketing',
   description: 'Our digital marketing services are designed to increase your online visibility, drive traffic, and convert leads into loyal customers.',
-  image: 'https://placehold.co/600x400.png',
+  image: 'https://placehold.co/300x200.png',
   imageHint: 'marketing chart',
   features: [
     'Search Engine Optimization (SEO)',

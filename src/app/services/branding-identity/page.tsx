@@ -5,7 +5,7 @@ import {OrigameIcon} from '@/components/icons';
 const brandingService = {
   title: 'Branding & Identity',
   description: 'We craft memorable brand identities that resonate with your audience and stand the test of time, from logo design to complete brand guidelines.',
-  image: 'https://placehold.co/600x400.png',
+  image: 'https://placehold.co/300x200.png',
   imageHint: 'branding moodboard',
   features: [
     'Logo Design and Brand Guidelines',

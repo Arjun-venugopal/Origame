@@ -13,28 +13,28 @@ export default function ServicesSection() {
         {
           title: 'UX/UI Design',
           description: 'We specialize in user-centered UX/UI design to create intuitive, engaging digital experiences.',
-          image: 'https://placehold.co/400x400.png',
+          image: 'https://placehold.co/200x200.png',
           imageHint: 'design laptop',
           href: '/services/ux-ui-design'
         },
         {
           title: 'Web Development',
           description: 'We build high-performance, scalable web applications tailored to your business needs.',
-          image: 'https://placehold.co/400x400.png',
+          image: 'https://placehold.co/200x200.png',
           imageHint: 'coding screen',
           href: '/services/web-development'
         },
         {
           title: 'Digital Marketing',
           description: 'Our digital marketing services are designed to increase your online visibility and drive traffic.',
-          image: 'https://placehold.co/400x400.png',
+          image: 'https://placehold.co/200x200.png',
           imageHint: 'marketing chart',
           href: '/services/digital-marketing'
         },
         {
           title: 'Branding & Identity',
           description: 'We craft memorable brand identities that resonate with your audience and stand the test of time.',
-          image: 'https://placehold.co/400x400.png',
+          image: 'https://placehold.co/200x200.png',
           imageHint: 'brand moodboard',
           href: '/services/branding-identity'
         },
@@ -65,7 +65,7 @@ export default function ServicesSection() {
                             </Button>
                             </div>
                             <div className="flex items-center justify-center">
-                            <Image src={service.image} alt={service.title} data-ai-hint={service.imageHint} width={200} height={200} className="rounded-lg object-cover aspect-square" />
+                            <Image src={service.image} alt={service.title} data-ai-hint={service.imageHint} width={150} height={150} className="rounded-lg object-cover aspect-square" />
                             </div>
                         </CardContent>
                         </Card>

@@ -1,3 +1,4 @@
+
 "use client"
 
 import Header from '@/components/header';
@@ -43,7 +44,7 @@ export default function ServiceDetailPage({ service, children }: ServiceDetailPa
                 </Link>
               </div>
               <div className="order-first md:order-last">
-                <Image src={image} alt={title} data-ai-hint={imageHint} width={600} height={400} className="rounded-lg shadow-2xl w-full h-auto" />
+                <Image src={image} alt={title} data-ai-hint={imageHint} width={400} height={300} className="rounded-lg shadow-2xl w-full h-auto" />
               </div>
             </div>
           </div>
