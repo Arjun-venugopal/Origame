@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -75,18 +76,22 @@ export default function Header() {
           </div>
           
           <nav className="hidden md:flex items-center gap-2">
-            <Link href="/" legacyBehavior passHref>
-                <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                Home
-                </NavigationMenuLink>
-            </Link>
-            <Link href="/#about" legacyBehavior passHref>
-                <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                About
-                </NavigationMenuLink>
-            </Link>
             <NavigationMenu>
               <NavigationMenuList>
+                <NavigationMenuItem>
+                  <Link href="/" passHref>
+                      <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                      Home
+                      </NavigationMenuLink>
+                  </Link>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <Link href="/#about" passHref>
+                      <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                      About
+                      </NavigationMenuLink>
+                  </Link>
+                </NavigationMenuItem>
                 <NavigationMenuItem>
                   <NavigationMenuTrigger>Services</NavigationMenuTrigger>
                   <NavigationMenuContent>
@@ -104,13 +109,15 @@ export default function Header() {
                     </ul>
                   </NavigationMenuContent>
                 </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <Link href="/contact" passHref>
+                      <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                          Contact
+                      </NavigationMenuLink>
+                  </Link>
+                </NavigationMenuItem>
               </NavigationMenuList>
             </NavigationMenu>
-            <Link href="/contact" legacyBehavior passHref>
-                <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                    Contact
-                </NavigationMenuLink>
-            </Link>
           </nav>
 
           <div className="flex items-center gap-4">
