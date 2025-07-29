@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { Menu, X, ArrowRight, Twitter, Instagram, Linkedin, ChevronDown } from 'lucide-react';
+import { Menu, X, ArrowRight, Twitter, Instagram, Linkedin, ChevronDown, Code, ThumbsUp, Users, Brush } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
@@ -43,10 +43,30 @@ export default function Header() {
   ];
 
   const serviceLinks = [
-      { name: 'Website Development', href: '/services#website-development' },
-      { name: 'Social Media Promotion', href: '/services#social-media-promotion' },
-      { name: 'Social Media Managing', href: '/services#social-media-managing' },
-      { name: 'Creative Design', href: '/services#creative-design' },
+      { 
+        name: 'Website Development', 
+        href: '/services#website-development',
+        description: 'Crafting modern, responsive websites.',
+        icon: Code 
+      },
+      { 
+        name: 'Social Media Promotion', 
+        href: '/services#social-media-promotion',
+        description: 'Boosting your brand\'s online presence.',
+        icon: ThumbsUp
+      },
+      { 
+        name: 'Social Media Managing', 
+        href: '/services#social-media-managing',
+        description: 'Engaging your audience effectively.',
+        icon: Users
+      },
+      { 
+        name: 'Creative Design', 
+        href: '/services#creative-design',
+        description: 'Bringing your vision to life with style.',
+        icon: Brush
+      },
   ];
 
   const socialLinks = [
@@ -66,10 +86,16 @@ export default function Header() {
         <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-foreground/80 hover:text-primary transition-colors focus:outline-none">
           Service <ChevronDown className="w-4 h-4" />
         </DropdownMenuTrigger>
-        <DropdownMenuContent>
+        <DropdownMenuContent className="w-64">
           {serviceLinks.map(link => (
              <DropdownMenuItem key={link.name} asChild>
-                <Link href={link.href}>{link.name}</Link>
+                <Link href={link.href} className="flex items-start gap-3">
+                  <link.icon className="w-5 h-5 mt-1 text-primary flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold">{link.name}</p>
+                    <p className="text-xs text-muted-foreground">{link.description}</p>
+                  </div>
+                </Link>
              </DropdownMenuItem>
           ))}
         </DropdownMenuContent>
