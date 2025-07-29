@@ -4,7 +4,6 @@ import {OrigameIcon} from '@/components/icons';
 
 const marketingService = {
   title: 'Digital Marketing',
-  icon: OrigameIcon,
   description: 'Our digital marketing services are designed to increase your online visibility, drive traffic, and convert leads into loyal customers.',
   image: 'https://placehold.co/600x400.png',
   imageHint: 'marketing chart',
@@ -19,5 +18,9 @@ const marketingService = {
 };
 
 export default function DigitalMarketingPage() {
-  return <ServiceDetailPage service={marketingService} />;
+  return (
+    <ServiceDetailPage service={marketingService}>
+        <OrigameIcon className="w-6 h-6" />
+    </ServiceDetailPage>
+    );
 }

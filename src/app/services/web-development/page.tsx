@@ -4,7 +4,6 @@ import {OrigameIcon} from '@/components/icons';
 
 const webDevService = {
   title: 'Web Development',
-  icon: OrigameIcon,
   description: 'We build high-performance, scalable, and secure web applications tailored to your business needs, using the latest technologies and best practices.',
   image: 'https://placehold.co/600x400.png',
   imageHint: 'coding screen',
@@ -19,5 +18,9 @@ const webDevService = {
 };
 
 export default function WebDevelopmentPage() {
-  return <ServiceDetailPage service={webDevService} />;
+  return (
+    <ServiceDetailPage service={webDevService}>
+        <OrigameIcon className="w-6 h-6" />
+    </ServiceDetailPage>
+  );
 }

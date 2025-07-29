@@ -1,3 +1,4 @@
+
 "use client"
 
 import Header from '@/components/header';
@@ -9,7 +10,6 @@ import Link from 'next/link';
 
 interface Service {
     title: string;
-    icon: React.ElementType;
     description: string;
     image: string;
     imageHint: string;
@@ -18,10 +18,11 @@ interface Service {
 
 interface ServiceDetailPageProps {
     service: Service;
+    children: React.ReactNode;
 }
 
-export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
-  const { title, icon: Icon, description, image, imageHint, features } = service;
+export default function ServiceDetailPage({ service, children }: ServiceDetailPageProps) {
+  const { title, description, image, imageHint, features } = service;
 
   return (
     <div className="bg-background">
@@ -33,7 +34,7 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
               <div className="text-center md:text-left">
                 <div className="flex items-center justify-center md:justify-start gap-4 mb-4">
                   <div className="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-                    <Icon className="w-6 h-6" />
+                    {children}
                   </div>
                   <h1 className="text-3xl md:text-4xl font-bold tracking-tight">{title}</h1>
                 </div>

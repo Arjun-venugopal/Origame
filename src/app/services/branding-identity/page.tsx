@@ -4,7 +4,6 @@ import {OrigameIcon} from '@/components/icons';
 
 const brandingService = {
   title: 'Branding & Identity',
-  icon: OrigameIcon,
   description: 'We craft memorable brand identities that resonate with your audience and stand the test of time, from logo design to complete brand guidelines.',
   image: 'https://placehold.co/600x400.png',
   imageHint: 'branding moodboard',
@@ -19,5 +18,9 @@ const brandingService = {
 };
 
 export default function BrandingIdentityPage() {
-  return <ServiceDetailPage service={brandingService} />;
+  return (
+    <ServiceDetailPage service={brandingService}>
+        <OrigameIcon className="w-6 h-6" />
+    </ServiceDetailPage>
+  );
 }
