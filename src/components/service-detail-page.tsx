@@ -1,4 +1,3 @@
-
 "use client"
 
 import Header from '@/components/header';
@@ -39,7 +38,7 @@ export default function ServiceDetailPage({ service, children }: ServiceDetailPa
                   <h1 className="text-3xl md:text-4xl font-bold tracking-tight">{title}</h1>
                 </div>
                 <p className="text-lg text-muted-foreground">{description}</p>
-                <Link href="/#contact">
+                <Link href="/contact">
                   <Button size="lg" className="mt-8">Get Started</Button>
                 </Link>
               </div>
@@ -76,7 +75,7 @@ export default function ServiceDetailPage({ service, children }: ServiceDetailPa
             <div className="bg-primary rounded-lg shadow-2xl p-8 sm:p-12 text-center text-primary-foreground">
               <h2 className="text-2xl sm:text-3xl font-bold">Ready to elevate your project?</h2>
               <p className="mt-4 max-w-2xl mx-auto">Let's discuss how our {title} service can help you achieve your goals.</p>
-              <Link href="/#contact">
+              <Link href="/contact">
                 <Button variant="secondary" size="lg" className="mt-8 bg-primary-foreground text-primary hover:bg-primary-foreground/90">
                   Contact Us
                 </Button>

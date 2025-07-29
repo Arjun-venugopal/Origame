@@ -31,6 +31,7 @@ export default function Header() {
     { title: 'Home', href: '/' },
     { title: 'About', href: '/#about' },
     { title: 'Services', href: '/#services' },
+    { title: 'Contact', href: '/contact' },
   ];
 
 
@@ -61,13 +62,13 @@ export default function Header() {
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
-            <Link href="/#contact" className="text-sm font-medium transition-colors hover:text-primary">Contact</Link>
+            <Link href="/contact" className="text-sm font-medium transition-colors hover:text-primary">Contact</Link>
           </nav>
 
           <div className="flex items-center gap-4">
             <div className="hidden md:block">
               <Button asChild className="rounded-full bg-foreground text-background hover:bg-foreground/80">
-                <Link href="/#contact">
+                <Link href="/contact">
                   Get in touch <ArrowRight className="ml-2"/>
                 </Link>
               </Button>
@@ -88,7 +89,7 @@ export default function Header() {
                       </Button>
                     </SheetClose>
                     <Button asChild className="rounded-full bg-primary-foreground text-primary hover:bg-primary-foreground/90">
-                       <Link href="/#contact" onClick={() => setMobileMenuOpen(false)}>Contact</Link>
+                       <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>Contact</Link>
                     </Button>
                 </div>
                 <div className="flex-1 flex flex-col justify-center">
