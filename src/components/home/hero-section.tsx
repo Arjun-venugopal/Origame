@@ -1,45 +1,41 @@
 "use client"
 
 import { Button } from '@/components/ui/button';
-import { AwardIcon } from '@/components/icons';
+import { AsteriskIcon } from '@/components/icons';
 import Image from 'next/image';
 
 export default function HeroSection() {
 
     return (
-        <section id="home" className="hero-section relative min-h-screen flex items-center bg-background">
+        <section id="home" className="hero-section relative pt-32 pb-16 md:pt-48 md:pb-24 bg-background">
           <div className="container">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
-              <div>
-                <h1 className="hero-title text-5xl md:text-7xl font-bold tracking-tight text-foreground leading-tight">
-                    Crafting Digital Experiences
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div className="max-w-xl">
+                <h1 className="hero-title text-5xl md:text-7xl font-bold tracking-tighter text-foreground leading-tight">
+                    Crafting your fantasies with a twist of <span className="inline-flex items-center"><AsteriskIcon className="w-12 h-12 text-primary mx-2" /> creativity</span>
                 </h1>
-                <p className="hero-subtitle mt-6 text-lg text-muted-foreground">
-                    with Precision and Flair.
+              </div>
+              <div className="flex flex-col items-start gap-8">
+                <p className="hero-subtitle text-lg text-muted-foreground max-w-md">
+                    We are more than just a design studio—we are a creative powerhouse dedicated to transforming ideas into stunning visuals and immersive experiences.
                 </p>
-                <div className="hero-cta-group mt-8 flex items-center gap-4">
+                <div className="hero-cta-group">
                     <Button size="lg" className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg px-8 py-6 text-lg">
-                        Get Started
-                    </Button>
-                    <Button size="lg" variant="outline" className="rounded-full px-8 py-6 text-lg">
-                        Our Process
+                        Start Project
                     </Button>
                 </div>
               </div>
-              <div className="relative flex items-center justify-center">
-                 <Image 
-                    src="https://placehold.co/600x600.png" 
-                    alt="Origami bird"
-                    data-ai-hint="origami bird"
-                    width={500}
-                    height={500}
-                    className="rounded-full shadow-2xl"
-                 />
-                 <div className="absolute -bottom-16 -right-16">
-                    <AwardIcon className="w-48 h-48 text-primary animate-spin-slow" />
-                 </div>
-              </div>
             </div>
+             <div className="mt-24">
+                 <Image 
+                    src="https://placehold.co/1200x600.png" 
+                    alt="Team working together"
+                    data-ai-hint="teamwork office"
+                    width={1200}
+                    height={600}
+                    className="rounded-2xl shadow-2xl w-full"
+                 />
+              </div>
           </div>
         </section>
     )
