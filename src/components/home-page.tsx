@@ -7,7 +7,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
-import { ArrowRight, Code, Layers, Smartphone, PenTool, Palette, Terminal, Megaphone, Sparkles } from 'lucide-react';
+import { ArrowRight, Code, Layers, Smartphone, PenTool } from 'lucide-react';
+import { OrigameIcon } from '@/components/icons';
 import Image from 'next/image';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -58,10 +59,30 @@ export default function HomePage() {
   ];
 
   const services = [
-    { icon: Palette, title: 'UI/UX Design', description: 'Crafting intuitive and beautiful user interfaces that captivate and engage.', className: 'lg:col-span-2' },
-    { icon: Terminal, title: 'Web Development', description: 'Building responsive and high-performance websites with modern technologies.' },
-    { icon: Megaphone, title: 'Digital Marketing', description: 'Driving growth and engagement for your brand across all digital channels.' },
-    { icon: Sparkles, title: 'Branding & Identity', description: 'Creating a unique and memorable brand story that resonates with your audience.', className: 'lg:col-span-3' }
+    {
+      title: 'UX/UI Design & Development',
+      description: 'We specialize in user-centered UX/UI design and development to create intuitive, engaging.',
+      image: 'https://placehold.co/400x400.png',
+      imageHint: 'design laptop',
+    },
+    {
+      title: 'Web Development',
+      description: 'We specialize in user-centered UX/UI design and development to create intuitive, engaging.',
+      image: 'https://placehold.co/400x400.png',
+      imageHint: 'coding screen',
+    },
+    {
+      title: 'Digital Marketing',
+      description: 'We specialize in user-centered UX/UI design and development to create intuitive, engaging.',
+      image: 'https://placehold.co/400x400.png',
+      imageHint: 'marketing chart',
+    },
+    {
+      title: 'Branding & Identity',
+      description: 'We specialize in user-centered UX/UI design and development to create intuitive, engaging.',
+      image: 'https://placehold.co/400x400.png',
+      imageHint: 'brand moodboard',
+    },
   ];
 
   return (
@@ -167,23 +188,31 @@ export default function HomePage() {
           </div>
         </section>
         
-        <section id="services" className="animated-section py-20 md:py-32 bg-secondary">
+        <section id="services" className="animated-section py-20 md:py-32">
           <div className="container px-4">
-            <div className="text-center max-w-2xl mx-auto">
-              <h2 className="section-title text-3xl md:text-4xl font-bold tracking-tight">Our Services</h2>
-              <p className="section-content mt-4 text-muted-foreground">From concept to launch, we offer a complete suite of services.</p>
+            <div className="mb-12">
+              <p className="text-muted-foreground">Explore</p>
+              <h2 className="section-title text-4xl md:text-5xl font-bold tracking-tight">Services</h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+            <div className="grid md:grid-cols-2 gap-8">
               {services.map((service, index) => (
-                <Card key={index} className={`section-content bg-background border-border/50 hover:border-primary/50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 flex flex-col ${service.className || ''}`}>
-                  <CardHeader>
-                    <div className="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4">
-                      <service.icon className="w-6 h-6" />
+                <Card key={index} className="section-content bg-card border-border/50 hover:border-primary/50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 rounded-2xl overflow-hidden">
+                  <CardContent className="p-6 grid md:grid-cols-2 gap-6 items-center">
+                    <div className="flex flex-col gap-4 justify-between h-full">
+                      <div>
+                        <div className="mb-4">
+                          <OrigameIcon className="w-8 h-8 text-foreground" />
+                        </div>
+                        <h3 className="font-bold text-xl mb-2">{service.title}</h3>
+                        <p className="text-muted-foreground text-sm mb-4">{service.description}</p>
+                      </div>
+                      <Button variant="outline" size="icon" className="rounded-full w-10 h-10">
+                        <ArrowRight className="w-4 h-4" />
+                      </Button>
                     </div>
-                    <CardTitle>{service.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="flex-grow">
-                    <p className="text-muted-foreground text-sm">{service.description}</p>
+                    <div className="flex items-center justify-center">
+                       <Image src={service.image} alt={service.title} data-ai-hint={service.imageHint} width={200} height={200} className="rounded-lg object-cover aspect-square" />
+                    </div>
                   </CardContent>
                 </Card>
               ))}
@@ -207,3 +236,5 @@ export default function HomePage() {
     </div>
   );
 }
+
+    
