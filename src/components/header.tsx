@@ -3,9 +3,8 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { OrigameIcon } from '@/components/icons';
 import { cn } from '@/lib/utils';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
@@ -43,38 +42,41 @@ export default function Header() {
   return (
     <header className={cn(
       "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-      scrolled ? "bg-background/80 backdrop-blur-sm shadow-md" : "bg-transparent"
+      scrolled ? "bg-background/80 backdrop-blur-sm shadow-sm" : "bg-transparent"
     )}>
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center h-20">
-          <Link href="/" className="flex items-center gap-2">
-            <OrigameIcon className="w-8 h-8 text-primary" />
-            <span className="text-xl font-bold tracking-tighter">Origame</span>
-          </Link>
+          <div className="flex items-center gap-4">
+              <div className="md:hidden">
+                <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+                  <SheetTrigger asChild>
+                    <Button variant="ghost" size="icon">
+                      <Menu/>
+                      <span className="sr-only">Open menu</span>
+                    </Button>
+                  </SheetTrigger>
+                  <SheetContent side="left">
+                    <div className="flex flex-col gap-6 pt-10">
+                      <Link href="/" className="flex items-center gap-2 mb-4">
+                        <span className="text-xl font-bold tracking-tighter">origame.in</span>
+                      </Link>
+                      <NavContent />
+                      <Button>Get in touch <ArrowRight /></Button>
+                    </div>
+                  </SheetContent>
+                </Sheet>
+              </div>
+              <Link href="/" className="flex items-center gap-2">
+                <span className="text-xl font-bold tracking-tighter">origame.in</span>
+              </Link>
+          </div>
 
           <nav className="hidden md:flex items-center gap-6">
             <NavContent />
           </nav>
           
           <div className="hidden md:block">
-            <Button>Contact Us</Button>
-          </div>
-          
-          <div className="md:hidden">
-            <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <Menu/>
-                  <span className="sr-only">Open menu</span>
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right">
-                <div className="flex flex-col gap-6 pt-10">
-                  <NavContent />
-                  <Button>Contact Us</Button>
-                </div>
-              </SheetContent>
-            </Sheet>
+            <Button className="rounded-full bg-foreground text-background hover:bg-foreground/80">Get in touch <ArrowRight /></Button>
           </div>
         </div>
       </div>

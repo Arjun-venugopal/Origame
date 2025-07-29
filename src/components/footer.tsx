@@ -11,8 +11,7 @@ export default function Footer() {
         <div className="grid lg:grid-cols-3 gap-12">
           <div className="lg:col-span-1">
              <Link href="/" className="flex items-center gap-2 mb-4">
-                <OrigameIcon className="w-8 h-8 text-primary" />
-                <span className="text-xl font-bold tracking-tighter">Origame</span>
+                <span className="text-xl font-bold tracking-tighter">origame.in</span>
               </Link>
               <p className="text-muted-foreground text-sm max-w-xs">Crafting Digital Experiences with Precision and Flair.</p>
               <div className="flex gap-4 mt-6">

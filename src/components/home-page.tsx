@@ -7,7 +7,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
-import { OrigameIcon } from '@/components/icons';
 import { ArrowRight, Code, Layers, Smartphone, PenTool, Palette, Terminal, Megaphone, Sparkles } from 'lucide-react';
 import Image from 'next/image';
 
@@ -18,8 +17,10 @@ export default function HomePage() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      gsap.fromTo('.hero-title', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.2 });
       gsap.fromTo('.hero-subtitle', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.4 });
       gsap.fromTo('.hero-cta', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.6 });
+      gsap.fromTo('.hero-image', { opacity: 0, y: 50, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: 'power3.out', delay: 0.8 });
       
       const sections = gsap.utils.toArray<HTMLElement>('.animated-section');
       sections.forEach((section) => {
@@ -68,11 +69,25 @@ export default function HomePage() {
     <div ref={mainRef} className="bg-background">
       <Header />
       <main>
-        <section id="home" className="hero-section relative h-screen min-h-[700px] flex items-center justify-end overflow-hidden bg-background">
-          <div className="container z-10 text-right px-4">
-            <p className="hero-subtitle mt-6 text-lg md:text-xl text-muted-foreground max-w-xl ml-auto">We are more than just a design studio—we are a creative powerhouse dedicated to transforming ideas into stunning visuals and immersive experiences.</p>
-            <div className="hero-cta mt-8">
-              <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 rounded-full shadow-lg shadow-blue-600/30 hover:shadow-blue-600/40 transition-all duration-300">Start Project</Button>
+        <section id="home" className="hero-section relative pt-32 pb-16 md:pt-48 md:pb-24 overflow-hidden">
+          <div className="container px-4">
+            <div className="grid md:grid-cols-2 gap-8 items-center">
+              <div className="hero-title">
+                <h1 className="text-5xl md:text-7xl font-bold tracking-tighter leading-tight">
+                  Crafting your fantasies with a twist of <span className="text-primary">*</span> creativity
+                </h1>
+              </div>
+              <div className="flex flex-col items-start gap-6">
+                <p className="hero-subtitle text-base md:text-lg text-muted-foreground max-w-md">
+                  We are more than just a design studio—we are a creative powerhouse dedicated to transforming ideas into stunning visuals and immersive experiences.
+                </p>
+                <div className="hero-cta">
+                  <Button size="lg" className="rounded-full shadow-lg shadow-primary/30 hover:shadow-primary/40 transition-all duration-300">Start Project</Button>
+                </div>
+              </div>
+            </div>
+            <div className="hero-image mt-16 md:mt-24">
+               <Image src="https://placehold.co/1200x600.png" alt="Team working on a project" data-ai-hint="team collaboration" width={1200} height={600} className="rounded-lg shadow-2xl w-full" />
             </div>
           </div>
         </section>
@@ -100,7 +115,7 @@ export default function HomePage() {
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mt-12">
               {features.map((feature, index) => (
-                <Card key={index} className="section-content bg-background/50 border-border/50 hover:border-primary/50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                <Card key={index} className="section-content bg-background border-border/50 hover:border-primary/50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
                   <CardHeader>
                     <div className="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4">
                        <feature.icon className="w-6 h-6" />
@@ -144,7 +159,7 @@ export default function HomePage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
               {services.map((service, index) => (
-                <Card key={index} className={`section-content bg-background/50 border-border/50 hover:border-primary/50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 flex flex-col ${service.className || ''}`}>
+                <Card key={index} className={`section-content bg-background border-border/50 hover:border-primary/50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 flex flex-col ${service.className || ''}`}>
                   <CardHeader>
                     <div className="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4">
                       <service.icon className="w-6 h-6" />
@@ -162,10 +177,10 @@ export default function HomePage() {
 
         <section id="cta" className="animated-section py-20 md:py-32">
           <div className="container px-4">
-            <div className="bg-gradient-to-r from-primary to-accent rounded-lg shadow-2xl p-12 text-center">
-              <h2 className="section-title text-3xl font-bold text-primary-foreground">Ready to Fold Your Ideas into Reality?</h2>
-              <p className="section-content mt-4 text-primary-foreground/80 max-w-2xl mx-auto">Let's create something extraordinary together. Contact us to get started on your next project.</p>
-              <Button variant="secondary" size="lg" className="section-content mt-8 bg-primary-foreground text-primary hover:bg-primary-foreground/90">
+            <div className="bg-foreground rounded-lg shadow-2xl p-12 text-center">
+              <h2 className="section-title text-3xl font-bold text-background">Ready to Fold Your Ideas into Reality?</h2>
+              <p className="section-content mt-4 text-background/80 max-w-2xl mx-auto">Let's create something extraordinary together. Contact us to get started on your next project.</p>
+              <Button variant="secondary" size="lg" className="section-content mt-8 bg-background text-foreground hover:bg-background/90">
                 Get in Touch <ArrowRight className="ml-2"/>
               </Button>
             </div>
