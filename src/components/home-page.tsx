@@ -256,25 +256,27 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="faq" className="animated-section py-20 md:py-32">
-          <div className="container">
-            <div className="text-center max-w-2xl mx-auto">
-              <h2 className="section-title text-3xl md:text-4xl font-bold tracking-tight">Frequently Asked Questions</h2>
-              <p className="section-content mt-4 text-muted-foreground">Find answers to common questions about our services and process.</p>
+        <section id="faq" className="animated-section py-20 md:py-32 bg-secondary">
+            <div className="container">
+                <div className="grid md:grid-cols-3 gap-12">
+                    <div className="md:col-span-1">
+                        <h2 className="section-title text-3xl md:text-4xl font-bold tracking-tight">Frequently Asked Questions</h2>
+                        <p className="section-content mt-4 text-muted-foreground">Find answers to common questions about our services and process.</p>
+                    </div>
+                    <div className="md:col-span-2">
+                        <Accordion type="single" collapsible className="w-full space-y-4">
+                            {faqs.map((faq, index) => (
+                                <AccordionItem key={index} value={`item-${index + 1}`} className="section-content bg-background border-border/50 rounded-xl px-6 transition-all hover:border-primary/50">
+                                    <AccordionTrigger className="text-left text-lg font-semibold hover:no-underline">{faq.question}</AccordionTrigger>
+                                    <AccordionContent className="text-muted-foreground pt-2 pb-4">
+                                        {faq.answer}
+                                    </AccordionContent>
+                                </AccordionItem>
+                            ))}
+                        </Accordion>
+                    </div>
+                </div>
             </div>
-            <div className="mt-12 max-w-3xl mx-auto">
-              <Accordion type="single" collapsible className="w-full">
-                {faqs.map((faq, index) => (
-                  <AccordionItem key={index} value={`item-${index + 1}`} className="section-content border-b-border/50">
-                    <AccordionTrigger className="text-left text-lg font-semibold hover:no-underline">{faq.question}</AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground pt-2">
-                      {faq.answer}
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            </div>
-          </div>
         </section>
         
         <section id="contact" className="animated-section py-20 md:py-32">
