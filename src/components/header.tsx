@@ -4,13 +4,26 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { Menu, X, ArrowRight, Twitter, Instagram, Linkedin } from 'lucide-react';
+import { Menu, X, ArrowRight, Twitter, Instagram, Linkedin, ChevronDown } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
   SheetTrigger,
   SheetClose
-} from "@/components/ui/sheet"
+} from "@/components/ui/sheet";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
+
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -27,7 +40,13 @@ export default function Header() {
   const navLinks = [
     { name: 'Home', href: '/', number: '01' },
     { name: 'About', href: '#about', number: '02' },
-    { name: 'Services', href: '#services', number: '03' },
+  ];
+
+  const serviceLinks = [
+      { name: 'Website Development', href: '/services#website-development' },
+      { name: 'Social Media Promotion', href: '/services#social-media-promotion' },
+      { name: 'Social Media Managing', href: '/services#social-media-managing' },
+      { name: 'Creative Design', href: '/services#creative-design' },
   ];
 
   const socialLinks = [
@@ -43,6 +62,18 @@ export default function Header() {
           {link.name}
         </Link>
       ))}
+       <DropdownMenu>
+        <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-foreground/80 hover:text-primary transition-colors focus:outline-none">
+          Service <ChevronDown className="w-4 h-4" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          {serviceLinks.map(link => (
+             <DropdownMenuItem key={link.name} asChild>
+                <Link href={link.href}>{link.name}</Link>
+             </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
     </>
   );
 
@@ -82,6 +113,23 @@ export default function Header() {
                             <span>{link.name}</span>
                           </Link>
                         ))}
+                         <Accordion type="single" collapsible className="w-full">
+                          <AccordionItem value="item-1" className="border-b border-primary-foreground/20">
+                            <AccordionTrigger className="flex items-center gap-4 px-6 py-4 text-3xl font-medium transition-colors hover:bg-primary/90 hover:no-underline">
+                               <div className="flex items-center gap-4">
+                                <span className="text-primary-foreground/50">03</span>
+                                <span>Service</span>
+                               </div>
+                            </AccordionTrigger>
+                            <AccordionContent className="bg-primary/90">
+                              {serviceLinks.map(link => (
+                                <Link key={link.name} href={link.href} onClick={() => setMobileMenuOpen(false)} className="block pl-16 pr-6 py-3 text-xl font-medium border-b border-primary-foreground/10 transition-colors hover:bg-primary">
+                                  {link.name}
+                                </Link>
+                              ))}
+                            </AccordionContent>
+                          </AccordionItem>
+                        </Accordion>
                       </nav>
                     </div>
                     <div className="flex justify-around items-center p-6 mt-auto">
@@ -111,5 +159,3 @@ export default function Header() {
     </header>
   );
 }
-
-    
