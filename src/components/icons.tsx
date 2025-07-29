@@ -62,7 +62,7 @@ export const AwardIcon = React.forwardRef<SVGSVGElement, React.SVGProps<SVGSVGEl
         <use href="#circlePath" fill="none" />
         <text>
           <textPath href="#circlePath" startOffset="0%" style={{ fontSize: '13px', letterSpacing: '1.5px', textTransform: 'uppercase' }}>
-            Award Winning Interior
+            Award Winning Agency
           </textPath>
           <textPath href="#circlePath" startOffset="60%" style={{ fontSize: '13px', letterSpacing: '1.5px', textTransform: 'uppercase' }}>
             Since 2002

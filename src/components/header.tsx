@@ -90,7 +90,7 @@ export default function Header() {
           {serviceLinks.map(link => (
              <DropdownMenuItem key={link.name} asChild>
                 <Link href={link.href} className="flex items-start gap-3">
-                  <link.icon className="w-5 h-5 mt-1 text-primary flex-shrink-0" />
+                  <link.icon className="w-5 h-5 mt-1 text-accent flex-shrink-0" />
                   <div>
                     <p className="font-semibold">{link.name}</p>
                     <p className="text-xs text-muted-foreground">{link.description}</p>
@@ -122,13 +122,13 @@ export default function Header() {
                       <span className="sr-only">Open menu</span>
                     </Button>
                   </SheetTrigger>
-                  <SheetContent side="left" className="bg-primary text-primary-foreground p-0 flex flex-col">
-                    <div className="flex justify-between items-center p-6 border-b border-primary-foreground/20">
+                  <SheetContent side="left" className="bg-background text-foreground p-0 flex flex-col">
+                    <div className="flex justify-between items-center p-6 border-b border-border/20">
                        <Link href="/" className="flex items-center gap-2">
-                          <span className="text-xl font-bold tracking-tighter text-primary-foreground">ELEVATURA</span>
+                          <span className="text-xl font-bold tracking-tighter text-foreground">ELEVATURA</span>
                        </Link>
                       <SheetClose asChild>
-                         <Button variant="ghost" size="icon" className="bg-primary-foreground text-primary rounded-full w-10 h-10 hover:bg-primary-foreground/90">
+                         <Button variant="ghost" size="icon" className="bg-foreground text-background rounded-full w-10 h-10 hover:bg-foreground/90">
                             <X />
                             <span className="sr-only">Close menu</span>
                           </Button>
@@ -137,16 +137,16 @@ export default function Header() {
                     <div className="flex-1 flex flex-col justify-center">
                       <nav className="flex flex-col">
                          <Accordion type="single" collapsible className="w-full">
-                          <AccordionItem value="item-1" className="border-b border-primary-foreground/20">
-                            <AccordionTrigger className="flex items-center gap-4 px-6 py-4 text-3xl font-medium transition-colors hover:bg-primary/90 hover:no-underline">
+                          <AccordionItem value="item-1" className="border-b border-border/20">
+                            <AccordionTrigger className="flex items-center gap-4 px-6 py-4 text-3xl font-medium transition-colors hover:bg-secondary hover:no-underline">
                                <div className="flex items-center gap-4">
-                                <span className="text-primary-foreground/50">03</span>
+                                <span className="text-foreground/50">03</span>
                                 <span>Service</span>
                                </div>
                             </AccordionTrigger>
-                            <AccordionContent className="bg-primary/90">
+                            <AccordionContent className="bg-secondary/50">
                               {serviceLinks.map(link => (
-                                <Link key={link.name} href={link.href} onClick={() => setMobileMenuOpen(false)} className="block pl-16 pr-6 py-3 text-xl font-medium border-b border-primary-foreground/10 transition-colors hover:bg-primary">
+                                <Link key={link.name} href={link.href} onClick={() => setMobileMenuOpen(false)} className="block pl-16 pr-6 py-3 text-xl font-medium border-b border-border/10 transition-colors hover:bg-secondary">
                                   {link.name}
                                 </Link>
                               ))}
@@ -154,15 +154,15 @@ export default function Header() {
                           </AccordionItem>
                         </Accordion>
                         {navLinks.map(link => (
-                          <Link key={link.name} href={link.href} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-4 px-6 py-4 text-3xl font-medium border-b border-primary-foreground/20 transition-colors hover:bg-primary/90">
-                            <span className="text-primary-foreground/50">{link.number}</span>
+                          <Link key={link.name} href={link.href} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-4 px-6 py-4 text-3xl font-medium border-b border-border/20 transition-colors hover:bg-secondary">
+                            <span className="text-foreground/50">{link.number}</span>
                             <span>{link.name}</span>
                           </Link>
                         ))}
                       </nav>
                     </div>
                      <div className="p-6 mt-auto">
-                        <Button className="w-full rounded-full bg-foreground text-background hover:bg-foreground/80">Get Started Today</Button>
+                        <Button className="w-full rounded-full bg-primary text-primary-foreground hover:bg-primary/80">Get Started Today</Button>
                     </div>
                   </SheetContent>
                 </Sheet>
@@ -178,7 +178,7 @@ export default function Header() {
           </nav>
           
           <div className="hidden md:block">
-            <Button className="rounded-full bg-foreground text-background hover:bg-foreground/80">Get Started Today</Button>
+            <Button variant="outline" className="rounded-full">Get Started Today</Button>
           </div>
         </div>
       </div>

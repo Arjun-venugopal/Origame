@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
-import { ArrowRight, ArrowUpRight, Code, Layers, Smartphone, PenTool } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Code, Layers, Smartphone, PenTool, CheckCircle } from 'lucide-react';
 import { OrigameIcon, AsteriskIcon, AwardIcon } from '@/components/icons';
 import Image from 'next/image';
 import {
@@ -28,9 +28,8 @@ export default function HomePage() {
       gsap.fromTo('.hero-title', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.2 });
       gsap.fromTo('.hero-subtitle', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.4 });
       gsap.fromTo('.hero-cta-group', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.6 });
-      gsap.fromTo('.hero-image-main', { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 1.2, ease: 'power3.out', delay: 0.8 });
-      gsap.fromTo('.hero-image-secondary', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 1.2 });
-      gsap.fromTo('.hero-arrow-button', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 1, ease: 'back.out(1.7)', delay: 1.4 });
+      gsap.fromTo('.hero-features', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.8 });
+      
 
       // Generic section animations
       const sections = gsap.utils.toArray<HTMLElement>('.animated-section');
@@ -124,47 +123,52 @@ export default function HomePage() {
     }
   ];
 
+  const heroFeatures = [
+    { text: "Elite coaching for all ages", icon: CheckCircle },
+    { text: "State of the art facilities", icon: CheckCircle },
+    { text: "Personalized training plans", icon: CheckCircle },
+    { text: "Proven track record", icon: CheckCircle },
+  ]
+
   return (
     <div ref={mainRef} className="bg-background">
       <Header />
       <main>
-        <section id="home" className="hero-section relative pt-32 pb-16 md:pt-48 md:pb-24 overflow-hidden">
+        <section id="home" className="hero-section relative min-h-screen flex items-center justify-center pt-32 pb-16 md:pt-48 md:pb-24 overflow-hidden">
+          <div className="absolute inset-0 -z-10">
+            <Image 
+              src="https://placehold.co/1920x1080.png" 
+              alt="Abstract background" 
+              data-ai-hint="abstract red orange black"
+              layout="fill" 
+              objectFit="cover"
+              className="opacity-40"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent"></div>
+          </div>
           <div className="container">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div className="max-w-xl">
-                 <h1 className="hero-title text-4xl md:text-6xl font-bold tracking-tight text-foreground">
-                  Elevate Your <br/>
-                  Home with Elegant, <br/>
-                  <span className="relative">
-                    Personalized
-                    <span className="absolute -top-4 -right-8 w-12 h-12 bg-accent/20 rounded-full -z-10"></span>
-                  </span>
-                   Interior Design
-                </h1>
-                <p className="hero-subtitle mt-6 text-muted-foreground">
-                  Transform your space with custom interiors that blend sophistication, comfort, and style. Designed for modern living, curated for timeless appeal.
-                </p>
-                <div className="hero-cta-group mt-8 flex items-center gap-6">
-                  <Button size="lg" className="rounded-full bg-accent text-accent-foreground hover:bg-accent/90 shadow-lg px-8">
-                    Get Started Today
-                  </Button>
-                  <div className="flex items-center gap-2">
-                     <AwardIcon className="w-16 h-16 text-muted-foreground/50" />
-                  </div>
-                </div>
+            <div className="text-center max-w-4xl mx-auto">
+              <h1 className="hero-title text-4xl md:text-7xl font-bold tracking-tight text-foreground leading-tight">
+                Crafting your fantasies<br /> with a twist of creativity
+              </h1>
+              <p className="hero-subtitle mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
+                We are more than just a design studio—we are a creative powerhouse dedicated to transforming ideas into stunning visuals and immersive experiences.
+              </p>
+              <div className="hero-cta-group mt-8 flex items-center justify-center gap-6">
+                <Button size="lg" className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg px-8 py-6 text-lg">
+                  Start Project
+                </Button>
               </div>
-              <div className="relative">
-                <div className="hero-image-main aspect-[4/4] relative">
-                  <Image src="https://placehold.co/600x600.png" alt="Modern living room" data-ai-hint="modern living room" layout="fill" className="rounded-3xl object-cover shadow-2xl" />
-                </div>
-                <div className="hero-image-secondary absolute -top-8 -left-8 w-40 h-28 bg-background p-2 rounded-2xl shadow-xl">
-                   <Image src="https://placehold.co/200x150.png" alt="Interior design detail" data-ai-hint="interior design detail" width={200} height={150} className="rounded-xl object-cover w-full h-full" />
-                </div>
-                <div className="hero-arrow-button absolute -bottom-8 -right-8">
-                  <Button size="icon" className="w-20 h-20 bg-accent text-accent-foreground rounded-full shadow-lg hover:bg-accent/90">
-                    <ArrowUpRight className="w-8 h-8"/>
-                  </Button>
-                </div>
+
+              <div className="hero-features mt-16 pt-8 border-t border-border/20">
+                 <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+                   {heroFeatures.map((feature, index) => (
+                      <div key={index} className="flex items-center justify-center gap-2">
+                         <feature.icon className="w-5 h-5 text-accent" />
+                         <span className="text-sm text-muted-foreground">{feature.text}</span>
+                      </div>
+                   ))}
+                 </div>
               </div>
             </div>
           </div>
