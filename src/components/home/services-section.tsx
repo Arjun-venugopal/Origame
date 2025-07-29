@@ -63,7 +63,7 @@ export default function ServicesSection() {
                                 </Button>
                             </div>
                             <div className="flex items-center justify-center h-full">
-                                <Image src={service.image} alt={service.title} data-ai-hint={service.imageHint} width={200} height={200} className="rounded-lg object-cover w-full h-auto aspect-square" />
+                                <Image src={service.image} alt={service.title} data-ai-hint={service.imageHint} width={200} height={200} className="rounded-lg object-cover w-full h-full aspect-square" />
                             </div>
                         </CardContent>
                         </Card>
