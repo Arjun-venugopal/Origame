@@ -1,0 +1,19 @@
+import * as React from 'react';
+
+export const OrigameIcon = React.forwardRef<SVGSVGElement, React.SVGProps<SVGSVGElement>>(
+  (props, ref) => (
+    <svg
+      ref={ref}
+      viewBox="0 0 100 100"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}
+    >
+      <g>
+        <path fill="currentColor" opacity="0.6" d="M0 50 L50 50 L100 0 L0 50 Z" />
+        <path fill="currentColor" opacity="0.8" d="M0 50 L50 50 L100 100 L0 50 Z" />
+        <path fill="currentColor" d="M50 50 L100 0 L100 100 L50 50 Z" />
+      </g>
+    </svg>
+  )
+);
+OrigameIcon.displayName = 'OrigameIcon';
