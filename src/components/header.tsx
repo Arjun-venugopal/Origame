@@ -40,6 +40,9 @@ export default function Header() {
   const navLinks = [
     { name: 'Home', href: '/', number: '01' },
     { name: 'About', href: '/#about', number: '02' },
+    { name: 'Projects', href: '#', number: '04' },
+    { name: 'Contact', href: '#contact', number: '05' },
+    { name: 'FAQ', href: '#faq', number: '06' },
   ];
 
   const serviceLinks = [
@@ -77,12 +80,9 @@ export default function Header() {
 
   const NavContent = () => (
     <>
-      {navLinks.map(link => (
-        <Link key={link.name} href={link.href} className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors">
-          {link.name}
-        </Link>
-      ))}
-       <DropdownMenu>
+      <Link href="/" className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors">Home</Link>
+      <Link href="/#about" className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors">About</Link>
+      <DropdownMenu>
         <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-foreground/80 hover:text-primary transition-colors focus:outline-none">
           Service <ChevronDown className="w-4 h-4" />
         </DropdownMenuTrigger>
@@ -100,6 +100,9 @@ export default function Header() {
           ))}
         </DropdownMenuContent>
       </DropdownMenu>
+       <Link href="#" className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors">Projects</Link>
+       <Link href="#contact" className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors">Contact</Link>
+       <Link href="#faq" className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors">FAQ</Link>
     </>
   );
 
@@ -121,24 +124,18 @@ export default function Header() {
                   </SheetTrigger>
                   <SheetContent side="left" className="bg-primary text-primary-foreground p-0 flex flex-col">
                     <div className="flex justify-between items-center p-6 border-b border-primary-foreground/20">
+                       <Link href="/" className="flex items-center gap-2">
+                          <span className="text-xl font-bold tracking-tighter text-primary-foreground">ELEVATURA</span>
+                       </Link>
                       <SheetClose asChild>
                          <Button variant="ghost" size="icon" className="bg-primary-foreground text-primary rounded-full w-10 h-10 hover:bg-primary-foreground/90">
                             <X />
                             <span className="sr-only">Close menu</span>
                           </Button>
                       </SheetClose>
-                      <Link href="#contact" onClick={() => setMobileMenuOpen(false)}>
-                        <Button className="rounded-full bg-foreground text-background hover:bg-foreground/80">Contact</Button>
-                      </Link>
                     </div>
                     <div className="flex-1 flex flex-col justify-center">
                       <nav className="flex flex-col">
-                        {navLinks.map(link => (
-                          <Link key={link.name} href={link.href} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-4 px-6 py-4 text-3xl font-medium border-b border-primary-foreground/20 transition-colors hover:bg-primary/90">
-                            <span className="text-primary-foreground/50">{link.number}</span>
-                            <span>{link.name}</span>
-                          </Link>
-                        ))}
                          <Accordion type="single" collapsible className="w-full">
                           <AccordionItem value="item-1" className="border-b border-primary-foreground/20">
                             <AccordionTrigger className="flex items-center gap-4 px-6 py-4 text-3xl font-medium transition-colors hover:bg-primary/90 hover:no-underline">
@@ -156,20 +153,23 @@ export default function Header() {
                             </AccordionContent>
                           </AccordionItem>
                         </Accordion>
+                        {navLinks.map(link => (
+                          <Link key={link.name} href={link.href} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-4 px-6 py-4 text-3xl font-medium border-b border-primary-foreground/20 transition-colors hover:bg-primary/90">
+                            <span className="text-primary-foreground/50">{link.number}</span>
+                            <span>{link.name}</span>
+                          </Link>
+                        ))}
                       </nav>
                     </div>
-                    <div className="flex justify-around items-center p-6 mt-auto">
-                        {socialLinks.map((social, index) => (
-                           <Link key={index} href={social.href} target="_blank" rel="noopener noreferrer" className="text-primary-foreground hover:text-primary-foreground/80">
-                             <social.icon className="w-6 h-6" />
-                           </Link>
-                        ))}
+                     <div className="p-6 mt-auto">
+                        <Button className="w-full rounded-full bg-foreground text-background hover:bg-foreground/80">Get Started Today</Button>
                     </div>
                   </SheetContent>
                 </Sheet>
               </div>
               <Link href="/" className="flex items-center gap-2">
-                <span className="text-xl font-bold tracking-tighter">origame.in</span>
+                 <span className="w-3 h-3 bg-accent rounded-full"></span>
+                <span className="text-xl font-bold tracking-tighter">ELEVATURA</span>
               </Link>
           </div>
 
@@ -178,7 +178,7 @@ export default function Header() {
           </nav>
           
           <div className="hidden md:block">
-            <Button className="rounded-full bg-foreground text-background hover:bg-foreground/80">Get in touch <ArrowRight /></Button>
+            <Button className="rounded-full bg-foreground text-background hover:bg-foreground/80">Get Started Today</Button>
           </div>
         </div>
       </div>

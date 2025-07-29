@@ -7,8 +7,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
-import { ArrowRight, Code, Layers, Smartphone, PenTool } from 'lucide-react';
-import { OrigameIcon, AsteriskIcon } from '@/components/icons';
+import { ArrowRight, ArrowUpRight, Code, Layers, Smartphone, PenTool } from 'lucide-react';
+import { OrigameIcon, AsteriskIcon, AwardIcon } from '@/components/icons';
 import Image from 'next/image';
 import {
   Accordion,
@@ -27,9 +27,11 @@ export default function HomePage() {
       // Hero section animations
       gsap.fromTo('.hero-title', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.2 });
       gsap.fromTo('.hero-subtitle', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.4 });
-      gsap.fromTo('.hero-cta', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.6 });
-      gsap.fromTo('.hero-image', { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 1.2, ease: 'power3.out', delay: 0.8 });
-      
+      gsap.fromTo('.hero-cta-group', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.6 });
+      gsap.fromTo('.hero-image-main', { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 1.2, ease: 'power3.out', delay: 0.8 });
+      gsap.fromTo('.hero-image-secondary', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 1.2 });
+      gsap.fromTo('.hero-arrow-button', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 1, ease: 'back.out(1.7)', delay: 1.4 });
+
       // Generic section animations
       const sections = gsap.utils.toArray<HTMLElement>('.animated-section');
       sections.forEach((section) => {
@@ -128,22 +130,42 @@ export default function HomePage() {
       <main>
         <section id="home" className="hero-section relative pt-32 pb-16 md:pt-48 md:pb-24 overflow-hidden">
           <div className="container">
-            <div className="grid md:grid-cols-2 gap-8 items-center mb-12">
-              <h1 className="hero-title text-5xl md:text-7xl font-bold tracking-tighter leading-tight">
-                Crafting your fantasies with a twist of <br />
-                <span className="inline-flex items-center"><AsteriskIcon className="w-16 h-16 mr-4" /> creativity</span>
-              </h1>
-              <div className="flex flex-col items-start gap-6">
-                <p className="hero-subtitle text-base md:text-lg text-muted-foreground max-w-md">
-                  We are more than just a design studio—we are a creative powerhouse dedicated to transforming ideas into stunning visuals and immersive experiences.
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div className="max-w-xl">
+                 <h1 className="hero-title text-4xl md:text-6xl font-bold tracking-tight text-foreground">
+                  Elevate Your <br/>
+                  Home with Elegant, <br/>
+                  <span className="relative">
+                    Personalized
+                    <span className="absolute -top-4 -right-8 w-12 h-12 bg-accent/20 rounded-full -z-10"></span>
+                  </span>
+                   Interior Design
+                </h1>
+                <p className="hero-subtitle mt-6 text-muted-foreground">
+                  Transform your space with custom interiors that blend sophistication, comfort, and style. Designed for modern living, curated for timeless appeal.
                 </p>
-                <div className="hero-cta">
-                  <Button size="lg" className="rounded-full shadow-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300">Start Project</Button>
+                <div className="hero-cta-group mt-8 flex items-center gap-6">
+                  <Button size="lg" className="rounded-full bg-accent text-accent-foreground hover:bg-accent/90 shadow-lg px-8">
+                    Get Started Today
+                  </Button>
+                  <div className="flex items-center gap-2">
+                     <AwardIcon className="w-16 h-16 text-muted-foreground/50" />
+                  </div>
                 </div>
               </div>
-            </div>
-            <div className="hero-image mt-16">
-                 <Image src="https://placehold.co/1200x600.png" alt="Team working on laptops" data-ai-hint="team collaboration" width={1200} height={600} className="rounded-lg shadow-2xl w-full" />
+              <div className="relative">
+                <div className="hero-image-main aspect-[4/4] relative">
+                  <Image src="https://placehold.co/600x600.png" alt="Modern living room" data-ai-hint="modern living room" layout="fill" className="rounded-3xl object-cover shadow-2xl" />
+                </div>
+                <div className="hero-image-secondary absolute -top-8 -left-8 w-40 h-28 bg-background p-2 rounded-2xl shadow-xl">
+                   <Image src="https://placehold.co/200x150.png" alt="Interior design detail" data-ai-hint="interior design detail" width={200} height={150} className="rounded-xl object-cover w-full h-full" />
+                </div>
+                <div className="hero-arrow-button absolute -bottom-8 -right-8">
+                  <Button size="icon" className="w-20 h-20 bg-accent text-accent-foreground rounded-full shadow-lg hover:bg-accent/90">
+                    <ArrowUpRight className="w-8 h-8"/>
+                  </Button>
+                </div>
+              </div>
             </div>
           </div>
         </section>
