@@ -1,54 +1,58 @@
-import { OrigameIcon } from '@/components/icons';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Github, Twitter, Linkedin } from 'lucide-react';
 import Link from 'next/link';
+import { AsteriskIcon } from './icons';
 
 export default function Footer() {
   return (
-    <footer className="bg-secondary">
+    <footer className="bg-background text-foreground">
       <div className="container mx-auto px-4 py-16">
-        <div className="grid lg:grid-cols-3 gap-12">
-          <div className="lg:col-span-1">
-             <Link href="/" className="flex items-center gap-2 mb-4">
-                <span className="text-xl font-bold tracking-tighter">origame.in</span>
-              </Link>
-              <p className="text-muted-foreground text-sm max-w-xs">Crafting Digital Experiences with Precision and Flair.</p>
-              <div className="flex gap-4 mt-6">
-                <Link href="#" aria-label="Twitter"><Button variant="ghost" size="icon"><Twitter className="w-5 h-5 text-muted-foreground hover:text-primary" /></Button></Link>
-                <Link href="#" aria-label="Github"><Button variant="ghost" size="icon"><Github className="w-5 h-5 text-muted-foreground hover:text-primary" /></Button></Link>
-                <Link href="#" aria-label="LinkedIn"><Button variant="ghost" size="icon"><Linkedin className="w-5 h-5 text-muted-foreground hover:text-primary" /></Button></Link>
-              </div>
+        
+        {/* CTA Section */}
+        <div className="grid md:grid-cols-2 gap-8 items-center mb-12">
+          <div>
+            <h2 className="text-3xl font-bold tracking-tight">Interested in working together?</h2>
+            <p className="text-muted-foreground mt-2">We're excited to hear about your vision and explore how we can bring it to life together.</p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-8 lg:col-span-2">
-            <div>
-              <h4 className="font-semibold mb-4">Product</h4>
-              <ul className="space-y-3">
-                <li><Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">Features</Link></li>
-                <li><Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">Pricing</Link></li>
-                <li><Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">Case Studies</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold mb-4">Company</h4>
-              <ul className="space-y-3">
-                <li><Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">About Us</Link></li>
-                <li><Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">Careers</Link></li>
-                <li><Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">Contact</Link></li>
-              </ul>
-            </div>
-             <div>
-              <h4 className="font-semibold mb-4">Legal</h4>
-              <ul className="space-y-3">
-                <li><Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">Privacy Policy</Link></li>
-                <li><Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">Terms of Service</Link></li>
-              </ul>
-            </div>
+          <div className="flex md:justify-end">
+            <Button size="lg" className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg">
+              Let's Work Together
+            </Button>
           </div>
         </div>
-        <div className="mt-12 pt-8 border-t border-border/50 text-center text-sm text-muted-foreground">
-          <p>© {new Date().getFullYear()} Origame Reimagined. All rights reserved.</p>
+
+        <hr className="border-border" />
+
+        {/* Contact and Nav Section */}
+        <div className="grid md:grid-cols-2 gap-8 items-center my-8">
+          <div>
+            <p className="font-semibold">Email Us</p>
+            <a href="mailto:example@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">example@gmail.com</a>
+          </div>
+          <div className="relative flex md:justify-end items-center">
+            <AsteriskIcon className="absolute right-0 top-1/2 -translate-y-1/2 w-24 h-24 text-border opacity-50 -z-10" />
+            <nav className="flex gap-6">
+              <Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">Home</Link>
+              <Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">About</Link>
+              <Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">Service</Link>
+              <Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">Contact</Link>
+            </nav>
+          </div>
         </div>
+
+        <hr className="border-border" />
+
+        {/* Branding Section */}
+        <div className="py-12 my-4">
+          <h1 className="text-8xl font-bold text-center tracking-tighter">Origame</h1>
+        </div>
+
+        <hr className="border-border" />
+
+        {/* Copyright */}
+        <div className="mt-8 text-center text-sm text-muted-foreground">
+          <p>© {new Date().getFullYear()} Origame. All rights reserved.</p>
+        </div>
+
       </div>
     </footer>
   );

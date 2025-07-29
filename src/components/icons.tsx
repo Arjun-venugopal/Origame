@@ -17,3 +17,25 @@ export const OrigameIcon = React.forwardRef<SVGSVGElement, React.SVGProps<SVGSVG
   )
 );
 OrigameIcon.displayName = 'OrigameIcon';
+
+
+export const AsteriskIcon = React.forwardRef<SVGSVGElement, React.SVGProps<SVGSVGElement>>(
+  (props, ref) => (
+    <svg
+      ref={ref}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}
+    >
+      <path d="M12 2v20" />
+      <path d="M4 8l16 8" />
+      <path d="M4 16l16-8" />
+    </svg>
+  )
+);
+AsteriskIcon.displayName = 'AsteriskIcon';
