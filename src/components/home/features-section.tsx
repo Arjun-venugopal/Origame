@@ -18,17 +18,17 @@ export default function FeaturesSection() {
               <h2 className="section-title text-3xl md:text-4xl font-bold tracking-tight">Core Features</h2>
               <p className="section-content mt-4 text-muted-foreground">Everything you need to build an award-winning digital presence.</p>
             </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mt-12">
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
               {features.map((feature, index) => (
-                <Card key={index} className="section-content bg-background border-border/50 hover:border-primary/50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                <Card key={index} className="section-content bg-background border-border/50 hover:border-primary/50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 rounded-2xl">
                   <CardHeader>
-                    <div className="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4">
-                       <feature.icon className="w-6 h-6" />
+                    <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4">
+                       <feature.icon className="w-5 h-5" />
                     </div>
-                    <CardTitle>{feature.title}</CardTitle>
+                    <CardTitle className="text-base">{feature.title}</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-muted-foreground text-sm">{feature.description}</p>
+                    <p className="text-muted-foreground text-xs">{feature.description}</p>
                   </CardContent>
                 </Card>
               ))}
