@@ -62,8 +62,8 @@ export default function ServicesSection() {
                                     <ArrowRight className="w-4 h-4" />
                                 </Button>
                             </div>
-                            <div className="flex items-center justify-center h-full">
-                                <Image src={service.image} alt={service.title} data-ai-hint={service.imageHint} width={200} height={200} className="rounded-lg object-cover w-full h-full aspect-square" />
+                            <div className="flex items-center justify-center h-full sm:h-hidden">
+                                <Image src={service.image} alt={service.title} data-ai-hint={service.imageHint} width={200} height={200} className="rounded-lg object-cover w-auto h-auto sx:hidden aspect-square" />
                             </div>
                         </CardContent>
                         </Card>
