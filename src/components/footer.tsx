@@ -1,8 +1,18 @@
+
+"use client";
+
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { AsteriskIcon } from './icons';
+import React, { useEffect, useState } from 'react';
 
 export default function Footer() {
+  const [year, setYear] = useState(new Date().getFullYear());
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+
   return (
     <footer className="bg-background text-foreground">
       <div className="container">
@@ -50,7 +60,7 @@ export default function Footer() {
 
         {/* Copyright */}
         <div className="mt-8 pb-8 text-center text-sm text-muted-foreground">
-          <p>© {new Date().getFullYear()} Origame. All rights reserved.</p>
+          <p>© {year} Origame. All rights reserved.</p>
         </div>
 
       </div>
