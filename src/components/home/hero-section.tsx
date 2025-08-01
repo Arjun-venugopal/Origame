@@ -37,7 +37,7 @@ export default function HeroSection() {
             data-ai-hint="teamwork office"
             width={600}
             height={400}
-            className="rounded-2xl shadow-2xl w-full h-auto md:h-[10cm] object-cover aspect-[2/1]"
+            className="rounded-2xl shadow-2xl w-full h-auto lg:h-[10cm] object-cover aspect-[2/1]"
           />
         </div>
       </div>

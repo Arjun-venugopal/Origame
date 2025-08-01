@@ -10,7 +10,7 @@ export default function AboutSection() {
         <section id="about" className="animated-section py-10 md:py-9 bg-background">
           <div className="container"> 
             <p className="section-title mb-2 text-sm text-muted-foreground ">Origame</p>
-            <div className=" text-left md:ml-[20cm]  mx-auto">
+            <div className=" text-left lg:ml-[20cm]  mx-auto">
               <h2 className="section-title text-3xl md:text-4xl  xl:text-5xl font-bold tracking-tight leading-tight">
                    Folding Vision into Reality.
               </h2>
