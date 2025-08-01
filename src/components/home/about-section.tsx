@@ -24,7 +24,7 @@ export default function AboutSection() {
               {/* Card 1: Rose Glow */}
               <div className="section-content relative rounded-lg overflow-hidden h-[5cm] md:h-96 text-white p-6 flex flex-col justify-between">
                 <Image
-                    src="https://img.freepik.com/free-photo/vibrant-colors-flow-like-liquid-digital-art-masterpiece_971963-3522.jpg"
+                    src="https://images.unsplash.com/photo-1753496295008-3fa48ff500fc?q=80&w=1174.jpg"
                     alt="Abstract pink aura"
                     data-ai-hint="pink aura"
                     layout="fill"
@@ -58,11 +58,11 @@ export default function AboutSection() {
               </div>
 
               {/* Card 3: Upload */}
-              <div className="section-content relative rounded-lg overflow-hidden h-96 bg-black text-white p-6 flex flex-col justify-center  text-center">
-                 <div className="space-y-4">
-                    <h3 className="font-semibold text-lg">What energy are you radiating today?</h3>
+              <div className="section-content relative rounded-lg overflow-hidden h-96 bg-black text-white p-6 flex flex-col justify-between ">
+                 <div className="space-y-4 relative z-10">
+                    <h3 className="font-semibold text-lg">Interested in working together?</h3>
                     <Button variant="secondary" className="bg-white text-black hover:bg-white/90">
-                         <Upload className="mr-2 h-4 w-4" /> Upload Photo
+                        Get in touch
                     </Button>
                  </div>
               </div>

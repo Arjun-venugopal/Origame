@@ -79,15 +79,15 @@ export default function Header() {
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
-                   <Link href="/" legacyBehavior={false}>
-                      <NavigationMenuLink className={navigationMenuTriggerStyle()} asChild={false}>
+                   <Link href="/" legacyBehavior passHref>
+                      <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                       Home
                       </NavigationMenuLink>
                   </Link>
                 </NavigationMenuItem>
                 <NavigationMenuItem>
-                   <Link href="/#about" legacyBehavior={false}>
-                      <NavigationMenuLink className={navigationMenuTriggerStyle()} asChild={false}>
+                   <Link href="/#about" legacyBehavior passHref>
+                      <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                       About
                       </NavigationMenuLink>
                   </Link>
@@ -110,8 +110,8 @@ export default function Header() {
                   </NavigationMenuContent>
                 </NavigationMenuItem>
                 <NavigationMenuItem>
-                   <Link href="/contact" legacyBehavior={false}>
-                      <NavigationMenuLink className={navigationMenuTriggerStyle()} asChild={false}>
+                   <Link href="/contact" legacyBehavior passHref>
+                      <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                       Contact
                       </NavigationMenuLink>
                   </Link>
@@ -166,6 +166,7 @@ export default function Header() {
                     <Link href="/services/branding-identity" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Gem className="w-6 h-6"/></Link>
                     <Link href="/services/digital-marketing" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Megaphone className="w-6 h-6"/></Link>
                     <Link href="/services/web-development" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Code className="w-6 h-6"/></Link>
+                    <Link href="/services/ux-ui-design" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Palette className="w-6 h-6"/></Link>
                 </div>
               </SheetContent>
             </Sheet>
