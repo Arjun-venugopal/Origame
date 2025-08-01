@@ -10,7 +10,6 @@ import HeroSection from '@/components/home/hero-section';
 import AboutSection from '@/components/home/about-section';
 import ServicesSection from '@/components/home/services-section';
 import FeaturesSection from '@/components/home/features-section';
-import ProcessSection from '@/components/home/process-section';
 import FaqSection from '@/components/home/faq-section';
 import ContactSection from '@/components/home/contact-section';
 
@@ -80,7 +79,6 @@ export default function HomePage() {
         <AboutSection />
         <ServicesSection />
         <FeaturesSection />
-        <ProcessSection />
         <FaqSection />
         <ContactSection />
       </main>

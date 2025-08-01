@@ -18,7 +18,6 @@ export const OrigameIcon = React.forwardRef<SVGSVGElement, React.SVGProps<SVGSVG
 );
 OrigameIcon.displayName = 'OrigameIcon';
 
-
 export const AsteriskIcon = React.forwardRef<SVGSVGElement, React.SVGProps<SVGSVGElement>>(
   (props, ref) => (
     <svg
@@ -32,9 +31,36 @@ export const AsteriskIcon = React.forwardRef<SVGSVGElement, React.SVGProps<SVGSV
       xmlns="http://www.w3.org/2000/svg"
       {...props}
     >
-      <path d="M12 2v20" />
-      <path d="M4 8l16 8" />
-      <path d="M4 16l16-8" />
+      {/* Keyboard outline */}
+      <rect x="2" y="6" width="20" height="12" rx="2" />
+      
+      {/* Top row keys */}
+      <rect x="4" y="8" width="1.5" height="1.5" rx="0.3" fill="currentColor" />
+      <rect x="6.5" y="8" width="1.5" height="1.5" rx="0.3" fill="currentColor" />
+      <rect x="9" y="8" width="1.5" height="1.5" rx="0.3" fill="currentColor" />
+      <rect x="11.5" y="8" width="1.5" height="1.5" rx="0.3" fill="currentColor" />
+      <rect x="14" y="8" width="1.5" height="1.5" rx="0.3" fill="currentColor" />
+      <rect x="16.5" y="8" width="1.5" height="1.5" rx="0.3" fill="currentColor" />
+      <rect x="19" y="8" width="1.5" height="1.5" rx="0.3" fill="currentColor" />
+      
+      {/* Middle row keys */}
+      <rect x="4" y="10.5" width="1.5" height="1.5" rx="0.3" fill="currentColor" />
+      <rect x="6.5" y="10.5" width="1.5" height="1.5" rx="0.3" fill="currentColor" />
+      <rect x="9" y="10.5" width="1.5" height="1.5" rx="0.3" fill="currentColor" />
+      <rect x="11.5" y="10.5" width="1.5" height="1.5" rx="0.3" fill="currentColor" />
+      <rect x="14" y="10.5" width="1.5" height="1.5" rx="0.3" fill="currentColor" />
+      <rect x="16.5" y="10.5" width="1.5" height="1.5" rx="0.3" fill="currentColor" />
+      <rect x="19" y="10.5" width="1.5" height="1.5" rx="0.3" fill="currentColor" />
+      
+      {/* Bottom row keys */}
+      <rect x="4" y="13" width="1.5" height="1.5" rx="0.3" fill="currentColor" />
+      <rect x="6.5" y="13" width="1.5" height="1.5" rx="0.3" fill="currentColor" />
+      <rect x="9" y="13" width="1.5" height="1.5" rx="0.3" fill="currentColor" />
+      
+      {/* Spacebar */}
+      <rect x="11.5" y="13" width="7" height="1.5" rx="0.3" fill="currentColor" />
+      
+      <rect x="19" y="13" width="1.5" height="1.5" rx="0.3" fill="currentColor" />
     </svg>
   )
 );
