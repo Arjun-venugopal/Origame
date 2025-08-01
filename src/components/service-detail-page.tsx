@@ -8,12 +8,17 @@ import { Button } from '@/components/ui/button';
 import { Check } from 'lucide-react';
 import Link from 'next/link';
 
+interface Feature {
+    title: string;
+    description: string;
+}
+
 interface Service {
     title: string;
     description: string;
     image: string;
     imageHint: string;
-    features: string[];
+    features: (string | Feature)[];
 }
 
 interface ServiceDetailPageProps {
@@ -63,7 +68,14 @@ export default function ServiceDetailPage({ service, children }: ServiceDetailPa
                     <div className="flex-shrink-0 w-6 h-6 rounded-full bg-green-500/10 text-green-500 flex items-center justify-center mr-4 mt-1">
                       <Check className="w-4 h-4" />
                     </div>
-                    <span className="text-lg text-foreground">{feature}</span>
+                    {typeof feature === 'string' ? (
+                        <span className="text-lg text-foreground">{feature}</span>
+                    ) : (
+                        <div className="flex flex-col">
+                            <span className="text-lg font-semibold text-foreground">{feature.title}</span>
+                            <span className="text-muted-foreground">{feature.description}</span>
+                        </div>
+                    )}
                   </li>
                 ))}
               </ul>
