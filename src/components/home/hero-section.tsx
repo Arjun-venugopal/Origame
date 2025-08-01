@@ -1,4 +1,3 @@
-
 "use client"
 
 import { Button } from '@/components/ui/button';
@@ -9,12 +8,12 @@ export default function HeroSection() {
 
   return (
     <section id="home" className="hero-section relative pt-32 pb-16 md:pt-40 md:pb-20 bg-background">
-      <div className="container">
-        <div className="grid lg:flex gap-8  lg:text-left">
+      <div className="container px-4 mx-auto">
+        <div className="grid lg:flex gap-8">
           <div className="max-w-auto mx-auto lg:mx-0">
-            <h1 className="hero-title text-4xl md:text-6xl lg:text-7xl font-instrument-sans font-bold ml-10xl tracking-tighter text-foreground leading-tight md:leading-tight lg:leading-tight">
+            <h1 className="hero-title text-4xl md:text-6xl lg:text-7xl font-instrument-sans font-bold tracking-tighter text-foreground leading-tight lg:leading-tight lg:leading-tight">
               Crafting your fantasies <br />
-              with a twist of <br/>
+              with a twist of <br />
               <span className="inline-flex items-center"><AsteriskIcon className="w-8 h-8 md:w-12 md:h-20 text-primary mx-2" /> creativity</span>
             </h1>
           </div>

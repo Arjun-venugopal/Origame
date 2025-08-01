@@ -25,10 +25,7 @@ export default function HomePage() {
       gsap.fromTo('.hero-title', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.2 });
       gsap.fromTo('.hero-subtitle', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.4 });
       gsap.fromTo('.hero-cta-group', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.6 });
-      gsap.fromTo('.hero-features', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.8 });
       
-
-      // Generic section animations
       const sections = gsap.utils.toArray<HTMLElement>('.animated-section');
       sections.forEach((section) => {
         const title = section.querySelector('.section-title');
@@ -44,13 +41,13 @@ export default function HomePage() {
         });
 
         if (title) {
-          tl.fromTo(title, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' });
+          tl.fromTo(title, { opacity: 0, y: 40, visibility: 'hidden' }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', visibility: 'visible' });
         }
         
         if (content.length > 0) {
           tl.fromTo(content, 
-            { opacity: 0, y: 40 }, 
-            { opacity: 1, y: 0, duration: 0.8, stagger: 0.2, ease: 'power3.out' }, 
+            { opacity: 0, y: 40, visibility: 'hidden' }, 
+            { opacity: 1, y: 0, duration: 0.8, stagger: 0.2, ease: 'power3.out', visibility: 'visible' }, 
             title ? '-=0.6' : '0'
           );
         }

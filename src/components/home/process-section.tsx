@@ -18,13 +18,13 @@ export default function ProcessSection() {
               <div className="relative z-10">
                 <div className="text-center max-w-2xl mx-auto">
                   <h2 className="section-title text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
-                    Bigger, <span className="font-light">Bolder</span> and Better
+                    Our Creative Process
                   </h2>
                   <div className="flex justify-center my-6">
                     <div className="w-24 h-px bg-primary-foreground/50"></div>
                   </div>
                   <p className="section-content mt-4 text-primary-foreground/80">
-                    We create bold solutions that elevate your brand through impactful storytelling, dynamic design, cutting-edge technology, and strategic insights, captivating your audience.
+                    We follow a proven process to ensure every project is a success, from initial concept to final delivery.
                   </p>
                 </div>
                 <div className="grid md:grid-cols-3 gap-6 mt-12 md:mt-16">
