@@ -66,7 +66,7 @@ export default function Header() {
 
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border/50">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border/50 shadow-sm">
       <div className="container">
         <div className="flex justify-between items-center h-20">
           <div className="flex items-center gap-4">
@@ -79,17 +79,17 @@ export default function Header() {
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
-                  <Link href="/" legacyBehavior passHref>
-                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                   <Link href="/" passHref>
+                      <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                       Home
-                    </NavigationMenuLink>
+                      </NavigationMenuLink>
                   </Link>
                 </NavigationMenuItem>
                 <NavigationMenuItem>
-                  <Link href="/#about" legacyBehavior passHref>
-                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                   <Link href="/#about" passHref>
+                      <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                       About
-                    </NavigationMenuLink>
+                      </NavigationMenuLink>
                   </Link>
                 </NavigationMenuItem>
                 <NavigationMenuItem>
@@ -110,10 +110,10 @@ export default function Header() {
                   </NavigationMenuContent>
                 </NavigationMenuItem>
                 <NavigationMenuItem>
-                  <Link href="/contact" legacyBehavior passHref>
-                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                   <Link href="/contact" passHref>
+                      <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                       Contact
-                    </NavigationMenuLink>
+                      </NavigationMenuLink>
                   </Link>
                 </NavigationMenuItem>
               </NavigationMenuList>
@@ -204,4 +204,3 @@ const ListItem = React.forwardRef<
   )
 })
 ListItem.displayName = "ListItem"
-
