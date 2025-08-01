@@ -12,12 +12,12 @@ export default function HeroSection() {
           <div className="container">
             <div className="grid lg:grid-cols-2 gap-12 items-center text-center lg:text-left">
               <div className="max-w-xl mx-auto lg:mx-0">
-                <h1 className="hero-title text-3xl sm:text-2xl md:text-7xl font-bold ml-10xl font-san tracking-tighter text-foreground leading-tight">
+                <h1 className="hero-title text-4xl sm:text-5xl md:text-7xl font-bold ml-10xl font-san tracking-tighter text-foreground leading-tight">
                     Crafting your fantasies with a twist of  <span className="inline-flex items-center"><AsteriskIcon className="w-8 h-8 md:w-12 md:h-12 text-primary mx-2" /> creativity</span>
                 </h1>
               </div>
               <div className="flex flex-col items-center lg:items-start gap-8">
-                <p className="hero-subtitle sm:text-[0.5xl] text-lg text-muted-foreground max-w-md">
+                <p className="hero-subtitle text-lg text-muted-foreground max-w-md">
                     We are more than just a design studio—we are a creative powerhouse dedicated to transforming ideas into stunning visuals and immersive experiences.
                 </p>
                 <div className="hero-cta-group">

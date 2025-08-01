@@ -10,8 +10,8 @@ export default function AboutSection() {
         <section id="about" className="animated-section py-20 md:py-32 bg-background">
           <div className="container"> 
             <p className="section-title text-sm text-muted-foreground mb-4">/ About</p>
-            <div className="text-left max-w-4xl mx-auto md:ml-[200] xl:ml-[600]">
-              <h2 className="section-title text-2xl md:text-3xl xl:text-5xl font-bold tracking-tight leading-tight">
+            <div className="text-left max-w-4xl mx-auto md:ml-0">
+              <h2 className="section-title text-3xl md:text-4xl xl:text-5xl font-bold tracking-tight leading-tight">
                    Folding Vision into Reality.
               </h2>
               <p className="section-content mt-6 text-muted-foreground max-w-3xl">
@@ -24,8 +24,8 @@ export default function AboutSection() {
               {/* Card 1: Rose Glow */}
               <div className="section-content relative rounded-lg overflow-hidden h-96 text-white p-6 flex flex-col justify-between">
                 <Image
-                    src="https://placehold.co/600x800.png"
-                    alt="Rose Glow"
+                    src="https://images.unsplash.com/photo-1558369174-a43163456344?q=80&w=800"
+                    alt="Abstract pink aura"
                     data-ai-hint="pink aura"
                     layout="fill"
                     objectFit="cover"
@@ -42,8 +42,8 @@ export default function AboutSection() {
               {/* Card 2: Indigo Insight */}
               <div className="section-content relative rounded-lg overflow-hidden h-96 text-white p-6 flex flex-col justify-between">
                 <Image
-                    src="https://placehold.co/600x800.png"
-                    alt="Indigo Insight"
+                    src="https://images.unsplash.com/photo-1558369174-a43163456344?q=80&w=800"
+                    alt="Abstract blue and orange aura"
                     data-ai-hint="blue orange aura"
                     layout="fill"
                     objectFit="cover"
@@ -62,7 +62,7 @@ export default function AboutSection() {
                  <div className="space-y-4">
                     <h3 className="font-semibold text-lg">What energy are you radiating today?</h3>
                     <Button variant="secondary" className="bg-white text-black hover:bg-white/90">
-                         
+                         <Upload className="mr-2 h-4 w-4" /> Upload Photo
                     </Button>
                  </div>
               </div>

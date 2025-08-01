@@ -30,14 +30,14 @@ export default function ProcessSection() {
                 <div className="grid md:grid-cols-3 gap-6 mt-12 md:mt-16">
                   {processSteps.map((step) => (
                     <Card key={step.number} className="section-content bg-background/90 backdrop-blur-sm text-foreground shadow-lg rounded-2xl">
-                      <CardHeader className="flex flex-row items-center gap-4 p-4">
-                        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-secondary text-secondary-foreground flex items-center justify-center font-bold text-sm">
+                      <CardHeader className="flex flex-row items-center gap-4 p-4 sm:p-6">
+                        <div className="flex-shrink-0 w-10 h-10 rounded-full bg-secondary text-secondary-foreground flex items-center justify-center font-bold text-lg">
                           {step.number}
                         </div>
-                        <CardTitle className="text-base">{step.title}</CardTitle>
+                        <CardTitle className="text-lg">{step.title}</CardTitle>
                       </CardHeader>
-                      <CardContent className="p-4 pt-0">
-                        <p className="text-muted-foreground text-xs">{step.description}</p>
+                      <CardContent className="p-4 sm:p-6 pt-0">
+                        <p className="text-muted-foreground text-sm">{step.description}</p>
                       </CardContent>
                     </Card>
                   ))}

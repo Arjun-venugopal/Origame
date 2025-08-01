@@ -9,7 +9,7 @@ export default function ContactSection() {
     return (
         <section id="contact" className="animated-section py-20 md:py-32">
           <div className="container">
-            <div className="bg-foreground rounded-lg shadow-2xl p-12 text-center">
+            <div className="bg-foreground rounded-lg shadow-2xl p-8 sm:p-12 text-center">
               <h2 className="section-title text-3xl font-bold text-background">Ready to Fold Your Ideas into Reality?</h2>
               <p className="section-content mt-4 text-background/80 max-w-2xl mx-auto">Let's create something extraordinary together. Contact us to get started on your next project.</p>
               <Link href="/contact">
