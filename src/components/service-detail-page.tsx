@@ -44,7 +44,7 @@ export default function ServiceDetailPage({ service, children }: ServiceDetailPa
                 </Link>
               </div>
               <div className="order-first md:order-last">
-                <Image src={image} alt={title} data-ai-hint={imageHint} width={400} height={300} className="rounded-lg shadow-2xl w-full h-auto" />
+                <Image src={image} alt={title} data-ai-hint={imageHint} width={400} height={300} className="rounded-lg shadow-2xl w-full h-auto object-cover aspect-[4/3]" />
               </div>
             </div>
           </div>

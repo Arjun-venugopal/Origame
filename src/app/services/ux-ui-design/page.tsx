@@ -5,7 +5,7 @@ import {OrigameIcon} from '@/components/icons';
 const uxUiService = {
   title: 'UX/UI Design',
   description: 'We create intuitive and visually appealing user interfaces that provide meaningful and relevant experiences to users, ensuring high engagement and satisfaction.',
-  image: 'https://placehold.co/300x200.png',
+  image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?q=80&w=870',
   imageHint: 'design laptop',
   features: [
     'User-centric research and analysis',

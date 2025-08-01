@@ -13,28 +13,28 @@ export default function ServicesSection() {
         {
           title: 'UX/UI Design & Development',
           description: 'We specialize in user-centered UX/UI design and development to create intuitive, engaging digital experiences.',
-          image: 'https://placehold.co/200x200.png',
+          image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?q=80&w=870',
           imageHint: 'design laptop',
           href: '/services/ux-ui-design'
         },
         {
           title: 'Web Development',
           description: 'We build high-performance, scalable web applications tailored to your business needs.',
-          image: 'https://placehold.co/200x200.png',
+          image: 'https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=870',
           imageHint: 'coding screen',
           href: '/services/web-development'
         },
         {
           title: 'Digital Marketing',
           description: 'Our digital marketing services are designed to increase your online visibility and drive traffic.',
-          image: 'https://placehold.co/200x200.png',
+          image: 'https://images.unsplash.com/photo-1557426272-d580821812c8?q=80&w=870',
           imageHint: 'marketing chart',
           href: '/services/digital-marketing'
         },
         {
           title: 'Branding & Identity',
           description: 'We craft memorable brand identities that resonate with your audience and stand the test of time.',
-          image: 'https://placehold.co/200x200.png',
+          image: 'https://images.unsplash.com/photo-1557426272-fc759fdf7a8d?q=80&w=870',
           imageHint: 'brand moodboard',
           href: '/services/branding-identity'
         },

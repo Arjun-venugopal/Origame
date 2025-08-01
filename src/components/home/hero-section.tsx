@@ -29,12 +29,12 @@ export default function HeroSection() {
             </div>
              <div className="mt-16 md:mt-24">
                  <Image 
-                    src="https://placehold.co/800x400.png" 
+                    src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070" 
                     alt="Team working together"
                     data-ai-hint="teamwork office"
                     width={800}
                     height={400}
-                    className="rounded-2xl shadow-2xl w-full h-auto"
+                    className="rounded-2xl shadow-2xl w-full h-auto object-cover aspect-[2/1]"
                  />
               </div>
           </div>
