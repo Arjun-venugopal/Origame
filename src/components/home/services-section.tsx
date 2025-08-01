@@ -13,28 +13,28 @@ export default function ServicesSection() {
         {
           title: 'UX/UI Design & Development',
           description: 'We specialize in user-centered UX/UI design and development to create intuitive, engaging digital experiences.',
-          image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?q=80&w=870',
+          image: 'https://img.freepik.com/free-vector/website-designer-concept-illustration_114360-352.jpg',
           imageHint: 'design laptop',
           href: '/services/ux-ui-design'
         },
         {
           title: 'Web Development',
           description: 'We build high-performance, scalable web applications tailored to your business needs.',
-          image: 'https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=870',
+          image: 'https://img.freepik.com/free-vector/web-development-concept-with-programmer-ar_107791-17049.jpg',
           imageHint: 'coding screen',
           href: '/services/web-development'
         },
         {
           title: 'Digital Marketing',
           description: 'Our digital marketing services are designed to increase your online visibility and drive traffic.',
-          image: 'https://images.unsplash.com/photo-1557426272-d580821812c8?q=80&w=870',
+          image: 'https://img.freepik.com/free-vector/marketing-concept-illustration_114360-394.jpg',
           imageHint: 'marketing chart',
           href: '/services/digital-marketing'
         },
         {
           title: 'Branding & Identity',
           description: 'We craft memorable brand identities that resonate with your audience and stand the test of time.',
-          image: 'https://images.unsplash.com/photo-1557426272-fc759fdf7a8d?q=80&w=870',
+          image: 'https://img.freepik.com/free-vector/branding-concept-illustration_114360-1282.jpg',
           imageHint: 'brand moodboard',
           href: '/services/branding-identity'
         },

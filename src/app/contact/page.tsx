@@ -1,4 +1,4 @@
-import ContactPage from '@/components/contact-page';
+import ContactPage from '@/app/contact/contact-page';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 

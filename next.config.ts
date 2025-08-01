@@ -40,6 +40,12 @@ const nextConfig: NextConfig = {
         hostname: 'www.freepik.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'img.freepik.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },

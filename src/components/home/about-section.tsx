@@ -7,10 +7,10 @@ import Image from 'next/image';
 
 export default function AboutSection() {
     return (
-        <section id="about" className="animated-section py-24 md:py-32 bg-background">
+        <section id="about" className="animated-section py-10 md:py-9 bg-background">
           <div className="container"> 
-            <p className="section-title text-center mb-4 md:text-left text-sm text-muted-foreground ">Origame</p>
-            <div className="text-center md:text-left md:ml-34  mx-auto">
+            <p className="section-title mb-2 text-sm text-muted-foreground ">Origame</p>
+            <div className=" text-left md:ml-[20cm]  mx-auto">
               <h2 className="section-title text-3xl md:text-4xl  xl:text-5xl font-bold tracking-tight leading-tight">
                    Folding Vision into Reality.
               </h2>
@@ -22,9 +22,9 @@ export default function AboutSection() {
             <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
               
               {/* Card 1: Rose Glow */}
-              <div className="section-content relative rounded-lg overflow-hidden h-96 text-white p-6 flex flex-col justify-between">
+              <div className="section-content relative rounded-lg overflow-hidden h-[5cm] md:h-96 text-white p-6 flex flex-col justify-between">
                 <Image
-                    src="https://images.unsplash.com/photo-1558369174-a43163456344?q=80&w=800"
+                    src="https://img.freepik.com/free-photo/vibrant-colors-flow-like-liquid-digital-art-masterpiece_971963-3522.jpg"
                     alt="Abstract pink aura"
                     data-ai-hint="pink aura"
                     layout="fill"
@@ -42,7 +42,7 @@ export default function AboutSection() {
               {/* Card 2: Indigo Insight */}
               <div className="section-content relative rounded-lg overflow-hidden h-96 text-white p-6 flex flex-col justify-between">
                 <Image
-                    src="https://images.unsplash.com/photo-1558369174-a43163456344?q=80&w=800"
+                    src="https://img.freepik.com/premium-photo/futuristic-wallpaper-abstract-background-with-glowing-lines_919369-1815.jpg"
                     alt="Abstract blue and orange aura"
                     data-ai-hint="blue orange aura"
                     layout="fill"

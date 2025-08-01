@@ -5,7 +5,7 @@ import {OrigameIcon} from '@/components/icons';
 const webDevService = {
   title: 'Web Development',
   description: 'We build high-performance, scalable, and secure web applications tailored to your business needs, using the latest technologies and best practices.',
-  image: 'https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=870',
+  image: 'https://img.freepik.com/free-vector/web-development-concept-with-programmer-ar_107791-17049.jpg',
   imageHint: 'coding screen',
   features: [
     'Custom Website and Web App Development',
