@@ -1,3 +1,4 @@
+
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -31,6 +32,7 @@ export default {
         body: ['Poppins', 'sans-serif'],
         headline: ['Poppins', 'sans-serif'],
         code: ['monospace'],
+        'instrument-sans': ['"Instrument Sans"', 'sans-serif'],
       },
       colors: {
         background: 'hsl(var(--background))',
