@@ -1,3 +1,4 @@
+
 "use client"
 
 import { Button } from '@/components/ui/button';
@@ -42,13 +43,13 @@ export default function ServicesSection() {
     <section id="services" className="animated-section py-12 md:py-32">
       <div className="container px-4">
         <div className="mb-12">
-          <p className="text-muted-foreground">Explore</p>
-          <h2 className="text-3xl md:text-5xl font-bold">Services</h2>
+          <p className="text-muted-foreground section-content">Explore</p>
+          <h2 className="text-3xl md:text-5xl font-bold section-title">Services</h2>
         </div>
         
         <div className="grid sm:grid-cols-2 gap-6">
           {services.map((service, index) => (
-            <Link key={index} href={service.href} className="group">
+            <Link key={index} href={service.href} className="group service-card">
               <Card className="group-hover:shadow-xl transition-all duration-300 group-hover:-translate-y-1 rounded-2xl overflow-hidden h-full">
                 <CardContent className="p-0">
                   {/* Mobile: Vertical */}
