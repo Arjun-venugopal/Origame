@@ -51,7 +51,7 @@ export default function ServicesSection() {
                   {services.map((service, index) => (
                     <Link key={index} href={service.href} className="group">
                         <Card className="section-content bg-card border-border/50 group-hover:border-primary/50 group-hover:shadow-xl transition-all duration-300 transform group-hover:-translate-y-1 rounded-2xl overflow-hidden h-full">
-                        <CardContent className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-6 items-start h-full">
+                        <CardContent className="p-6 grid grid-cols-1 sm:grid-rows-1 gap-6 items-start h-full">
                             <div className="flex flex-col gap-6 justify-between h-full">
                                 <div className="space-y-4">
                                     <OrigameIcon className="w-8 h-8 text-foreground" />
@@ -62,7 +62,7 @@ export default function ServicesSection() {
                                     <ArrowRight className="w-4 h-4" />
                                 </Button>
                             </div>
-                            <div className="items-center justify-center h-full hidden sm:flex">
+                            <div className="items-center justify-center h-full ">
                                 <Image src={service.image} alt={service.title} data-ai-hint={service.imageHint} width={200} height={200} className="rounded-lg object-cover aspect-square" />
                             </div>
                         </CardContent>

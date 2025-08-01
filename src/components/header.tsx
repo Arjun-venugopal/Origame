@@ -66,9 +66,9 @@ export default function Header() {
 
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border/50">
       <div className="container">
-        <div className="flex justify-between items-center h-24">
+        <div className="flex justify-between items-center h-20">
           <div className="flex items-center gap-4">
             <Link href="/" className="flex items-center gap-2">
               <span className="text-xl font-bold tracking-tight">origame.in</span>
@@ -136,14 +136,14 @@ export default function Header() {
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="bg-primary text-primary-foreground p-0 flex flex-col w-full h-full">
-                <div className="flex justify-between items-center p-6 border-b border-primary-foreground/20">
+                <div className="flex justify-between items-center p-4 border-b border-primary-foreground/20">
                     <SheetClose asChild>
                       <Button variant="ghost" size="icon" className="hover:bg-primary-foreground/10">
                           <X className="w-8 h-8" />
                           <span className="sr-only">Close menu</span>
                       </Button>
                     </SheetClose>
-                    <Button asChild className="rounded-full bg-primary-foreground text-primary hover:bg-primary-foreground/90">
+                    <Button asChild className="rounded-full bg-primary-foreground text-primary hover:bg-primary-foreground/90 text-sm h-auto px-4 py-2">
                        <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>Contact</Link>
                     </Button>
                 </div>
@@ -154,18 +154,18 @@ export default function Header() {
                         key={link.title} 
                         href={link.href} 
                         onClick={() => setMobileMenuOpen(false)} 
-                        className="flex items-center gap-8 px-6 py-4 text-3xl font-medium transition-colors hover:bg-primary-foreground/10 border-b border-primary-foreground/20"
+                        className="flex items-center gap-6 px-6 py-4 text-2xl font-medium transition-colors hover:bg-primary-foreground/10 border-b border-primary-foreground/20"
                       >
-                         <span className="text-xl text-primary-foreground/50">0{index + 1}</span>
+                         <span className="text-lg text-primary-foreground/50">0{index + 1}</span>
                          {link.title}
                       </Link>
                     ))}
                   </nav>
                 </div>
                  <div className="flex justify-around items-center p-4 border-t border-primary-foreground/20">
-                    <Link href="#" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Gem className="w-6 h-6"/></Link>
-                    <Link href="#" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Megaphone className="w-6 h-6"/></Link>
-                    <Link href="#" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Code className="w-6 h-6"/></Link>
+                    <Link href="/services/branding-identity" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Gem className="w-6 h-6"/></Link>
+                    <Link href="/services/digital-marketing" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Megaphone className="w-6 h-6"/></Link>
+                    <Link href="/services/web-development" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Code className="w-6 h-6"/></Link>
                 </div>
               </SheetContent>
             </Sheet>
@@ -204,3 +204,4 @@ const ListItem = React.forwardRef<
   )
 })
 ListItem.displayName = "ListItem"
+
