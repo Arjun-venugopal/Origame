@@ -7,11 +7,11 @@ import Image from 'next/image';
 
 export default function AboutSection() {
     return (
-        <section id="about" className="animated-section py-20 md:py-32 bg-background">
+        <section id="about" className="animated-section py-24 md:py-32 bg-background">
           <div className="container"> 
-            <p className="section-title text-sm text-muted-foreground mb-4">/ About</p>
-            <div className="text-left max-w-4xl mx-auto md:ml-0">
-              <h2 className="section-title text-3xl md:text-4xl xl:text-5xl font-bold tracking-tight leading-tight">
+            <p className="section-title text-center mb-4 md:text-left text-sm text-muted-foreground ">Origame</p>
+            <div className="text-center md:text-left md:ml-34  mx-auto">
+              <h2 className="section-title text-3xl md:text-4xl  xl:text-5xl font-bold tracking-tight leading-tight">
                    Folding Vision into Reality.
               </h2>
               <p className="section-content mt-6 text-muted-foreground max-w-3xl">
