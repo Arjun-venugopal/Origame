@@ -13,9 +13,9 @@ export default function HeroSection() {
       <div className="container px-4 mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="max-w-none mx-auto lg:mx-0">
-            <h1 className="section-title text-4xl md:text-6xl lg:text-7xl font-instrument-sans font-bold tracking-tighter text-foreground leading-tight">
+            <h1 className="section-title text-4xl md:text-6xl lg:text-[1.7cm] font-instrument-sans font-bold tracking-tighter text-foreground leading-tight">
               Crafting your fantasies with a twist of{" "}
-              <span className="text-primary font-pattaya text-5xl md:text-7xl lg:text-8xl inline-block p-2">
+              <span className="text-primary font-pattaya text-5xl md:text-7xl lg:text-8xl inline-block p-2 ml-[2cm] md:ml-[6cm]">
                 *creativity
               </span>
             </h1>
@@ -37,20 +37,20 @@ export default function HeroSection() {
         </div>
         <div className="mt-16 section-content relative">
           <Image
-            src="https://placehold.co/1200x600.png"
+            src="https://images.unsplash.com/photo-1637164153353-ef260e2e7e7e?q=80&w=1318"
             alt="Lithodeme Residence"
             data-ai-hint="modern architecture"
             quality={100}
             width={1200}
             height={600}
-            className="rounded-lg shadow-lg w-full h-auto object-cover"
+            className="rounded-lg shadow-lg w-full md:h-[10CM] lg:h-[10CM] h-auto object-cover"
           />
           <div className="absolute bottom-6 left-6 bg-background/50 backdrop-blur-sm p-4 rounded-md text-foreground">
             <div className='flex items-center'>
               <div className='w-2 h-2 rounded-full bg-foreground mr-2'></div>
-              <h3 className="font-semibold">LITHODEME RESIDENCE</h3>
+              <h3 className="font-semibold">Origame.in</h3>
             </div>
-            <p className="text-sm">Crete, Greece</p>
+            <p className="text-sm">The future of Crafting</p>
           </div>
         </div>
       </div>

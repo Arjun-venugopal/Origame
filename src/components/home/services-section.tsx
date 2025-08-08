@@ -2,93 +2,79 @@
 "use client"
 
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { ArrowRight, Code, Layers, Smartphone, PenTool } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
 export default function ServicesSection() {
   const services = [
     {
-      icon: PenTool,
-      title: 'UX/UI Design & Development',
-      description: 'We specialize in user-centered UX/UI design and development to create intuitive, engaging digital experiences.',
-      image: 'https://images.unsplash.com/vector-1738163099590-feb564b4f61f?w=600.jpg',
-      href: '/services/ux-ui-design'
+      title: 'Web Design',
+      description: 'Make the appearance of website pages so that they look so beautiful and pleasing to the eye.',
+      href: '/services/web-development',
+      highlight: false,
     },
     {
-      icon: Code,
-      title: 'Web Development',
-      description: 'We build high-performance, scalable web applications tailored to your business needs.',
-      image: 'https://img.freepik.com/free-vector/web-development-concept-with-programmer-ar_107791-17049.jpg',
-      href: '/services/web-development'
+      title: 'UI/UX Design',
+      description: 'Defines the experience that users will have when interacting with the company, its services, and its products.',
+      href: '/services/ux-ui-design',
+      highlight: true,
     },
     {
-      icon: Smartphone,
-      title: 'Digital Marketing',
-      description: 'Our digital marketing services are designed to increase your online visibility and drive traffic.',
-      image: 'https://img.freepik.com/free-vector/marketing-concept-illustration_114360-394.jpg',
-      href: '/services/digital-marketing'
+      title: 'Brand Design',
+      description: 'Help design all branding according to the business realm. Designers design designs that accurately reflect the products being marketed.',
+      href: '/services/branding-identity',
+      highlight: false,
     },
     {
-      icon: Layers,
-      title: 'Branding & Identity',
-      description: 'We craft memorable brand identities that resonate with your audience and stand the test of time.',
-      image: 'https://img.freepik.com/free-vector/branding-concept-illustration_114360-1282.jpg',
-      href: '/services/branding-identity'
+      title: 'Graphic Design',
+      description: 'A graphic designer creates work for publishers, print and electronic media, such as brochures and advertisements.',
+      href: '#', // Assuming no specific page for graphic design yet
+      highlight: false,
     },
   ];
 
   return (
-    <section id="services" className="animated-section py-12 md:py-32">
+    <section id="services" className="animated-section py-20 md:py-32 bg-background">
       <div className="container px-4">
-        <div className="mb-12">
-          <p className="text-muted-foreground section-content">Explore</p>
-          <h2 className="text-3xl md:text-5xl font-bold section-title">Services</h2>
+        <div className="flex justify-between items-center mb-12">
+            <div className='flex items-baseline gap-4'>
+                <h2 className="text-3xl md:text-4xl font-bold section-title">OUR SERVICES</h2>
+                <p className="text-muted-foreground section-content hidden md:block">This is part of our service that can give you satisfaction.</p>
+            </div>
+          <Button  className="bg-[#D4FF7D] text-black hover:bg-[#c2e671] rounded-full section-content">View more</Button>
         </div>
         
-        <div className="grid sm:grid-cols-2 gap-6">
-          {services.map((service, index) => (
-            <Link key={index} href={service.href} className="group service-card">
-              <Card className="group-hover:shadow-xl transition-all duration-300 group-hover:-translate-y-1 rounded-2xl overflow-hidden h-full">
-                <CardContent className="p-0">
-                  {/* Mobile: Vertical */}
-                  <div className="flex flex-col sm:hidden p-4 space-y-4">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
-                      <service.icon className="w-5 h-5" />
-                    </div>
-                    <h3 className="font-bold text-lg">{service.title}</h3>
-                    <div className="w-full h-40 relative">
-                      <Image src={service.image} alt={service.title} fill className="object-cover rounded-lg" />
-                    </div>
-                    <p className="text-muted-foreground text-sm">{service.description}</p>
-                    <Button variant="outline" size="icon" className="rounded-full w-8 h-8 self-start">
-                      <ArrowRight className="w-3 h-3" />
-                    </Button>
-                  </div>
-
-                  {/* Desktop: Horizontal */}
-                  <div className="hidden sm:flex">
-                    <div className="flex flex-col justify-between p-6 w-1/2">
-                      <div className="space-y-4">
-                        <div className="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
-                          <service.icon className="w-6 h-6" />
+        <div className="grid lg:grid-cols-2 gap-12 items-start">
+            <div className="section-content">
+                <div className="relative w-full h-[400px] md:h-[600px] rounded-3xl overflow-hidden">
+                    <Image src="https://images.unsplash.com/photo-1559028006-448665bd7c20?q=80&w=1948" alt="Find your place" data-ai-hint="modern architecture website" fill className="object-cover" />
+                </div>
+            </div>
+            <div className="section-content space-y-4">
+                {services.map((service, index) => (
+                    <Link href={service.href} key={index} className="group service-card block">
+                        <div className={`border-b border-border py-6 transition-all duration-300 group-hover:border-primary`}>
+                            <div className="flex items-center justify-between">
+                                <div className="flex items-center gap-6">
+                                    <span className="text-muted-foreground text-sm">0{index + 1}</span>
+                                    <div className="flex flex-col">
+                                        <h3 className={`text-2xl md:text-3xl font-semibold transition-colors duration-300 ${service.highlight ? 'text-foreground' : 'text-muted-foreground group-hover:text-foreground'}`}>
+                                            {service.title}
+                                        </h3>
+                                        <p className="text-muted-foreground mt-2 text-sm md:text-base">
+                                            {service.description}
+                                        </p>
+                                    </div>
+                                </div>
+                                <div className={`flex-shrink-0 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full transition-all duration-300 ${service.highlight ? 'bg-[#D4FF7D]' : 'bg-transparent group-hover:bg-[#D4FF7D]'}`}>
+                                    <ArrowUpRight className={`w-5 h-5 md:w-6 md:h-6 transition-all duration-300 ${service.highlight ? 'text-black' : 'text-foreground group-hover:text-black'}`} />
+                                </div>
+                            </div>
                         </div>
-                        <h3 className="font-bold text-xl">{service.title}</h3>
-                        <p className="text-muted-foreground">{service.description}</p>
-                      </div>
-                      <Button variant="outline" size="icon" className="rounded-full w-10 h-10 mt-6 self-start">
-                        <ArrowRight className="w-4 h-4" />
-                      </Button>
-                    </div>
-                    <div className="w-1/2 h-64 relative p-5">
-                      <Image src={service.image} alt={service.title} fill className="object-cover rounded-xl" />
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </Link>
-          ))}
+                    </Link>
+                ))}
+            </div>
         </div>
       </div>
     </section>
