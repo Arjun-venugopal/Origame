@@ -57,9 +57,9 @@ export default function Header() {
   ]
 
   const navLinks = [
-    { title: 'Home', href: '/#' },
+    { title: 'Home', href: '/' },
     { title: 'About', href: '/#about' },
-    { title: 'Services', href: '/services' },
+    { title: 'Services', href: '/#services' },
     { title: 'Contact', href: '/contact' },
   ];
 
@@ -79,14 +79,14 @@ export default function Header() {
               <NavigationMenu>
                 <NavigationMenuList>
                   <NavigationMenuItem>
-                    <Link href="/" legacyBehavior passHref>
+                    <Link href="/" passHref>
                         <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                         Home
                         </NavigationMenuLink>
                     </Link>
                   </NavigationMenuItem>
                   <NavigationMenuItem>
-                    <Link href="/#about" legacyBehavior passHref>
+                    <Link href="/#about" passHref>
                         <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                         About
                         </NavigationMenuLink>
@@ -110,7 +110,7 @@ export default function Header() {
                     </NavigationMenuContent>
                   </NavigationMenuItem>
                   <NavigationMenuItem>
-                    <Link href="/contact" legacyBehavior passHref>
+                    <Link href="/contact" passHref>
                         <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                         Contact
                         </NavigationMenuLink>
@@ -180,7 +180,7 @@ export default function Header() {
 
 const ListItem = React.forwardRef<
   React.ElementRef<"a">,
-  React.ComponentPropsWithoutRef<"a"> & { icon: LucideIcon; href: string; }
+  Omit<React.ComponentPropsWithoutRef<"a">, "href"> & { href: string; icon: LucideIcon }
 >(({ className, title, children, icon: Icon, href, ...props }, ref) => {
   return (
     <li>
