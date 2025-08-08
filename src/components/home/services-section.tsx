@@ -10,28 +10,28 @@ export default function ServicesSection() {
   const services = [
     {
       title: 'Web Design',
-      description: 'Make the appearance of website pages so that they look so beautiful and pleasing to the eye.',
+      description: 'Design and develop visually stunning, responsive websites that engage users and drive results.',
       href: '/services/web-development',
       highlight: true,
     },
     {
       title: 'UI/UX Design',
-      description: 'Defines the experience that users will have when interacting with the company, its services, and its products.',
+      description: 'Create intuitive and user-focused interfaces that deliver seamless digital experiences.',
       href: '/services/ux-ui-design',
       highlight: false,
     },
     {
-      title: 'Brand Design',
-      description: 'Help design all branding according to the business realm. Designers design designs that accurately reflect the products being marketed.',
-      href: '/services/branding-identity',
+      title: 'Digital Marketing',
+      description: 'Boost your online presence with targeted campaigns, SEO, and social media strategies.',
+      href: '/services/digital-marketing',
       highlight: false,
     },
     {
-      title: 'Graphic Design',
-      description: 'A graphic designer creates work for publishers, print and electronic media, such as brochures and advertisements.',
-      href: '#', // Assuming no specific page for graphic design yet
+      title: 'Branding & Identity',
+      description: 'Craft a unique brand identity with compelling visuals and a memorable design language.',
+      href: '/services/branding-identity', 
       highlight: false,
-    },
+    },    
   ];
 
   return (

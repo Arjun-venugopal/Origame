@@ -57,9 +57,9 @@ export default function Header() {
   ]
 
   const navLinks = [
-    { title: 'Home', href: '/' },
+    { title: 'Home', href: '/#' },
     { title: 'About', href: '/#about' },
-    { title: 'Services', href: '/#services' },
+    { title: 'Services', href: '/services' },
     { title: 'Contact', href: '/contact' },
   ];
 
@@ -157,10 +157,10 @@ export default function Header() {
                     </nav>
                   </div>
                   <div className="flex justify-around items-center p-4 border-t border-primary-foreground/20">
-                    <Link href="/services/branding-identity" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Gem className="w-6 h-6" /></Link>
-                    <Link href="/services/digital-marketing" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Megaphone className="w-6 h-6" /></Link>
                     <Link href="/services/web-development" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Code className="w-6 h-6" /></Link>
                     <Link href="/services/ux-ui-design" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Palette className="w-6 h-6" /></Link>
+                    <Link href="/services/digital-marketing" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Megaphone className="w-6 h-6" /></Link>
+                    <Link href="/services/branding-identity" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Gem className="w-6 h-6" /></Link>
                   </div>
                 </SheetContent>
               </Sheet>
@@ -180,7 +180,7 @@ const ListItem = React.forwardRef<
     <li>
       <NavigationMenuLink asChild>
         <Link
-          href={href!}
+          href={href || '#'}
           ref={ref}
           className={cn(
             "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",

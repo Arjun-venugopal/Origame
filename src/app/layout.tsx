@@ -36,8 +36,10 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pattaya&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased bg-background text-foreground">
-        {isClient && loading && <Preloader onComplete={() => setLoading(false)} />}
-        {children}
+        {isClient && loading ? <Preloader onComplete={() => setLoading(false)} /> : null}
+        <div style={{ visibility: isClient && loading ? 'hidden' : 'visible' }}>
+          {children}
+        </div>
         <Toaster />
       </body>
     </html>
