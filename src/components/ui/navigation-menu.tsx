@@ -84,12 +84,12 @@ NavigationMenuContent.displayName = NavigationMenuPrimitive.Content.displayName
 const NavigationMenuLink = React.forwardRef<
   React.ElementRef<typeof NextLink>,
   React.ComponentProps<typeof NextLink>
->(({ className, ...props }, ref) => {
+>((props, ref) => {
   return (
     <NavigationMenuPrimitive.Link asChild>
       <NextLink
         ref={ref}
-        className={cn(navigationMenuTriggerStyle(), className)}
+        className={cn(navigationMenuTriggerStyle(), props.className)}
         {...props}
       />
     </NavigationMenuPrimitive.Link>
