@@ -1,6 +1,8 @@
+
 "use client"
 
 import * as React from "react"
+import NextLink from "next/link"
 import * as NavigationMenuPrimitive from "@radix-ui/react-navigation-menu"
 import { cva } from "class-variance-authority"
 import { ChevronDown } from "lucide-react"
@@ -79,7 +81,21 @@ const NavigationMenuContent = React.forwardRef<
 ))
 NavigationMenuContent.displayName = NavigationMenuPrimitive.Content.displayName
 
-const NavigationMenuLink = NavigationMenuPrimitive.Link
+const NavigationMenuLink = React.forwardRef<
+  React.ElementRef<typeof NextLink>,
+  React.ComponentProps<typeof NextLink>
+>(({ className, ...props }, ref) => {
+  return (
+    <NavigationMenuPrimitive.Link asChild>
+      <NextLink
+        ref={ref}
+        className={cn(navigationMenuTriggerStyle(), className)}
+        {...props}
+      />
+    </NavigationMenuPrimitive.Link>
+  )
+})
+NavigationMenuLink.displayName = "NavigationMenuLink"
 
 const NavigationMenuViewport = React.forwardRef<
   React.ElementRef<typeof NavigationMenuPrimitive.Viewport>,

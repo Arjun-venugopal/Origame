@@ -1,5 +1,5 @@
 
-import ServiceDetailPage from '@/components/service-detail-page';
+import ServiceDetailPage from '@/app/services/service-detail-page';
 import {OrigameIcon} from '@/components/icons';
 
 const webDevService = {
