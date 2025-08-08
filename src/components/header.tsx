@@ -80,17 +80,17 @@ export default function Header() {
               <NavigationMenu>
                 <NavigationMenuList>
                   <NavigationMenuItem>
-                     <Link href="/" legacyBehavior passHref>
-                        <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                    <Link href="/" passHref>
+                      <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                         Home
-                        </NavigationMenuLink>
+                      </NavigationMenuLink>
                     </Link>
                   </NavigationMenuItem>
                   <NavigationMenuItem>
-                     <Link href="/#about" legacyBehavior passHref>
-                        <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                    <Link href="/#about" passHref>
+                      <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                         About
-                        </NavigationMenuLink>
+                      </NavigationMenuLink>
                     </Link>
                   </NavigationMenuItem>
                   <NavigationMenuItem>
@@ -111,10 +111,10 @@ export default function Header() {
                     </NavigationMenuContent>
                   </NavigationMenuItem>
                   <NavigationMenuItem>
-                     <Link href="/contact" legacyBehavior passHref>
-                        <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                    <Link href="/contact" passHref>
+                      <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                         Contact
-                        </NavigationMenuLink>
+                      </NavigationMenuLink>
                     </Link>
                   </NavigationMenuItem>
                 </NavigationMenuList>
