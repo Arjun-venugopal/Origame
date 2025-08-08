@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Menu, X, ArrowRight, Code, Brush, BarChart, Megaphone, Palette, Gem, LucideIcon } from 'lucide-react';
+import { Menu, X, ArrowRight, Code, Megaphone, Palette, Gem, LucideIcon } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
@@ -22,7 +22,6 @@ import {
 } from "@/components/ui/navigation-menu"
 import React from 'react';
 import { cn } from '@/lib/utils';
-import { OrigameIcon } from './icons';
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -40,14 +39,14 @@ export default function Header() {
       href: '/services/web-development',
       description:
         'Building robust, high-performance websites and applications with modern technologies.',
-        icon: Code
+      icon: Code
     },
     {
       title: 'Digital Marketing',
       href: '/services/digital-marketing',
       description:
         'Driving growth and engagement through data-driven marketing strategies.',
-        icon: Megaphone
+      icon: Megaphone
     },
     {
       title: 'Branding & Identity',
@@ -75,7 +74,7 @@ export default function Header() {
                 <span className="text-xl font-bold tracking-tight">origame.in</span>
               </Link>
             </div>
-            
+
             <nav className="hidden md:flex items-center gap-2">
               <NavigationMenu>
                 <NavigationMenuList>
@@ -119,49 +118,49 @@ export default function Header() {
               <div className="hidden md:block">
                 <Button asChild className="rounded-full bg-foreground text-background hover:bg-foreground/80">
                   <Link href="/contact">
-                    Get in touch <ArrowRight className="ml-2"/>
+                    Get in touch <ArrowRight className="ml-2" />
                   </Link>
                 </Button>
               </div>
               <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
                 <SheetTrigger asChild>
                   <Button variant="ghost" size="icon" className="md:hidden">
-                    <Menu className="w-8 h-8"/>
+                    <Menu className="w-8 h-8" />
                     <span className="sr-only">Open menu</span>
                   </Button>
                 </SheetTrigger>
                 <SheetContent side="left" className="bg-primary text-primary-foreground p-0 flex flex-col w-full h-full">
                   <div className="flex justify-between items-center p-4 border-b border-primary-foreground/20">
-                      <SheetClose asChild>
-                        <Button variant="ghost" size="icon" className="hover:bg-primary-foreground/10">
-                            <X className="w-8 h-8" />
-                            <span className="sr-only">Close menu</span>
-                        </Button>
-                      </SheetClose>
-                      <Button asChild className="rounded-full bg-primary-foreground text-primary hover:bg-primary-foreground/90 text-sm h-auto px-4 py-2">
-                         <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>Contact</Link>
+                    <SheetClose asChild>
+                      <Button variant="ghost" size="icon" className="hover:bg-primary-foreground/10">
+                        <X className="w-8 h-8" />
+                        <span className="sr-only">Close menu</span>
                       </Button>
+                    </SheetClose>
+                    <Button asChild className="rounded-full bg-primary-foreground text-primary hover:bg-primary-foreground/90 text-sm h-auto px-4 py-2">
+                      <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>Contact</Link>
+                    </Button>
                   </div>
                   <div className="flex-1 flex flex-col justify-center">
                     <nav className="flex flex-col">
                       {navLinks.map((link, index) => (
-                        <Link 
-                          key={link.title} 
-                          href={link.href} 
-                          onClick={() => setMobileMenuOpen(false)} 
+                        <Link
+                          key={link.title}
+                          href={link.href}
+                          onClick={() => setMobileMenuOpen(false)}
                           className="flex items-center gap-6 px-6 py-4 text-2xl font-medium transition-colors hover:bg-primary-foreground/10 border-b border-primary-foreground/20"
                         >
-                           <span className="text-lg text-primary-foreground/50">0{index + 1}</span>
-                           {link.title}
+                          <span className="text-lg text-primary-foreground/50">0{index + 1}</span>
+                          {link.title}
                         </Link>
                       ))}
                     </nav>
                   </div>
-                   <div className="flex justify-around items-center p-4 border-t border-primary-foreground/20">
-                      <Link href="/services/branding-identity" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Gem className="w-6 h-6"/></Link>
-                      <Link href="/services/digital-marketing" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Megaphone className="w-6 h-6"/></Link>
-                      <Link href="/services/web-development" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Code className="w-6 h-6"/></Link>
-                      <Link href="/services/ux-ui-design" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Palette className="w-6 h-6"/></Link>
+                  <div className="flex justify-around items-center p-4 border-t border-primary-foreground/20">
+                    <Link href="/services/branding-identity" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Gem className="w-6 h-6" /></Link>
+                    <Link href="/services/digital-marketing" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Megaphone className="w-6 h-6" /></Link>
+                    <Link href="/services/web-development" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Code className="w-6 h-6" /></Link>
+                    <Link href="/services/ux-ui-design" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Palette className="w-6 h-6" /></Link>
                   </div>
                 </SheetContent>
               </Sheet>
