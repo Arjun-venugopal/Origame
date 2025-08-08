@@ -66,114 +66,116 @@ export default function Header() {
 
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border/50 shadow-sm">
-      <div className="container">
-        <div className="flex justify-between items-center h-20">
-          <div className="flex items-center gap-4">
-            <Link href="/" className="flex items-center gap-2">
-              <span className="text-xl font-bold tracking-tight">origame.in</span>
-            </Link>
-          </div>
-          
-          <nav className="hidden md:flex items-center gap-2">
-            <NavigationMenu>
-              <NavigationMenuList>
-                <NavigationMenuItem>
-                   <Link href="/" legacyBehavior passHref>
-                      <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                      Home
-                      </NavigationMenuLink>
-                  </Link>
-                </NavigationMenuItem>
-                <NavigationMenuItem>
-                   <Link href="/#about" legacyBehavior passHref>
-                      <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                      About
-                      </NavigationMenuLink>
-                  </Link>
-                </NavigationMenuItem>
-                <NavigationMenuItem>
-                  <NavigationMenuTrigger>Services</NavigationMenuTrigger>
-                  <NavigationMenuContent>
-                    <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
-                      {services.map((component) => (
-                        <ListItem
-                          key={component.title}
-                          title={component.title}
-                          href={component.href}
-                          icon={component.icon}
-                        >
-                          {component.description}
-                        </ListItem>
-                      ))}
-                    </ul>
-                  </NavigationMenuContent>
-                </NavigationMenuItem>
-                <NavigationMenuItem>
-                   <Link href="/contact" legacyBehavior passHref>
-                      <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                      Contact
-                      </NavigationMenuLink>
-                  </Link>
-                </NavigationMenuItem>
-              </NavigationMenuList>
-            </NavigationMenu>
-          </nav>
-
-          <div className="flex items-center gap-4">
-            <div className="hidden md:block">
-              <Button asChild className="rounded-full bg-foreground text-background hover:bg-foreground/80">
-                <Link href="/contact">
-                  Get in touch <ArrowRight className="ml-2"/>
-                </Link>
-              </Button>
+    <div className="fixed top-4 left-0 right-0 z-50 px-4">
+      <header className="bg-background/80 backdrop-blur-sm border border-border/50 shadow-sm rounded-full max-w-6xl mx-auto">
+        <div className="container">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center gap-4">
+              <Link href="/" className="flex items-center gap-2">
+                <span className="text-xl font-bold tracking-tight">origame.in</span>
+              </Link>
             </div>
-            <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="md:hidden">
-                  <Menu className="w-8 h-8"/>
-                  <span className="sr-only">Open menu</span>
+            
+            <nav className="hidden md:flex items-center gap-2">
+              <NavigationMenu>
+                <NavigationMenuList>
+                  <NavigationMenuItem>
+                     <Link href="/" legacyBehavior passHref>
+                        <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                        Home
+                        </NavigationMenuLink>
+                    </Link>
+                  </NavigationMenuItem>
+                  <NavigationMenuItem>
+                     <Link href="/#about" legacyBehavior passHref>
+                        <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                        About
+                        </NavigationMenuLink>
+                    </Link>
+                  </NavigationMenuItem>
+                  <NavigationMenuItem>
+                    <NavigationMenuTrigger>Services</NavigationMenuTrigger>
+                    <NavigationMenuContent>
+                      <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
+                        {services.map((component) => (
+                          <ListItem
+                            key={component.title}
+                            title={component.title}
+                            href={component.href}
+                            icon={component.icon}
+                          >
+                            {component.description}
+                          </ListItem>
+                        ))}
+                      </ul>
+                    </NavigationMenuContent>
+                  </NavigationMenuItem>
+                  <NavigationMenuItem>
+                     <Link href="/contact" legacyBehavior passHref>
+                        <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                        Contact
+                        </NavigationMenuLink>
+                    </Link>
+                  </NavigationMenuItem>
+                </NavigationMenuList>
+              </NavigationMenu>
+            </nav>
+
+            <div className="flex items-center gap-4">
+              <div className="hidden md:block">
+                <Button asChild className="rounded-full bg-foreground text-background hover:bg-foreground/80">
+                  <Link href="/contact">
+                    Get in touch <ArrowRight className="ml-2"/>
+                  </Link>
                 </Button>
-              </SheetTrigger>
-              <SheetContent side="left" className="bg-primary text-primary-foreground p-0 flex flex-col w-full h-full">
-                <div className="flex justify-between items-center p-4 border-b border-primary-foreground/20">
-                    <SheetClose asChild>
-                      <Button variant="ghost" size="icon" className="hover:bg-primary-foreground/10">
-                          <X className="w-8 h-8" />
-                          <span className="sr-only">Close menu</span>
+              </div>
+              <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+                <SheetTrigger asChild>
+                  <Button variant="ghost" size="icon" className="md:hidden">
+                    <Menu className="w-8 h-8"/>
+                    <span className="sr-only">Open menu</span>
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="left" className="bg-primary text-primary-foreground p-0 flex flex-col w-full h-full">
+                  <div className="flex justify-between items-center p-4 border-b border-primary-foreground/20">
+                      <SheetClose asChild>
+                        <Button variant="ghost" size="icon" className="hover:bg-primary-foreground/10">
+                            <X className="w-8 h-8" />
+                            <span className="sr-only">Close menu</span>
+                        </Button>
+                      </SheetClose>
+                      <Button asChild className="rounded-full bg-primary-foreground text-primary hover:bg-primary-foreground/90 text-sm h-auto px-4 py-2">
+                         <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>Contact</Link>
                       </Button>
-                    </SheetClose>
-                    <Button asChild className="rounded-full bg-primary-foreground text-primary hover:bg-primary-foreground/90 text-sm h-auto px-4 py-2">
-                       <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>Contact</Link>
-                    </Button>
-                </div>
-                <div className="flex-1 flex flex-col justify-center">
-                  <nav className="flex flex-col">
-                    {navLinks.map((link, index) => (
-                      <Link 
-                        key={link.title} 
-                        href={link.href} 
-                        onClick={() => setMobileMenuOpen(false)} 
-                        className="flex items-center gap-6 px-6 py-4 text-2xl font-medium transition-colors hover:bg-primary-foreground/10 border-b border-primary-foreground/20"
-                      >
-                         <span className="text-lg text-primary-foreground/50">0{index + 1}</span>
-                         {link.title}
-                      </Link>
-                    ))}
-                  </nav>
-                </div>
-                 <div className="flex justify-around items-center p-4 border-t border-primary-foreground/20">
-                    <Link href="/services/branding-identity" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Gem className="w-6 h-6"/></Link>
-                    <Link href="/services/digital-marketing" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Megaphone className="w-6 h-6"/></Link>
-                    <Link href="/services/web-development" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Code className="w-6 h-6"/></Link>
-                    <Link href="/services/ux-ui-design" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Palette className="w-6 h-6"/></Link>
-                </div>
-              </SheetContent>
-            </Sheet>
+                  </div>
+                  <div className="flex-1 flex flex-col justify-center">
+                    <nav className="flex flex-col">
+                      {navLinks.map((link, index) => (
+                        <Link 
+                          key={link.title} 
+                          href={link.href} 
+                          onClick={() => setMobileMenuOpen(false)} 
+                          className="flex items-center gap-6 px-6 py-4 text-2xl font-medium transition-colors hover:bg-primary-foreground/10 border-b border-primary-foreground/20"
+                        >
+                           <span className="text-lg text-primary-foreground/50">0{index + 1}</span>
+                           {link.title}
+                        </Link>
+                      ))}
+                    </nav>
+                  </div>
+                   <div className="flex justify-around items-center p-4 border-t border-primary-foreground/20">
+                      <Link href="/services/branding-identity" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Gem className="w-6 h-6"/></Link>
+                      <Link href="/services/digital-marketing" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Megaphone className="w-6 h-6"/></Link>
+                      <Link href="/services/web-development" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Code className="w-6 h-6"/></Link>
+                      <Link href="/services/ux-ui-design" className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"><Palette className="w-6 h-6"/></Link>
+                  </div>
+                </SheetContent>
+              </Sheet>
+            </div>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </div>
   );
 }
 
