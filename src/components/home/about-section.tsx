@@ -8,8 +8,8 @@ export default function AboutSection() {
     return (
         <section id="about" className="animated-section py-10 md:py-9 bg-background">
           <div className="container"> 
-            <p className="section-title mb-2 md:mb-0 text-sm text-muted-foreground ">Origame</p>
-            <div className=" text-left lg:ml-[10cm] xl:ml-[16cm]  mx-auto">
+            <p className="section-title text-center md:text-left mb-2 md:mb-0 text-sm text-muted-foreground ">Origame</p>
+            <div className="text-center md:text-left lg:ml-[10cm] xl:ml-[16cm] mx-auto">
               <h2 className="section-title text-3xl md:text-4xl  xl:text-5xl font-bold tracking-tight leading-tight">
                    Folding Vision into Reality.
               </h2>

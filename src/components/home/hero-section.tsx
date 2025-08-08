@@ -11,22 +11,22 @@ export default function HeroSection() {
   return (
     <section id="home" className="animated-section relative pt-32 pb-16 md:pt-40 md:pb-20 bg-background">
       <div className="container px-4 mx-auto">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-12 items-center text-center justify-center md:text-left">
           <div className="max-w-none mx-auto lg:mx-0">
-            <h1 className="section-title text-4xl md:text-6xl lg:text-[1.7cm] font-instrument-sans font-bold tracking-tighter text-foreground leading-tight">
-              Crafting your fantasies with a twist of{" "}
-              <span className="text-primary font-pattaya text-5xl md:text-7xl lg:text-8xl inline-block p-2 ml-[2cm] md:ml-[6cm]">
-                *creativity
+            <h1 className="section-title text-[1.2cm] md:text-6xl lg:text-[1.7cm] font-instrument-sans font-bold tracking-tighter text-foreground leading-tight">
+              Crafting your fantasies with a twist of {" "}
+              <span className="text-primary font-pattaya text-[2.3cm] md:text-7xl lg:text-[3cm] inline-block  md:ml-[6cm]">
+              *creativity
               </span>
             </h1>
           </div>
-          <div className="flex flex-col md:pl-20 items-start gap-8">
+          <div className="flex flex-col items-center md:items-start md:pl-20 items-start gap-8">
             <p className="section-content text-muted-foreground max-w-md">
               We are more than just a design studio—we are a
               creative powerhouse dedicated to transforming ideas
               into stunning visuals and immersive experiences.
             </p>
-            <Link href="/contact">
+            <Link href="/contact" >
               <div className="section-content">
                 <Button size="lg" className="rounded-full bg-foreground text-background hover:bg-foreground/80 shadow-lg px-8 py-6 md:text-lg">
                   Learn More <ArrowRight className="ml-2" />

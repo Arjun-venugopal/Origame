@@ -4,7 +4,7 @@
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import Preloader from '@/components/preloader';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 // export const metadata: Metadata = {
 //   title: 'Origame Reimagined',
@@ -18,6 +18,11 @@ export default function RootLayout({
 }>) {
 
   const [loading, setLoading] = useState(true);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -31,7 +36,7 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pattaya&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased bg-background text-foreground">
-        {loading && <Preloader onComplete={() => setLoading(false)} />}
+        {isClient && loading && <Preloader onComplete={() => setLoading(false)} />}
         {children}
         <Toaster />
       </body>
