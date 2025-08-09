@@ -66,7 +66,7 @@ export default function Header() {
   return (
     <div className="fixed top-4 left-0 right-0 z-50 px-4">
       {/* Header wrapper with glass effect */}
-      <header className="bg-background/80 backdrop-blur-sm border border-border/50 shadow-sm rounded-full max-w-6xl mx-auto">
+      <header className="bg-background/25 backdrop-blur-2xl  shadow-sm rounded-full max-w-6xl mx-auto">
         <div className="container">
           <div className="flex justify-between items-center h-16">
 
