@@ -2,7 +2,6 @@
 "use client"
 
 import { Button } from '@/components/ui/button';
-import Silk from '@/components/ui/silk';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowRight, Check, MoveRight, Gem, PencilRuler, WholeWord, Megaphone, Milestone } from 'lucide-react';
 import Image from 'next/image';
@@ -111,13 +110,6 @@ export default function BrandingIdentityPageComponent() {
     <main ref={mainRef}>
       {/* Hero Section */}
       <section className="animated-section relative pt-40 pb-24 md:pt-48 md:pb-32 overflow-hidden bg-background">
-        <Silk
-          speed={5}
-          scale={1}
-          color="#7B7481"
-          noiseIntensity={1.5}
-          rotation={0}
-        />
         <div className="absolute inset-0 z-0 opacity-10">
           <div className="absolute top-0 right-0 w-96 h-96 bg-primary rounded-full filter blur-3xl"></div>
           <div className="absolute bottom-0 left-0 w-96 h-96 bg-accent rounded-full filter blur-3xl"></div>
