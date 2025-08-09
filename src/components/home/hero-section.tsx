@@ -9,8 +9,13 @@ import Link from 'next/link';
 export default function HeroSection() {
 
   return (
-    <section id="home" className="animated-section relative pt-32 pb-16 md:pt-40 md:pb-12 bg-background">
-      <div className="container px-4 mx-auto">
+    <section id="home" className="animated-section relative pt-32 pb-16 md:pt-40 md:pb-12 bg-background overflow-hidden">
+       <div aria-hidden="true" className="absolute inset-0 z-0">
+        <div className="absolute top-0 left-0 w-96 h-96 bg-primary/10 rounded-full filter blur-3xl opacity-30 animate-pulse"></div>
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent/10 rounded-full filter blur-3xl opacity-30 animate-pulse animation-delay-4000"></div>
+        <div className="absolute top-1/2 left-1/2 w-[50rem] h-[50rem] -translate-x-1/2 -translate-y-1/2 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 rounded-full filter blur-3xl opacity-50"></div>
+      </div>
+      <div className="container px-4 mx-auto relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="max-w-none mx-auto lg:mx-0 text-center lg:text-left">
             <h1 className="section-title text-4xl sm:text-6xl md:text-[1.6cm] lg:text-[1.7cm] font-instrument-sans font-bold tracking-tighter text-foreground leading-tight">
