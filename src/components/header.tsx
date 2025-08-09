@@ -1,3 +1,4 @@
+
 "use client"; // Ensures this component runs on the client side in Next.js
 
 // Import React hooks and libraries
@@ -84,7 +85,7 @@ export default function Header() {
 
                   {/* Home Link */}
                   <NavigationMenuItem>
-                    <Link href="/" legacyBehavior passHref>
+                    <Link href="/" passHref>
                       <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                         Home
                       </NavigationMenuLink>
@@ -93,7 +94,7 @@ export default function Header() {
 
                   {/* About Link */}
                   <NavigationMenuItem>
-                    <Link href="/#about" legacyBehavior passHref>
+                    <Link href="/#about" passHref>
                       <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                         About
                       </NavigationMenuLink>
@@ -122,7 +123,7 @@ export default function Header() {
 
                   {/* Contact Link */}
                   <NavigationMenuItem>
-                    <Link href="/contact" legacyBehavior passHref>
+                    <Link href="/contact" passHref>
                       <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                         Contact
                       </NavigationMenuLink>
@@ -216,13 +217,13 @@ export default function Header() {
  */
 const ListItem = React.forwardRef<
   React.ElementRef<"a">,
-  Omit<React.ComponentPropsWithoutRef<"a">, "href"> & { href: string; icon: LucideIcon }
+  React.ComponentPropsWithoutRef<"a"> & { icon: LucideIcon }
 >(({ className, title, children, icon: Icon, href, ...props }, ref) => {
   return (
     <li>
       <NavigationMenuLink asChild>
         <Link
-          href={href}
+          href={href!}
           ref={ref}
           className={cn(
             "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
