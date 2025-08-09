@@ -98,7 +98,7 @@ export default function ServiceDetailPage({ service, children }: ServiceDetailPa
         </section>
 
       </main>
-      
+      <Footer />
     </div>
   );
 }
