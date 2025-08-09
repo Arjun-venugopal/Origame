@@ -35,7 +35,7 @@ export default function ServicesSection() {
   ];
 
   return (
-    <section id="services" className="animated-section py-20 md:py-32 bg-background">
+    <section id="services" className="animated-section py-20 md:py-20 bg-background">
       <div className="container px-4">
         <div className="flex justify-between items-center mb-12">
             <div className='flex flex-col gap-2'>
@@ -46,19 +46,19 @@ export default function ServicesSection() {
         
         <div className="grid lg:grid-cols-2 gap-12 items-start">
             <div className="section-content">
-                <div className="relative w-full h-[400px] md:h-[600px] rounded-3xl overflow-hidden">
-                    <Image src="https://images.unsplash.com/photo-1636907312269-d1facecaf8a7?q=80&w=764" 
+                <div className="relative w-full h-[300px] md:h-[500px] rounded-3xl overflow-hidden">
+                    <Image src="https://images.unsplash.com/vector-1747405359989-69c5c538edb9?q=80&w=764" 
                     alt="Find your place" 
-                    data-ai-hint="modern architecture website" 
+                    data-ai-hint="services" 
                     fill 
                     quality={100}
                     className="object-cover " />
                 </div>
             </div>
-            <div className="section-content space-y-4">
+            <div className="section-content space-y-1">
                 {services.map((service, index) => (
                     <Link href={service.href} key={index} className="group service-card block">
-                        <div className={`border-b border-border py-6 transition-all duration-300 group-hover:border-primary`}>
+                        <div className={`border-b border-border py-4 transition-all duration-300 group-hover:border-primary`}>
                             <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-6">
                                     <span className="text-muted-foreground text-sm">0{index+1}</span>

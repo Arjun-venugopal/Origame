@@ -70,12 +70,12 @@ const uxUiService = {
     }
   ],
 
-  stats: {
-    projectsCompleted: '500+',
-    clientSatisfaction: '98%',
-    averageConversionIncrease: '150%',
-    yearsOfExperience: '8+'
-  }
+  // stats: {
+  //   projectsCompleted: '500+',
+  //   clientSatisfaction: '98%',
+  //   averageConversionIncrease: '150%',
+  //   yearsOfExperience: '8+'
+  // }
 };
 
 
@@ -191,7 +191,7 @@ export default function UxUiDesignPageComponent() {
         </section>
         
         {/* Stats Section */}
-        <section className="animated-section py-20 md:py-32 bg-secondary">
+        {/* <section className="animated-section py-20 md:py-32 bg-secondary">
           <div className="container">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
               <div>
@@ -212,7 +212,7 @@ export default function UxUiDesignPageComponent() {
               </div>
             </div>
           </div>
-        </section>
+        </section> */}
 
         {/* CTA Section */}
         <section className="animated-section py-20 md:py-32">

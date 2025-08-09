@@ -52,7 +52,7 @@ export default function Footer() {
         <hr className="border-border" />
 
         {/* Branding Section */}
-        <div className="py-12 my-4">
+        <div className="py-6 my-4">
           <h1 className="text-7xl md:text-8xl lg:text-[5cm] font-bold text-center tracking-tighter">Origame</h1>
         </div>
 

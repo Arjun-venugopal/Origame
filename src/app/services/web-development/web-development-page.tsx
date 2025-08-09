@@ -70,12 +70,12 @@ const webDevService = {
     }
   ],
 
-  stats: {
-    projectsDelivered: '300+',
-    clientSatisfaction: '99%',
-    uptime: '99.9%',
-    yearsOfExperience: '10+'
-  }
+  // stats: {
+  //   projectsDelivered: '300+',
+  //   clientSatisfaction: '99%',
+  //   uptime: '99.9%',
+  //   yearsOfExperience: '10+'
+  // }
 };
 
 
@@ -191,7 +191,7 @@ export default function WebDevelopmentPageComponent() {
         </section>
         
         {/* Stats Section */}
-        <section className="animated-section py-20 md:py-32 bg-secondary">
+        {/* <section className="animated-section py-20 md:py-32 bg-secondary">
           <div className="container">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
               <div>
@@ -212,7 +212,7 @@ export default function WebDevelopmentPageComponent() {
               </div>
             </div>
           </div>
-        </section>
+        </section> */}
 
         {/* CTA Section */}
         <section className="animated-section py-20 md:py-32">

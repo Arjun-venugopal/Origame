@@ -25,7 +25,7 @@ export default function AboutSection() {
           {/* Card 1: Rose Glow */}
           <div className="section-content relative rounded-lg overflow-hidden h-[5cm] md:h-96 text-white p-6 flex flex-col justify-between">
             <Image
-              src="https://images.unsplash.com/photo-1753496295008-3fa48ff500fc?q=80&w=1174.jpg"
+              src="https://images.unsplash.com/photo-1614852624575-7f5e2bf8cc99?q=80&w=1170.jpg"
               alt="Abstract pink aura"
               data-ai-hint="pink aura"
               layout="fill"
@@ -33,17 +33,17 @@ export default function AboutSection() {
               className="z-0"
             />
             <div className="relative z-10">
-              <h3 className="font-semibold text-lg">Rose Glow</h3>
+              <h3 className="font-semibold text-lg">Design with Heart</h3>
             </div>
             <div className="relative z-10">
-              <p className="text-sm">Rose Glow aura indicate emotional healing, especially from past trauma or heartbreak.</p>
+              <p className="text-sm">Where empathy meets creativity. We craft visuals that connect deeply, inspire trust, and leave a lasting emotional imprint.</p>
             </div>
           </div>
 
           {/* Card 2: Indigo Insight */}
           <div className="section-content relative rounded-lg overflow-hidden h-[5cm] md:h-96 text-white p-6 flex flex-col justify-between">
             <Image
-              src="https://images.unsplash.com/photo-1753496295008-3fa48ff500fc?q=80&w=1174.jpg"
+              src="https://images.unsplash.com/photo-1646038572822-432f8ccf2522?q=80&w=687.jpg"
               alt="Abstract blue and orange aura"
               data-ai-hint="blue orange aura"
               layout="fill"
@@ -51,25 +51,28 @@ export default function AboutSection() {
               className="z-0"
             />
             <div className="relative z-10">
-              <h3 className="font-semibold text-lg">Indigo Insight</h3>
+              <h3 className="font-semibold text-lg">Vision Beyond the Visible</h3>
             </div>
             <div className="relative z-10">
-              <p className="text-sm">People with indigo auras are often highly perceptive, able to pick up on unseen energies, emotions, or future possibilities.</p>
+              <p className="text-sm">Guided by intuition and foresight, we design solutions that anticipate needs, set trends, and stand the test of time.</p>
             </div>
           </div>
 
           {/* Card 3: Upload */}
 
-          <div className="section-content relative rounded-lg overflow-hidden h-[5cm] md:h-96 bg-black text-white flex flex-col justify-center ">
+          <div className="section-content relative rounded-lg overflow-hidden h-[5cm] md:h-96 bg-primary text-white flex flex-col justify-center ">
             <PixelCard variant="blue">
-              <div className="space-y-4 absolute p-7 lg:mt-[6cm] lg:mr-[2cm] ">
-                <h3 className="font-semibold text-lg md:pb-3">Interested in working together?</h3>
-                <Link href='/contact'>
+              <div className="space-y-3 absolute p-7 flex flex-col items-center md:items-start md:justify-end lg:mt-[6cm] lg:mr-[2cm]">
+                <h3 className="font-semibold text-lg text-center">
+                  Interested in working together?
+                </h3>
+                <Link href="/contact">
                   <Button variant="secondary" className="bg-white text-black hover:bg-white/85">
                     Get in touch
                   </Button>
                 </Link>
               </div>
+
             </PixelCard>
           </div>
 

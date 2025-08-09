@@ -70,12 +70,12 @@ const marketingService = {
     }
   ],
 
-  stats: {
-    roiIncrease: '250%',
-    clientSatisfaction: '97%',
-    leadsGenerated: '1M+',
-    yearsOfExperience: '10+'
-  }
+  // stats: {
+  //   roiIncrease: '250%',
+  //   clientSatisfaction: '97%',
+  //   leadsGenerated: '1M+',
+  //   yearsOfExperience: '10+'
+  // }
 };
 
 
@@ -191,7 +191,7 @@ export default function DigitalMarketingPageComponent() {
         </section>
         
         {/* Stats Section */}
-        <section className="animated-section py-20 md:py-32 bg-secondary">
+        {/* <section className="animated-section py-20 md:py-32 bg-secondary">
           <div className="container">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
               <div>
@@ -212,7 +212,7 @@ export default function DigitalMarketingPageComponent() {
               </div>
             </div>
           </div>
-        </section>
+        </section> */}
 
         {/* CTA Section */}
         <section className="animated-section py-20 md:py-32">

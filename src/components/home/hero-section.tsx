@@ -9,14 +9,14 @@ import Link from 'next/link';
 export default function HeroSection() {
 
   return (
-    <section id="home" className="animated-section relative pt-32 pb-16 md:pt-40 md:pb-20 bg-background">
+    <section id="home" className="animated-section relative pt-32 pb-16 md:pt-40 md:pb-12 bg-background">
       <div className="container px-4 mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="max-w-none mx-auto lg:mx-0 text-center lg:text-left">
-            <h1 className="section-title text-4xl sm:text-6xl md:text-5xl lg:text-[1.8cm] font-instrument-sans font-bold tracking-tighter text-foreground leading-tight">
-              Crafting your fantasies with a twist of {" "}
-              <span className="text-primary font-pattaya text-6xl sm:text-7xl md:text-8xl lg:text-9xl inline-block lg:ml-24">
-              *creativity
+            <h1 className="section-title text-4xl sm:text-6xl md:text-[1.6cm] lg:text-[1.7cm] font-instrument-sans font-bold tracking-tighter text-foreground leading-tight">
+              Crafting your fantasies with a twist of {" "} <br />
+              <span className="text-primary font-pattaya text-6xl sm:text-7xl md:text-[2cm] lg:text-8xl inline-block lg:ml-[5.3cm]">
+                #creativity
               </span>
             </h1>
           </div>
@@ -43,7 +43,7 @@ export default function HeroSection() {
             quality={100}
             width={1200}
             height={600}
-            className="rounded-lg shadow-lg w-full h-auto md:h-[12cm] object-cover aspect-[2/1]"
+            className="rounded-lg shadow-lg w-full h-[6cm] md:h-[12cm] object-cover aspect-[2/1]"
           />
           <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 bg-background/50 backdrop-blur-sm p-3 sm:p-4 rounded-md text-foreground">
             <div className='flex items-center'>
