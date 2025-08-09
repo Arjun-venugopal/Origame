@@ -109,7 +109,15 @@ export default function UxUiDesignPageComponent() {
   return (
     <main ref={mainRef}>
         {/* Hero Section */}
-        <section className="animated-section relative pt-40 pb-24 md:pt-48 md:pb-32 overflow-hidden bg-background">
+        <section className="animated-section relative pt-40 pb-24 md:pt-48 md:pb-32 overflow-hidden bg-background isolate">
+            <Image
+              src="https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=1364"
+              alt="UX UI Design"
+              data-ai-hint="ux ui"
+              fill
+              className="absolute inset-0 -z-10 h-full w-full object-cover object-center"
+            />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background/80 via-background/90 to-background"></div>
             <div className="absolute inset-0 z-0 opacity-10">
                 <div className="absolute top-0 left-0 w-96 h-96 bg-primary rounded-full filter blur-3xl"></div>
                 <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent rounded-full filter blur-3xl"></div>
@@ -232,5 +240,3 @@ export default function UxUiDesignPageComponent() {
     </main>
   )
 }
-
-    
