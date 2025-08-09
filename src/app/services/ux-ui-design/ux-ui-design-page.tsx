@@ -6,6 +6,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { ArrowRight, Check, MoveRight, Palette, BrainCircuit, Users, BotMessageSquare, Milestone } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const uxUiService = {
   title: 'UX/UI Design Excellence',
@@ -75,11 +80,36 @@ const uxUiService = {
 
 
 export default function UxUiDesignPageComponent() {
+    const mainRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+        const sections = gsap.utils.toArray<HTMLElement>('.animated-section');
+        
+        sections.forEach((section) => {
+            const tl = gsap.timeline({
+            scrollTrigger: {
+                trigger: section,
+                start: 'top 85%',
+                end: 'bottom 20%',
+                toggleActions: 'play none none reverse',
+            }
+            });
+
+            tl.fromTo(section, 
+            { opacity: 0, y: 50 }, 
+            { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }
+            );
+        });
+        }, mainRef);
+
+        return () => ctx.revert();
+    }, []);
 
   return (
-    <main>
+    <main ref={mainRef}>
         {/* Hero Section */}
-        <section className="relative pt-40 pb-24 md:pt-48 md:pb-32 overflow-hidden bg-background">
+        <section className="animated-section relative pt-40 pb-24 md:pt-48 md:pb-32 overflow-hidden bg-background">
             <div className="absolute inset-0 z-0 opacity-10">
                 <div className="absolute top-0 left-0 w-96 h-96 bg-primary rounded-full filter blur-3xl"></div>
                 <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent rounded-full filter blur-3xl"></div>
@@ -108,7 +138,7 @@ export default function UxUiDesignPageComponent() {
         </section>
 
         {/* Features Section */}
-        <section className="py-20 md:py-32 bg-secondary">
+        <section className="animated-section py-20 md:py-32 bg-secondary">
             <div className="container">
                 <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
                     {uxUiService.features.map((feature, index) => (
@@ -129,7 +159,7 @@ export default function UxUiDesignPageComponent() {
         </section>
 
         {/* Process Section */}
-        <section className="py-20 md:py-32">
+        <section className="animated-section py-20 md:py-32">
             <div className="container">
                 <div className="text-center max-w-2xl mx-auto">
                     <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Our Proven Design Process</h2>
@@ -161,7 +191,7 @@ export default function UxUiDesignPageComponent() {
         </section>
         
         {/* Stats Section */}
-        <section className="py-20 md:py-32 bg-secondary">
+        <section className="animated-section py-20 md:py-32 bg-secondary">
           <div className="container">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
               <div>
@@ -185,7 +215,7 @@ export default function UxUiDesignPageComponent() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-20 md:py-32">
+        <section className="animated-section py-20 md:py-32">
           <div className="container">
             <div className="bg-gradient-to-r from-primary to-accent rounded-lg shadow-2xl p-8 sm:p-12 text-center text-primary-foreground">
               <Milestone className="w-12 h-12 mx-auto mb-4 text-primary-foreground/80" />
