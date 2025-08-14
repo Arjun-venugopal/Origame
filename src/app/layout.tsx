@@ -3,7 +3,18 @@
 
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
-import MainLayout from '@/components/main-layout';
+import { useState, useEffect } from 'react';
+import Preloader from '@/components/preloader';
+
+function MainLayoutContent({ children }: { children: React.ReactNode }) {
+    const [loading, setLoading] = useState(true);
+
+    if (loading) {
+        return <Preloader onComplete={() => setLoading(false)} />;
+    }
+
+    return <>{children}</>;
+}
 
 
 export default function RootLayout({
@@ -11,6 +22,11 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -24,7 +40,7 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pattaya&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased bg-background text-foreground">
-        <MainLayout>{children}</MainLayout>
+        {isClient ? <MainLayoutContent>{children}</MainLayoutContent> : null}
         <Toaster />
       </body>
     </html>

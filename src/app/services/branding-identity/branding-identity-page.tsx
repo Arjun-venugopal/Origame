@@ -111,11 +111,11 @@ export default function BrandingIdentityPageComponent() {
       {/* Hero Section */}
       <section className="animated-section relative pt-40 pb-24 md:pt-48 md:pb-32 overflow-hidden bg-background isolate">
         <Image
-            src="https://images.unsplash.com/photo-1557682250-33bd709cbe85?q=80&w=1129"
-            alt="Branding"
-            data-ai-hint="branding design"
-            fill
-            className="absolute inset-0 -z-10 h-full w-full object-cover object-center"
+          src="https://images.unsplash.com/photo-1557682250-33bd709cbe85?q=80&w=1129"
+          alt="Branding"
+          data-ai-hint="branding design"
+          fill
+          className="absolute inset-0 -z-10 h-full w-full object-cover object-center"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background/80 via-background/90 to-background"></div>
         <div className="absolute inset-0 z-0 opacity-10">
@@ -224,15 +224,33 @@ export default function BrandingIdentityPageComponent() {
       {/* CTA Section */}
       <section className="animated-section py-20 md:py-32">
         <div className="container">
-          <div className="bg-gradient-to-l from-primary to-accent rounded-lg shadow-2xl p-8 sm:p-12 text-center text-primary-foreground">
-            <Milestone className="w-12 h-12 mx-auto mb-4 text-primary-foreground/80" />
-            <h2 className="text-2xl sm:text-3xl font-bold">Ready to Define Your Legacy?</h2>
-            <p className="mt-4 max-w-2xl mx-auto">Let's collaborate to build a brand that not only looks good but feels right and performs even better.</p>
-            <Link href="/contact">
-              <Button variant="secondary" size="lg" className="mt-8 bg-primary-foreground text-primary hover:bg-primary-foreground/90">
-                Start Your Brand Journey <MoveRight className="ml-2" />
-              </Button>
-            </Link>
+          <div className="relative rounded-lg shadow-2xl overflow-hidden text-center text-primary-foreground">
+
+            {/* Background image */}
+            <Image
+              src="https://images.unsplash.com/photo-1646038572822-432f8ccf2522?q=80&w=687"
+              alt="Abstract blue and orange aura"
+              fill
+              className="inset-0 object-cover"
+            />
+
+            {/* Content */}
+            <div className="relative z-20 p-8 sm:p-12">
+              <Milestone className="w-12 h-12 mx-auto mb-4 text-primary-foreground/80" />
+              <h2 className="text-2xl sm:text-3xl font-bold">Ready to Define Your Legacy?</h2>
+              <p className="mt-4 max-w-2xl mx-auto">
+                Let's collaborate to build a brand that not only looks good but feels right and performs even better.
+              </p>
+              <Link href="/contact">
+                <Button
+                  variant="secondary"
+                  size="lg"
+                  className="mt-8 bg-primary-foreground text-primary hover:bg-primary-foreground/90"
+                >
+                  Start Your Brand Journey <MoveRight className="ml-2" />
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

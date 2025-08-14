@@ -1,12 +1,17 @@
 "use client"
 
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 
+
+
 export default function HeroSection() {
+  const [rotated, setRotated] = useState(true);
+
   return (
     <section
       id="home"
@@ -59,10 +64,14 @@ export default function HeroSection() {
             <Link href="/contact">
               <Button
                 size="lg"
-                className="rounded-full bg-foreground text-background hover:bg-foreground/80 shadow-lg px-8 py-6 md:text-lg transition-transform hover:scale-105"
+                className="group rounded-full bg-foreground text-background shadow-lg px-3 py-6 md:text-lg transition-transform duration-300 hover:bg-foreground/85"
               >
-                Learn More <ArrowRight className="ml-2" />
+                Learn More
+                <span className="rounded-full bg-white text-black items-center p-2 -rotate-45  transition-transform duration-300 ease-in-out group-hover:rotate-0">
+                  <ArrowRight strokeWidth={3} className="transition-transform duration-300 ease-in-out " />
+                </span>
               </Button>
+
             </Link>
           </motion.div>
         </div>
@@ -75,7 +84,7 @@ export default function HeroSection() {
           className="mt-16 section-content relative"
         >
           <Image
-            src="https://images.unsplash.com/photo-1637164153353-ef260e2e7e7e?q=80&w=1318"
+            src="https://images.unsplash.com/photo-1636709133279-f4529ad96089?q=80&w=687"
             alt="Lithodeme Residence"
             quality={100}
             width={1200}
