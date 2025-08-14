@@ -261,7 +261,7 @@ export default function PixelCard({
   return (
     <div
       ref={containerRef}
-      className={`h-full w-full relative overflow-hidden grid place-items-center aspect-[4/5]  rounded-[25px] isolate transition-colors duration-200 ease-[cubic-bezier(0.5,1,0.89,1)] select-none ${className}`}
+      className={`h-full w-full relative overflow-hidden grid place-items-center aspect-[4/5]  rounded-[25px] isolate transition-colors duration-200 select-none ${className}`}
 
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
