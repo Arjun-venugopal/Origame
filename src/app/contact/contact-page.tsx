@@ -10,20 +10,18 @@ import {
   FormControl,
   FormField,
   FormItem,
-  FormLabel,
   FormMessage,
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Phone, MapPin, Clock } from 'lucide-react';
+import { ArrowUpRight, Check, Facebook, Instagram, Twitter } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast"
+import Link from "next/link"
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
   email: z.string().email("Invalid email address."),
-  company: z.string().optional(),
-  budget: z.string().optional(),
-  message: z.string().min(10, "Message must be at least 10 characters.").max(250, "Message must be at most 250 characters."),
+  message: z.string().min(10, "Message must be at least 10 characters."),
 })
 
 export default function ContactPage() {
@@ -34,8 +32,6 @@ export default function ContactPage() {
         defaultValues: {
             name: "",
             email: "",
-            company: "",
-            budget: "",
             message: "",
         },
     })
@@ -48,43 +44,58 @@ export default function ContactPage() {
         })
         form.reset();
     }
+    
+    const features = [
+        { text: "Personalized assistance" },
+        { text: "Timely response" },
+        { text: "Comprehensive support" },
+    ]
 
   return (
-    <section className="py-24 md:py-32">
-        <div className="container">
-            <div className="grid md:grid-cols-2 gap-12">
-                <div className="space-y-12">
-                    <div>
-                        <h1 className="text-4xl md:text-5xl font-bold tracking-tighter">Let's build an awesome project together!</h1>
-                    </div>
-                    <div className="space-y-8">
-                        <div className="flex items-start gap-4">
-                            <Phone className="w-6 h-6 text-primary mt-1" />
-                            <div>
-                                <h3 className="font-semibold text-lg">Call us</h3>
-                                <p className="text-muted-foreground">+1 (234) 999 888 7</p>
-                                <p className="text-muted-foreground">+1 (987) 111 222 3</p>
-                            </div>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <MapPin className="w-6 h-6 text-primary mt-1" />
-                            <div>
-                                <h3 className="font-semibold text-lg">Find us</h3>
-                                <p className="text-muted-foreground">4140 Parker Rd. New York, New York 31134</p>
-                            </div>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <Clock className="w-6 h-6 text-primary mt-1" />
-                            <div>
-                                <h3 className="font-semibold text-lg">Visit us</h3>
-                                <p className="text-muted-foreground">Monday - Friday</p>
-                                <p className="text-muted-foreground">9AM - 5PM</p>
-                            </div>
-                        </div>
+    <section className="bg-black text-white py-24 md:py-32">
+        <div className="container relative">
+            <h1 className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-[20vw] lg:text-[15vw] font-extrabold text-white/5 pointer-events-none uppercase">
+                Contact Us
+            </h1>
+
+            <div className="grid md:grid-cols-2 gap-16 items-center relative z-10">
+                <div className="space-y-8">
+                    <h2 className="text-5xl md:text-6xl font-bold flex items-center bg-gradient-to-r from-white to-gray-400 text-transparent bg-clip-text">
+                      Reach out <ArrowUpRight className="w-12 h-12 ml-4 text-white" />
+                    </h2>
+                    <p className="text-gray-400 max-w-md text-lg">
+                      Have a question or need assistance? Reach out to our dedicated support team. We're here to help with any inquiries you may have.
+                    </p>
+                    <ul className="space-y-4">
+                        {features.map((feature, index) => (
+                            <li key={index} className="flex items-center gap-3">
+                                <div className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center">
+                                    <Check className="w-4 h-4 text-white" />
+                                </div>
+                                <span className="text-gray-300">{feature.text}</span>
+                            </li>
+                        ))}
+                    </ul>
+                    <div className="flex items-center gap-4 pt-4">
+                        <Link href="#">
+                            <Button variant="outline" size="icon" className="bg-white/10 border-white/20 hover:bg-white/20 text-white rounded-lg">
+                                <Twitter className="w-5 h-5" />
+                            </Button>
+                        </Link>
+                        <Link href="#">
+                            <Button variant="outline" size="icon" className="bg-white/10 border-white/20 hover:bg-white/20 text-white rounded-lg">
+                                <Facebook className="w-5 h-5" />
+                            </Button>
+                        </Link>
+                         <Link href="#">
+                            <Button variant="outline" size="icon" className="bg-white/10 border-white/20 hover:bg-white/20 text-white rounded-lg">
+                                <Instagram className="w-5 h-5" />
+                            </Button>
+                        </Link>
                     </div>
                 </div>
-                <div className="bg-secondary p-8 md:p-12 rounded-lg">
-                    <h2 className="text-2xl font-bold mb-6">Get in touch.</h2>
+
+                <div className="bg-white/5 border border-white/10 rounded-2xl p-8 backdrop-blur-sm">
                     <Form {...form}>
                         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                             <div className="grid sm:grid-cols-2 gap-6">
@@ -93,11 +104,14 @@ export default function ContactPage() {
                                     name="name"
                                     render={({ field }) => (
                                         <FormItem>
-                                        <FormLabel>Your name *</FormLabel>
-                                        <FormControl>
-                                            <Input placeholder="Enter name" {...field} />
-                                        </FormControl>
-                                        <FormMessage />
+                                            <FormControl>
+                                                <Input 
+                                                    placeholder="Name" 
+                                                    {...field} 
+                                                    className="bg-black/20 border-white/20 rounded-lg h-12 placeholder:text-gray-400 focus:ring-primary focus:border-primary"
+                                                />
+                                            </FormControl>
+                                            <FormMessage />
                                         </FormItem>
                                     )}
                                 />
@@ -106,37 +120,14 @@ export default function ContactPage() {
                                     name="email"
                                     render={({ field }) => (
                                         <FormItem>
-                                        <FormLabel>Your email *</FormLabel>
-                                        <FormControl>
-                                            <Input placeholder="Enter email" {...field} />
-                                        </FormControl>
-                                        <FormMessage />
-                                        </FormItem>
-                                    )}
-                                />
-                                <FormField
-                                    control={form.control}
-                                    name="company"
-                                    render={({ field }) => (
-                                        <FormItem>
-                                        <FormLabel>Your company</FormLabel>
-                                        <FormControl>
-                                            <Input placeholder="Company name" {...field} />
-                                        </FormControl>
-                                        <FormMessage />
-                                        </FormItem>
-                                    )}
-                                />
-                                <FormField
-                                    control={form.control}
-                                    name="budget"
-                                    render={({ field }) => (
-                                        <FormItem>
-                                        <FormLabel>Budget Range</FormLabel>
-                                        <FormControl>
-                                            <Input placeholder="In USD" {...field} />
-                                        </FormControl>
-                                        <FormMessage />
+                                            <FormControl>
+                                                <Input 
+                                                    placeholder="Email" 
+                                                    {...field} 
+                                                    className="bg-black/20 border-white/20 rounded-lg h-12 placeholder:text-gray-400 focus:ring-primary focus:border-primary"
+                                                />
+                                            </FormControl>
+                                            <FormMessage />
                                         </FormItem>
                                     )}
                                 />
@@ -146,18 +137,21 @@ export default function ContactPage() {
                                 name="message"
                                 render={({ field }) => (
                                     <FormItem>
-                                    <FormLabel>Message</FormLabel>
-                                    <FormControl>
-                                        <Textarea placeholder="Type here..." {...field} rows={5} />
-                                    </FormControl>
-                                    <FormMessage />
-                                     <p className="text-xs text-muted-foreground text-right">{field.value.length}/250</p>
+                                        <FormControl>
+                                            <Textarea 
+                                                placeholder="Message" 
+                                                {...field} 
+                                                rows={6}
+                                                className="bg-black/20 border-white/20 rounded-lg placeholder:text-gray-400 focus:ring-primary focus:border-primary"
+                                            />
+                                        </FormControl>
+                                        <FormMessage />
                                     </FormItem>
                                 )}
                             />
-                            <div className="text-right">
-                                <Button type="submit">Send</Button>
-                            </div>
+                            <Button type="submit" size="lg" className="w-full bg-white text-black font-bold h-14 text-lg rounded-full hover:bg-gray-200 transition-all duration-300">
+                                Submit
+                            </Button>
                         </form>
                     </Form>
                 </div>
