@@ -6,26 +6,16 @@ import { Toaster } from "@/components/ui/toaster";
 import { useState, useEffect } from 'react';
 import Preloader from '@/components/preloader';
 
-function MainLayoutContent({ children }: { children: React.ReactNode }) {
-    const [loading, setLoading] = useState(true);
-
-    if (loading) {
-        return <Preloader onComplete={() => setLoading(false)} />;
-    }
-
-    return <>{children}</>;
-}
-
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [isClient, setIsClient] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setIsClient(true);
+    // This will only run once on the initial client-side render.
+    setLoading(false);
   }, []);
 
   return (
@@ -40,7 +30,7 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pattaya&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased bg-background text-foreground">
-        {isClient ? <MainLayoutContent>{children}</MainLayoutContent> : null}
+        {loading ? <Preloader onComplete={() => {}} /> : children}
         <Toaster />
       </body>
     </html>
