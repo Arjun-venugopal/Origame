@@ -175,7 +175,7 @@ export default function ServiceDetailPage({ service, children }: ServiceDetailPa
               <motion.p variants={itemVariants} className="mt-4 text-muted-foreground">We follow a structured, collaborative process to ensure exceptional results every time.</motion.p>
             </div>
 
-            <div className="mt-16 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 auto-rows-[250px]">
+            <motion.div variants={itemVariants} className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[250px]">
               {process.map((item, index) => (
                 <BentoGridCard
                   key={item.step}
@@ -183,13 +183,13 @@ export default function ServiceDetailPage({ service, children }: ServiceDetailPa
                   title={item.title}
                   description={item.description}
                   className={
-                    index === 0 ? "lg:col-span-2 md:col-span-2" :
-                    index === 3 ? "lg:col-span-2 md:col-span-1" :
+                    index === 0 ? "lg:col-span-2" :
+                    index === 3 ? "lg:col-span-2" :
                     ""
                   }
                 />
               ))}
-            </div>
+            </motion.div>
           </div>
         </AnimatedSection>
         
