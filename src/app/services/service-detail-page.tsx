@@ -219,7 +219,7 @@ export default function ServiceDetailPage({ service, children }: ServiceDetailPa
                         size="lg"
                         className="mt-8 bg-primary-foreground text-primary hover:bg-primary-foreground/90"
                     >
-                        {buttonText} <MoveRight className="ml-2" />
+                        {cta.buttonText} <MoveRight className="ml-2" />
                     </Button>
                     </Link>
                 </motion.div>
