@@ -39,7 +39,7 @@ export default function Footer() {
             <a href="mailto:example@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">example@gmail.com</a>
           </div>
           <div className="relative flex justify-center md:justify-end items-center mt-8 md:mt-0">
-            <AsteriskIcon className="absolute right-0 top-1/2 -translate-y-1/2 w-24 h-24 text-border opacity-50 -z-10 hidden md:block" />
+            <AsteriskIcon className="absolute right-0 top-1/2 -translate-y-1/2 w-24 h-24 text-border opacity-50 -z-10 hidden md:block animate-spin-slow" />
             <nav className="flex flex-wrap justify-center gap-4 md:gap-6">
               <Link href="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">Home</Link>
               <Link href="/#about" className="text-sm text-muted-foreground hover:text-primary transition-colors">About</Link>

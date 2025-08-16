@@ -89,19 +89,6 @@ interface ServiceDetailPageProps {
     children: React.ReactNode;
 }
 
-const sectionVariants = {
-  hidden: { opacity: 0, y: 50 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.8,
-      ease: 'power3.out',
-      staggerChildren: 0.2,
-    },
-  },
-};
-
 export default function ServiceDetailPage({ service, children }: ServiceDetailPageProps) {
   const { title, subtitle, description, image, imageHint, features, process, cta } = service;
 

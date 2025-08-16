@@ -5,12 +5,12 @@ import { useRef } from "react";
 import { motion } from "framer-motion";
 import Header from "./header";
 import Footer from "./footer";
-import HeroSection from "@/components/home/hero-section";
-import AboutSection from "@/components/home/about-section";
-import ServicesSection from "@/components/home/services-section";
-import FeaturesSection from "@/components/home/features-section";
-import FaqSection from "@/components/home/faq-section";
-import ContactSection from "@/components/home/contact-section";
+import HeroSection from "./home/hero-section";
+import AboutSection from "./home/about-section";
+import ServicesSection from "./home/services-section";
+import FeaturesSection from "./home/features-section";
+import FaqSection from "./home/faq-section";
+import ContactSection from "./home/contact-section";
 
 const sectionVariants = {
   hidden: { opacity: 0, y: 50 },

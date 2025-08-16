@@ -1,7 +1,6 @@
 
 "use client"
 
-import { Button } from '@/components/ui/button';
 import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -49,9 +48,9 @@ export default function ServicesSection() {
         <div className="grid lg:grid-cols-2 gap-12 items-start">
             <motion.div variants={itemVariants}>
                 <div className="relative w-full h-[300px] md:h-[500px] rounded-3xl overflow-hidden">
-                    <Image src="https://www.freepik.com/free-vector/school-supplies-abstract-concept-vector-illustration-back-school-shopping-list-online-wholesale-kids-stationery-verified-supplier-materials-buy-classroom-equipment-abstract-metaphor_24070838.htm" 
-                    alt="Find your place" 
-                    data-ai-hint="services" 
+                    <Image src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1170" 
+                    alt="Team collaboration" 
+                    data-ai-hint="team collaboration" 
                     fill 
                     quality={100}
                     className="object-cover " />
@@ -73,8 +72,8 @@ export default function ServicesSection() {
                                         </p>
                                     </div>
                                 </div>
-                                <div className={`flex-shrink-0 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full transition-all duration-300 ${service.highlight ? 'bg-[#006BFF]' : 'bg-transparent group-hover:bg-[#006BFF]'}`}>
-                                    <ArrowUpRight className={`w-5 h-5 md:w-6 md:h-6 transition-all duration-300 ${service.highlight ? 'text-white' : 'text-foreground group-hover:text-white'}`} />
+                                <div className={`flex-shrink-0 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full transition-all duration-300 ${service.highlight ? 'bg-primary' : 'bg-transparent group-hover:bg-primary'}`}>
+                                    <ArrowUpRight className={`w-5 h-5 md:w-6 md:h-6 transition-all duration-300 ${service.highlight ? 'text-primary-foreground' : 'text-foreground group-hover:text-primary-foreground'}`} />
                                 </div>
                             </div>
                         </div>
