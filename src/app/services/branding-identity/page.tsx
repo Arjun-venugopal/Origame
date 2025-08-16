@@ -36,27 +36,37 @@ const brandingService = {
     {
       step: 1,
       title: 'Immersion & Discovery',
-      description: 'We dive deep into your world—your vision, market, and audience.'
+      description: 'We dive deep into your world—your vision, market, and audience.',
+      image: 'https://placehold.co/600x400.png',
+      imageHint: 'discovery research'
     },
     {
       step: 2,
       title: 'Strategy & Naming',
-      description: 'Defining the core strategy and crafting the perfect name for your brand.'
+      description: 'Defining the core strategy and crafting the perfect name for your brand.',
+      image: 'https://placehold.co/600x400.png',
+      imageHint: 'strategy meeting'
     },
     {
       step: 3,
       title: 'Visual Identity Creation',
-      description: 'Designing the logo, color palette, typography, and overall visual language.'
+      description: 'Designing the logo, color palette, typography, and overall visual language.',
+      image: 'https://placehold.co/600x400.png',
+      imageHint: 'design process'
     },
     {
       step: 4,
       title: 'Messaging & Storytelling',
-      description: 'Crafting the brand voice, tagline, and core messaging pillars.'
+      description: 'Crafting the brand voice, tagline, and core messaging pillars.',
+      image: 'https://placehold.co/600x400.png',
+      imageHint: 'brand storytelling'
     },
     {
       step: 5,
       title: 'Guideline & Asset Delivery',
-      description: 'Delivering a comprehensive brand book and all necessary assets.'
+      description: 'Delivering a comprehensive brand book and all necessary assets.',
+      image: 'https://placehold.co/600x400.png',
+      imageHint: 'brand guidelines'
     }
   ],
   cta: {

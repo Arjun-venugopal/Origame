@@ -63,6 +63,8 @@ interface ProcessStep {
     step: number;
     title: string;
     description: string;
+    image: string;
+    imageHint: string;
 }
 
 interface CTA {
@@ -89,7 +91,7 @@ interface ServiceDetailPageProps {
     children: React.ReactNode;
 }
 
-const BentoGridCard = ({ step, title, description, className }: ProcessStep & { className?: string }) => (
+const BentoGridCard = ({ step, title, description, className }: Pick<ProcessStep, 'step' | 'title' | 'description'> & { className?: string }) => (
     <motion.div
         variants={itemVariants}
         className={`bg-secondary/50 hover:bg-background/80 backdrop-blur-sm border-border/50 hover:border-primary/50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 rounded-2xl p-6 flex flex-col justify-between ${className}`}
@@ -101,6 +103,21 @@ const BentoGridCard = ({ step, title, description, className }: ProcessStep & { 
             </div>
             <p className="text-muted-foreground ml-[calc(3rem+1rem)] md:ml-[calc(3.75rem+1rem)]">{description}</p>
         </div>
+    </motion.div>
+);
+
+const BentoImageCard = ({ image, imageHint, className }: Pick<ProcessStep, 'image' | 'imageHint'> & { className?: string }) => (
+    <motion.div
+        variants={itemVariants}
+        className={`relative overflow-hidden rounded-2xl group ${className}`}
+    >
+        <Image
+            src={image}
+            alt={imageHint}
+            data-ai-hint={imageHint}
+            fill
+            className="object-cover w-full h-full transition-transform duration-500 ease-in-out group-hover:scale-105"
+        />
     </motion.div>
 );
 
@@ -177,23 +194,17 @@ export default function ServiceDetailPage({ service, children }: ServiceDetailPa
 
             <motion.div 
               variants={itemVariants} 
-              className="mt-16 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 auto-rows-[250px]"
+              className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[300px]"
             >
-              {process.map((item, index) => (
-                <BentoGridCard
-                  key={item.step}
-                  step={item.step}
-                  title={item.title}
-                  description={item.description}
-                  className={
-                    index === 0 ? "lg:col-span-2" :
-                    index === 1 ? "md:col-start-3 lg:col-start-3" :
-                    index === 2 ? "lg:col-span-2" :
-                    index === 3 ? "md:col-start-2 lg:col-start-3" :
-                    ""
-                  }
-                />
-              ))}
+              <BentoGridCard {...process[0]} className="lg:col-span-2" />
+              <BentoImageCard {...process[0]} />
+              <BentoImageCard {...process[1]} />
+              <BentoGridCard {...process[1]} className="lg:col-span-2" />
+              <BentoGridCard {...process[2]} />
+              <BentoImageCard {...process[2]} className="lg:col-span-2" />
+              <BentoImageCard {...process[3]} className="lg:col-span-2" />
+              <BentoGridCard {...process[3]} />
+              <BentoGridCard {...process[4]} className="lg:col-span-3" />
             </motion.div>
           </div>
         </AnimatedSection>

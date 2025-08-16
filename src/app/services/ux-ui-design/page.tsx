@@ -36,27 +36,37 @@ const uxUiService = {
     {
       step: 1,
       title: 'Discovery & Research',
-      description: 'Understanding your users, business goals, and competitive landscape.'
+      description: 'Understanding your users, business goals, and competitive landscape.',
+      image: 'https://placehold.co/600x400.png',
+      imageHint: 'user research'
     },
     {
       step: 2,
       title: 'Strategy & Planning',
-      description: 'Creating user personas, journey maps, and design strategy.'
+      description: 'Creating user personas, journey maps, and design strategy.',
+      image: 'https://placehold.co/600x400.png',
+      imageHint: 'ux strategy'
     },
     {
       step: 3,
       title: 'Design & Prototype',
-      description: 'Crafting wireframes, mockups, and interactive prototypes.'
+      description: 'Crafting wireframes, mockups, and interactive prototypes.',
+      image: 'https://placehold.co/600x400.png',
+      imageHint: 'ui prototype'
     },
     {
       step: 4,
       title: 'Test & Refine',
-      description: 'User testing, feedback incorporation, and design optimization.'
+      description: 'User testing, feedback incorporation, and design optimization.',
+      image: 'https://placehold.co/600x400.png',
+      imageHint: 'usability testing'
     },
     {
       step: 5,
       title: 'Deliver & Support',
-      description: 'Final assets delivery and ongoing design system maintenance.'
+      description: 'Final assets delivery and ongoing design system maintenance.',
+      image: 'https://placehold.co/600x400.png',
+      imageHint: 'design handoff'
     }
   ],
   cta: {
