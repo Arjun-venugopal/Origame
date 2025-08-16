@@ -91,35 +91,30 @@ interface ServiceDetailPageProps {
     children: React.ReactNode;
 }
 
-const BentoGridCard = ({ step, title, description, className }: Pick<ProcessStep, 'step' | 'title' | 'description'> & { className?: string }) => (
-    <motion.div
-        variants={itemVariants}
-        className={`bg-secondary/50 hover:bg-background/80 backdrop-blur-sm border-border/50 hover:border-primary/50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 rounded-2xl p-6 flex flex-col justify-between ${className}`}
-    >
-        <div>
-            <div className="flex items-start gap-4 mb-2">
-                <div className="text-primary font-bold text-5xl md:text-6xl leading-none">0{step}</div>
-                <CardTitle className="text-xl pt-1">{title}</CardTitle>
-            </div>
-            <p className="text-muted-foreground ml-[calc(3rem+1rem)] md:ml-[calc(3.75rem+1rem)]">{description}</p>
-        </div>
-    </motion.div>
+const ProcessCard = ({ step, title, description, image, imageHint }: ProcessStep) => (
+  <motion.div
+    variants={itemVariants}
+    className="group relative flex flex-col rounded-2xl overflow-hidden bg-secondary/50 border-border/50 hover:border-primary/50 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl"
+  >
+    <div className="relative w-full h-48">
+      <Image
+        src={image}
+        alt={imageHint}
+        data-ai-hint={imageHint}
+        fill
+        className="object-cover w-full h-full transition-transform duration-500 ease-in-out group-hover:scale-105"
+      />
+    </div>
+    <div className="p-6 flex-grow flex flex-col">
+      <div className="flex items-start gap-4 mb-2">
+        <div className="text-primary font-bold text-4xl leading-none">0{step}</div>
+        <h3 className="text-xl font-semibold pt-1">{title}</h3>
+      </div>
+      <p className="text-muted-foreground ml-14 flex-grow">{description}</p>
+    </div>
+  </motion.div>
 );
 
-const BentoImageCard = ({ image, imageHint, className }: Pick<ProcessStep, 'image' | 'imageHint'> & { className?: string }) => (
-    <motion.div
-        variants={itemVariants}
-        className={`relative overflow-hidden rounded-2xl group ${className}`}
-    >
-        <Image
-            src={image}
-            alt={imageHint}
-            data-ai-hint={imageHint}
-            fill
-            className="object-cover w-full h-full transition-transform duration-500 ease-in-out group-hover:scale-105"
-        />
-    </motion.div>
-);
 
 export default function ServiceDetailPage({ service, children }: ServiceDetailPageProps) {
   const { title, subtitle, description, image, imageHint, features, process, cta } = service;
@@ -192,20 +187,11 @@ export default function ServiceDetailPage({ service, children }: ServiceDetailPa
               <motion.p variants={itemVariants} className="mt-4 text-muted-foreground">We follow a structured, collaborative process to ensure exceptional results every time.</motion.p>
             </div>
 
-            <motion.div 
-              variants={itemVariants} 
-              className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[300px]"
-            >
-              <BentoGridCard {...process[0]} className="lg:col-span-2" />
-              <BentoImageCard {...process[0]} />
-              <BentoImageCard {...process[1]} />
-              <BentoGridCard {...process[1]} className="lg:col-span-2" />
-              <BentoGridCard {...process[2]} />
-              <BentoImageCard {...process[2]} className="lg:col-span-2" />
-              <BentoImageCard {...process[3]} className="lg:col-span-2" />
-              <BentoGridCard {...process[3]} />
-              <BentoGridCard {...process[4]} className="lg:col-span-3" />
-            </motion.div>
+            <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {process.map((step) => (
+                <ProcessCard key={step.step} {...step} />
+              ))}
+            </div>
           </div>
         </AnimatedSection>
         
@@ -233,7 +219,7 @@ export default function ServiceDetailPage({ service, children }: ServiceDetailPa
                         size="lg"
                         className="mt-8 bg-primary-foreground text-primary hover:bg-primary-foreground/90"
                     >
-                        {cta.buttonText} <MoveRight className="ml-2" />
+                        {buttonText} <MoveRight className="ml-2" />
                     </Button>
                     </Link>
                 </motion.div>
