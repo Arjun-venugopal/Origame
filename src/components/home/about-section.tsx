@@ -23,8 +23,7 @@ export default function AboutSection() {
         </div>
 
         <div className="mt-16 grid grid-cols-1 w-full md:grid-cols-3 gap-10">
-
-          <motion.div variants={itemVariants} whileHover={{ scale: 1.03, y: -5 }} className="relative rounded-lg overflow-hidden h-[5cm] md:h-96 text-white p-6 flex flex-col justify-between">
+          <motion.div variants={itemVariants} whileHover={{ scale: 1.07, y: -5 }} className="relative rounded-lg overflow-hidden h-[5cm] md:h-96 text-white p-6 flex flex-col justify-between">
             <Image
               src="https://images.unsplash.com/photo-1614852624575-7f5e2bf8cc99?q=80&w=1170.jpg"
               alt="Abstract pink aura"

@@ -48,12 +48,12 @@ export default function ServicesSection() {
         <div className="grid lg:grid-cols-2 gap-12 items-start">
             <motion.div variants={itemVariants}>
                 <div className="relative w-full h-[300px] md:h-[500px] rounded-3xl overflow-hidden">
-                    <Image src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1170" 
+                    <Image src="public/images/team-collaboration.png" 
                     alt="Team collaboration" 
                     data-ai-hint="team collaboration" 
                     fill 
                     quality={100}
-                    className="object-cover " />
+                    className="object-contain" />
                 </div>
             </motion.div>
             <motion.div variants={itemVariants} className="space-y-1">

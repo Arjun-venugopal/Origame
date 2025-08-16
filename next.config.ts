@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      
       {
         protocol: 'https',
         hostname: 'unsplash.com',
@@ -44,18 +45,6 @@ const nextConfig: NextConfig = {
         hostname: 'img.freepik.com',
         port: '',
         pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'lh3.googleusercontent.com', // ✅ Google Drive direct images
-        port: '',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'drive.google.com', // ✅ Google Drive UC links
-        port: '',
-        pathname: '/uc',
       },
     ],
   },
