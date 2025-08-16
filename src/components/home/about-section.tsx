@@ -41,7 +41,7 @@ export default function AboutSection() {
             </div>
           </motion.div>
 
-          <motion.div variants={itemVariants} whileHover={{ scale: 1.03, y: -5 }} className="relative rounded-lg overflow-hidden h-[5cm] md:h-96 text-white p-6 flex flex-col justify-between">
+          <motion.div variants={itemVariants} whileHover={{ scale: 1.07, y: -5 }} className="relative rounded-lg overflow-hidden h-[5cm] md:h-96 text-white p-6 flex flex-col justify-between">
             <Image
               src="https://images.unsplash.com/photo-1646038572822-432f8ccf2522?q=80&w=687.jpg"
               alt="Abstract blue and orange aura"
@@ -60,8 +60,8 @@ export default function AboutSection() {
 
           <motion.div variants={itemVariants} className="relative rounded-lg overflow-hidden h-[5cm] md:h-96 bg-primary text-white flex flex-col justify-center ">
             <PixelCard variant="blue">
-              <div className="space-y-3 absolute p-7 flex flex-col items-center md:items-start md:justify-end lg:mt-[6cm] lg:mr-[2cm]">
-                <h3 className="font-semibold text-lg text-center">
+              <div className="space-y-3 absolute p-7 flex flex-col items-center md:items-start lg:mt-[6cm] lg:mr-[2cm]">
+                <h3 className="font-semibold text-lg text-center md:text-left">
                   Interested in working together?
                 </h3>
                 <Link href="/contact">
@@ -70,10 +70,8 @@ export default function AboutSection() {
                   </Button>
                 </Link>
               </div>
-
             </PixelCard>
           </motion.div>
-
         </div>
       </div>
     </section>

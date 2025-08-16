@@ -3,8 +3,8 @@
 
 import { useRef } from "react";
 import { motion } from "framer-motion";
-import Header from "@/components/header";
-import Footer from "@/components/footer";
+import Header from "./header";
+import Footer from "./footer";
 import HeroSection from "@/components/home/hero-section";
 import AboutSection from "@/components/home/about-section";
 import ServicesSection from "@/components/home/services-section";
@@ -25,12 +25,12 @@ const sectionVariants = {
   },
 };
 
-const itemVariants = {
+export const itemVariants = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
 };
 
-const AnimatedSection = ({ children, className }: { children: React.ReactNode, className?: string }) => {
+export const AnimatedSection = ({ children, className }: { children: React.ReactNode, className?: string }) => {
   return (
     <motion.section
       className={className}
@@ -73,5 +73,3 @@ export default function HomePage() {
     </div>
   );
 }
-
-export { AnimatedSection, itemVariants };

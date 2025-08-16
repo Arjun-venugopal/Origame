@@ -49,7 +49,7 @@ export default function ServicesSection() {
         <div className="grid lg:grid-cols-2 gap-12 items-start">
             <motion.div variants={itemVariants}>
                 <div className="relative w-full h-[300px] md:h-[500px] rounded-3xl overflow-hidden">
-                    <Image src="https://images.unsplash.com/vector-1747405359989-69c5c538edb9?q=80&w=764" 
+                    <Image src="https://www.freepik.com/free-vector/school-supplies-abstract-concept-vector-illustration-back-school-shopping-list-online-wholesale-kids-stationery-verified-supplier-materials-buy-classroom-equipment-abstract-metaphor_24070838.htm" 
                     alt="Find your place" 
                     data-ai-hint="services" 
                     fill 

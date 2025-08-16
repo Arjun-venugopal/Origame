@@ -4,14 +4,14 @@
 // Import React hooks and libraries
 import { useState } from 'react';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
+import { Button } from './ui/button';
 import { Menu, X, ArrowRight, Code, Megaphone, Palette, Gem, LucideIcon } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
   SheetTrigger,
   SheetClose
-} from "@/components/ui/sheet";
+} from "./ui/sheet";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -20,9 +20,9 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
-} from "@/components/ui/navigation-menu";
+} from "./ui/navigation-menu";
 import React from 'react';
-import { cn } from '@/lib/utils'; // Utility for merging Tailwind classes conditionally
+import { cn } from 'lib/utils'; // Utility for merging Tailwind classes conditionally
 
 export default function Header() {
   // State to control mobile menu visibility
@@ -226,7 +226,7 @@ const ListItem = React.forwardRef<
           href={href!}
           ref={ref}
           className={cn(
-            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
+            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-primary/25",
             className
           )}
           {...props}

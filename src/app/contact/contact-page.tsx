@@ -52,7 +52,7 @@ export default function ContactPage() {
     ]
 
   return (
-    <section className="bg-bla text-white py-32 md:py-44">
+    <section className="bg-black text-white py-32 md:py-44">
         <div className="container relative">
             <h1 className="absolute inset-x-0 top-1 -translate-y-1/2 text-center text-[20vw] lg:text-[13vw] font-extrabold text-white/5 pointer-events-none uppercase">
                 Contact Us
