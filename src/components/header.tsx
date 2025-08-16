@@ -22,7 +22,7 @@ import {
   navigationMenuTriggerStyle,
 } from "./ui/navigation-menu";
 import React from 'react';
-import { cn } from 'lib/utils'; // Utility for merging Tailwind classes conditionally
+import { cn } from '@/lib/utils'; // Utility for merging Tailwind classes conditionally
 
 export default function Header() {
   // State to control mobile menu visibility
