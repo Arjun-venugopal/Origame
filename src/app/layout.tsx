@@ -11,11 +11,11 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [loading, setLoading] = useState(true);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    // This will only run once on the initial client-side render.
-    setLoading(false);
+    setIsClient(true);
   }, []);
 
   return (
@@ -30,7 +30,15 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pattaya&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased bg-background text-foreground">
-        {loading ? <Preloader onComplete={() => {}} /> : children}
+        {isClient && (
+          <>
+            {!isLoaded && <Preloader onComplete={() => setIsLoaded(true)} />}
+            <div className={isLoaded ? '' : 'hidden'}>
+              {children}
+            </div>
+          </>
+        )}
+        {!isClient && children}
         <Toaster />
       </body>
     </html>
