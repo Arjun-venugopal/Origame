@@ -92,14 +92,14 @@ interface ServiceDetailPageProps {
 const BentoGridCard = ({ step, title, description, className }: ProcessStep & { className?: string }) => (
     <motion.div
         variants={itemVariants}
-        className={`bg-background/80 backdrop-blur-sm border-border/50 hover:border-primary/50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 rounded-2xl p-6 flex flex-col justify-between ${className}`}
+        className={`bg-secondary/50 hover:bg-background/80 backdrop-blur-sm border-border/50 hover:border-primary/50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 rounded-2xl p-6 flex flex-col justify-between ${className}`}
     >
         <div>
-            <div className="flex items-center gap-4 mb-2">
-                <div className="text-primary font-bold text-4xl">0{step}</div>
-                <CardTitle className="text-xl">{title}</CardTitle>
+            <div className="flex items-start gap-4 mb-2">
+                <div className="text-primary font-bold text-5xl md:text-6xl leading-none">0{step}</div>
+                <CardTitle className="text-xl pt-1">{title}</CardTitle>
             </div>
-            <p className="text-muted-foreground">{description}</p>
+            <p className="text-muted-foreground ml-[calc(3rem+1rem)] md:ml-[calc(3.75rem+1rem)]">{description}</p>
         </div>
     </motion.div>
 );
