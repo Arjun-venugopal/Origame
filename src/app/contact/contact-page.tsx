@@ -52,14 +52,14 @@ export default function ContactPage() {
     ]
 
   return (
-    <section className="bg-black text-white py-24 md:py-32">
+    <section className="bg-bla text-white py-32 md:py-44">
         <div className="container relative">
-            <h1 className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-[20vw] lg:text-[15vw] font-extrabold text-white/5 pointer-events-none uppercase">
+            <h1 className="absolute inset-x-0 top-1 -translate-y-1/2 text-center text-[20vw] lg:text-[13vw] font-extrabold text-white/5 pointer-events-none uppercase">
                 Contact Us
             </h1>
 
             <div className="grid md:grid-cols-2 gap-16 items-center relative z-10">
-                <div className="space-y-8">
+                <div className="space-y-10">
                     <h2 className="text-5xl md:text-6xl font-bold flex items-center bg-gradient-to-r from-white to-gray-400 text-transparent bg-clip-text">
                       Reach out <ArrowUpRight className="w-12 h-12 ml-4 text-white" />
                     </h2>
