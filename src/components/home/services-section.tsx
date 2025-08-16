@@ -48,7 +48,7 @@ export default function ServicesSection() {
         <div className="grid lg:grid-cols-2 gap-12 items-start">
             <motion.div variants={itemVariants}>
                 <div className="relative w-full h-[300px] md:h-[500px] rounded-3xl overflow-hidden">
-                    <Image src="public/images/team-collaboration.png" 
+                    <Image src="https://placehold.co/600x500.png" 
                     alt="Team collaboration" 
                     data-ai-hint="team collaboration" 
                     fill 
@@ -73,7 +73,7 @@ export default function ServicesSection() {
                                     </div>
                                 </div>
                                 <div className={`flex-shrink-0 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full transition-all duration-300 ${service.highlight ? 'bg-primary' : 'bg-transparent group-hover:bg-primary'}`}>
-                                    <ArrowUpRight className={`w-5 h-5 md:w-6 md:h-6 transition-all duration-300 ${service.highlight ? 'text-primary-foreground' : 'text-foreground group-hover:text-primary-foreground'}`} />
+                                    <ArrowUpRight className={`w-5 h-5 md:w-6 md:h-6 transition-all duration-300 ${service.highlight ? 'text-primary-foreground' : 'text-primary group-hover:text-primary-foreground'}`} />
                                 </div>
                             </div>
                         </div>
