@@ -53,11 +53,21 @@ export default function HomePage() {
       <Header />
       <main>
         <HeroSection />
-        <AboutSection />
-        <ServicesSection />
-        <FeaturesSection />
-        <FaqSection />
-        <ContactSection />
+        <AnimatedSection>
+            <AboutSection />
+        </AnimatedSection>
+        <AnimatedSection>
+            <ServicesSection />
+        </AnimatedSection>
+        <AnimatedSection>
+            <FeaturesSection />
+        </AnimatedSection>
+        <AnimatedSection>
+            <FaqSection />
+        </AnimatedSection>
+        <AnimatedSection>
+            <ContactSection />
+        </AnimatedSection>
       </main>
       <Footer />
     </div>

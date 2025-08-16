@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button';
 import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
+import { itemVariants } from '../home-page';
 
 export default function ServicesSection() {
   const services = [
@@ -35,17 +37,17 @@ export default function ServicesSection() {
   ];
 
   return (
-    <section id="services" className="animated-section py-20 md:py-20 bg-background">
+    <section id="services" className="py-20 md:py-20 bg-background">
       <div className="container px-4">
-        <div className="flex justify-between items-center mb-12">
+        <motion.div variants={itemVariants} className="flex justify-between items-center mb-12">
             <div className='flex flex-col gap-2'>
-                <h2 className="text-3xl md:text-4xl text-center md:text-left font-bold section-title">OUR SERVICES</h2>
-                <p className="text-muted-foreground section-content text-center md:text-left text-sm ">This is part of our service that can give you satisfaction.</p>
+                <h2 className="text-3xl md:text-4xl text-center md:text-left font-bold">OUR SERVICES</h2>
+                <p className="text-muted-foreground text-center md:text-left text-sm ">This is part of our service that can give you satisfaction.</p>
             </div>
-        </div>
+        </motion.div>
         
         <div className="grid lg:grid-cols-2 gap-12 items-start">
-            <div className="section-content">
+            <motion.div variants={itemVariants}>
                 <div className="relative w-full h-[300px] md:h-[500px] rounded-3xl overflow-hidden">
                     <Image src="https://images.unsplash.com/vector-1747405359989-69c5c538edb9?q=80&w=764" 
                     alt="Find your place" 
@@ -54,8 +56,8 @@ export default function ServicesSection() {
                     quality={100}
                     className="object-cover " />
                 </div>
-            </div>
-            <div className="section-content space-y-1">
+            </motion.div>
+            <motion.div variants={itemVariants} className="space-y-1">
                 {services.map((service, index) => (
                     <Link href={service.href} key={index} className="group service-card block">
                         <div className={`border-b border-border py-4 transition-all duration-300 group-hover:border-primary`}>
@@ -78,7 +80,7 @@ export default function ServicesSection() {
                         </div>
                     </Link>
                 ))}
-            </div>
+            </motion.div>
         </div>
       </div>
     </section>

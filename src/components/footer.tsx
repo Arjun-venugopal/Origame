@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { AsteriskIcon } from './icons';
 import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
+import { itemVariants } from './home-page';
 
 export default function Footer() {
   const [year, setYear] = useState(new Date().getFullYear());
@@ -14,11 +16,10 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="bg-background text-foreground">
+    <motion.footer className="bg-background text-foreground" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={{ visible: { transition: { staggerChildren: 0.2 } } }}>
       <div className="container">
         
-        {/* CTA Section */}
-        <div className="grid md:grid-cols-2 gap-8 items-center py-12 md:py-16">
+        <motion.div variants={itemVariants} className="grid md:grid-cols-2 gap-8 items-center py-12 md:py-16">
           <div className="text-center md:text-left">
             <h2 className="text-3xl font-bold tracking-tight">Interested in working together?</h2>
             <p className="text-muted-foreground mt-2">We're excited to hear about your vision and explore how we can bring it to life together.</p>
@@ -28,12 +29,11 @@ export default function Footer() {
               Let's Work Together
             </Button>
           </div>
-        </div>
+        </motion.div>
 
         <hr className="border-border" />
 
-        {/* Contact and Nav Section */}
-        <div className="grid md:grid-cols-2 gap-8 items-center my-8 text-center md:text-left">
+        <motion.div variants={itemVariants} className="grid md:grid-cols-2 gap-8 items-center my-8 text-center md:text-left">
           <div>
             <p className="font-semibold">Email Us</p>
             <a href="mailto:example@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">example@gmail.com</a>
@@ -47,23 +47,21 @@ export default function Footer() {
               <Link href="/contact" className="text-sm text-muted-foreground hover:text-primary transition-colors">Contact</Link>
             </nav>
           </div>
-        </div>
+        </motion.div>
 
         <hr className="border-border" />
 
-        {/* Branding Section */}
-        <div className="py-6 my-4">
+        <motion.div variants={itemVariants} className="py-6 my-4">
           <h1 className="text-7xl md:text-8xl lg:text-[5cm] font-bold text-center tracking-tighter">Origame</h1>
-        </div>
+        </motion.div>
 
         <hr className="border-border" />
 
-        {/* Copyright */}
-        <div className="mt-8 pb-8 text-center text-sm text-muted-foreground">
+        <motion.div variants={itemVariants} className="mt-8 pb-8 text-center text-sm text-muted-foreground">
           <p>© {year} Origame. All rights reserved.</p>
-        </div>
+        </motion.div>
 
       </div>
-    </footer>
+    </motion.footer>
   );
 }

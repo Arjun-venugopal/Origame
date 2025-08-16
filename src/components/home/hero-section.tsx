@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState } from 'react';
@@ -12,10 +13,37 @@ import { motion } from 'framer-motion';
 export default function HeroSection() {
   const [rotated, setRotated] = useState(true);
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2,
+        delayChildren: 0.3,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: {
+        duration: 0.6,
+        ease: "easeOut",
+      },
+    },
+  };
+
+
   return (
-    <section
+    <motion.section
       id="home"
-      className="animated-section relative pt-32 pb-16 md:pt-40 md:pb-12 bg-background overflow-hidden"
+      className="relative pt-32 pb-16 md:pt-40 md:pb-12 bg-background overflow-hidden"
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
     >
       {/* Animated floating background blobs */}
       <div aria-hidden="true" className="absolute inset-0">
@@ -36,12 +64,10 @@ export default function HeroSection() {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Text Section */}
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            variants={itemVariants}
             className="max-w-none mx-auto lg:mx-0 text-center lg:text-left"
           >
-            <h1 className="section-title text-4xl sm:text-6xl md:text-[1.6cm] lg:text-[1.7cm] font-instrument-sans font-bold tracking-tighter text-foreground leading-tight">
+            <h1 className="text-4xl sm:text-6xl md:text-[1.6cm] lg:text-[1.7cm] font-instrument-sans font-bold tracking-tighter text-foreground leading-tight">
               Crafting your fantasies with a twist of <br />
               <span className="text-primary font-pattaya text-6xl sm:text-7xl md:text-[2cm] lg:text-8xl inline-block lg:ml-[5.3cm]">
                 #creativity
@@ -51,12 +77,10 @@ export default function HeroSection() {
 
           {/* Description & Button */}
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            variants={itemVariants}
             className="flex flex-col items-center lg:items-start lg:pl-24 lg:pt-24 gap-8"
           >
-            <p className="section-content text-muted-foreground max-w-md text-center lg:text-left">
+            <p className="text-muted-foreground max-w-md text-center lg:text-left">
               We are more than just a design studio—we are a
               creative powerhouse dedicated to transforming ideas
               into stunning visuals and immersive experiences.
@@ -78,10 +102,8 @@ export default function HeroSection() {
 
         {/* Image Section */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="mt-16 section-content relative"
+          variants={itemVariants}
+          className="mt-16 relative"
         >
           <Image
             src="https://images.unsplash.com/photo-1636709133279-f4529ad96089?q=80&w=687"
@@ -100,6 +122,6 @@ export default function HeroSection() {
           </div>
         </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 }
