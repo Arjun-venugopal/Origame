@@ -89,6 +89,21 @@ interface ServiceDetailPageProps {
     children: React.ReactNode;
 }
 
+const BentoGridCard = ({ step, title, description, className }: ProcessStep & { className?: string }) => (
+    <motion.div
+        variants={itemVariants}
+        className={`bg-background/80 backdrop-blur-sm border-border/50 hover:border-primary/50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 rounded-2xl p-6 flex flex-col justify-between ${className}`}
+    >
+        <div>
+            <div className="flex items-center gap-4 mb-2">
+                <div className="text-primary font-bold text-4xl">0{step}</div>
+                <CardTitle className="text-xl">{title}</CardTitle>
+            </div>
+            <p className="text-muted-foreground">{description}</p>
+        </div>
+    </motion.div>
+);
+
 export default function ServiceDetailPage({ service, children }: ServiceDetailPageProps) {
   const { title, subtitle, description, image, imageHint, features, process, cta } = service;
 
@@ -154,34 +169,28 @@ export default function ServiceDetailPage({ service, children }: ServiceDetailPa
         
         {/* Process Section */}
         <AnimatedSection className="py-20 md:py-32">
-            <div className="container">
+          <div className="container">
             <div className="text-center max-w-2xl mx-auto">
-                <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl font-bold tracking-tight">Our Proven Process</motion.h2>
-                <motion.p variants={itemVariants} className="mt-4 text-muted-foreground">We follow a structured, collaborative process to ensure exceptional results every time.</motion.p>
+              <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl font-bold tracking-tight">Our Proven Process</motion.h2>
+              <motion.p variants={itemVariants} className="mt-4 text-muted-foreground">We follow a structured, collaborative process to ensure exceptional results every time.</motion.p>
             </div>
 
-            <div className="relative mt-16">
-                <div className="absolute left-1/2 -translate-x-1/2 top-4 bottom-4 w-px bg-border hidden md:block"></div>
-                {process.map((item, index) => (
-                <motion.div variants={itemVariants} key={item.step} className={`relative flex items-center justify-between md:justify-normal md:w-1/2 ${index % 2 === 0 ? 'md:left-0 md:pr-8 md:text-right' : 'md:left-1/2 md:pl-8'}`}>
-                    <div className="hidden md:block absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-primary border-4 border-secondary" style={index % 2 === 0 ? { right: '-8px' } : { left: '-8px' }}></div>
-                    <div className="w-full md:w-auto mb-8">
-                    <Card className="bg-background/80 backdrop-blur-sm border-border/50 hover:border-primary/50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 rounded-2xl">
-                        <CardHeader>
-                        <div className="flex items-center gap-4" style={{flexDirection: index % 2 === 0 ? 'row-reverse' : 'row'}}>
-                            <div className="text-primary font-bold text-4xl">0{item.step}</div>
-                            <CardTitle>{item.title}</CardTitle>
-                        </div>
-                        </CardHeader>
-                        <CardContent>
-                        <p className="text-muted-foreground">{item.description}</p>
-                        </CardContent>
-                    </Card>
-                    </div>
-                </motion.div>
-                ))}
+            <div className="mt-16 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 auto-rows-[250px]">
+              {process.map((item, index) => (
+                <BentoGridCard
+                  key={item.step}
+                  step={item.step}
+                  title={item.title}
+                  description={item.description}
+                  className={
+                    index === 0 ? "lg:col-span-2 md:col-span-2" :
+                    index === 3 ? "lg:col-span-2 md:col-span-1" :
+                    ""
+                  }
+                />
+              ))}
             </div>
-            </div>
+          </div>
         </AnimatedSection>
         
         {/* CTA Section */}
