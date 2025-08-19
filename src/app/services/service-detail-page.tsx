@@ -185,10 +185,10 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
               <motion.p variants={itemVariants} className="mt-4 text-muted-foreground">We follow a structured, collaborative process to ensure exceptional results every time, turning complexity into clarity and vision into reality.</motion.p>
             </div>
 
-            <div className="mt-20 max-w-3xl mx-auto">
+            <div className="mt-20 max-w-2xl mx-auto">
               <div className="relative">
                 {/* The Path */}
-                <div className="absolute left-4 md:left-1/2 top-0 h-full w-0.5 -translate-x-1/2">
+                <div className="absolute left-4 top-0 h-full w-0.5 -translate-x-1/2">
                   <div className="absolute h-full w-full bg-border/50"></div>
                   <motion.div
                     className="absolute h-full w-full bg-primary origin-top"
@@ -196,24 +196,27 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
                   />
                 </div>
 
-                <div className="space-y-12 relative">
+                <div className="space-y-16 relative">
                   {process.map((step, index) => (
                     <motion.div
                       key={step.step}
                       className="flex items-start gap-6 md:gap-8"
-                      initial={{ opacity: 0, x: -30 }}
+                      initial={{ opacity: 0, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true, amount: 0.5 }}
-                      transition={{ duration: 0.5, delay: index * 0.1 }}
+                      transition={{ duration: 0.5 }}
                     >
                       {/* Milestone */}
                        <div className="relative z-10 flex-shrink-0">
-                         <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-background border-2 border-primary flex items-center justify-center font-bold text-primary text-sm md:text-base">
+                         <div className="w-8 h-8 rounded-full bg-background border-2 border-primary flex items-center justify-center font-bold text-primary">
                            {step.step}
                          </div>
                        </div>
-                      {/* Card */}
-                      <ProcessCard step={step} />
+                      {/* Content */}
+                      <div>
+                        <h3 className="text-xl font-semibold">{step.title}</h3>
+                        <p className="mt-2 text-muted-foreground">{step.description}</p>
+                      </div>
                     </motion.div>
                   ))}
                 </div>
@@ -258,17 +261,4 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
       <Footer />
     </div>
   );
-}
-
-function ProcessCard({ step }: { step: ProcessStep }) {
-  return (
-    <Card className="w-full bg-background/80 backdrop-blur-sm border-border/50 hover:border-primary/50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
-      <CardHeader>
-        <CardTitle>{step.title}</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <p className="text-muted-foreground">{step.description}</p>
-      </CardContent>
-    </Card>
-  )
 }
