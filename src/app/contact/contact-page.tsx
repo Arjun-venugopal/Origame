@@ -41,8 +41,6 @@ export default function ContactClientPage() {
     })
 
     function onSubmit(values: z.infer<typeof formSchema>) {
-        // The form data is no longer logged to the console.
-        // In a real application, you would send this data to a server.
         toast({
             title: "Message Sent!",
             description: "Thanks for reaching out. We'll get back to you soon.",
