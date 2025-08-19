@@ -36,7 +36,6 @@ export default function HeroSection() {
     },
   };
 
-
   return (
     <motion.section
       id="home"

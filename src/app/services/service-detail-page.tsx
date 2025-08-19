@@ -106,41 +106,34 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
       <Header />
       <main>
         {/* Hero Section */}
-        <AnimatedSection
-          ref={heroRef}
-          className="pt-32 pb-20 md:pt-40 md:pb-24"
-        >
+        <AnimatedSection ref={heroRef} className="pt-32 pb-20 md:pt-40 md:pb-24">
           <div className="container">
-            <div className="bg-secondary rounded-3xl p-8 md:p-12">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
-                <motion.div variants={itemVariants} className="text-left">
-                  <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground">
-                    {title}
-                  </h1>
-                  <p className="mt-6 text-lg text-muted-foreground">
-                    {description}
-                  </p>
-                  <Button
-                    asChild
-                    size="lg"
-                    className="mt-8 rounded-lg bg-foreground text-background hover:bg-foreground/80"
-                  >
-                    <Link href="/contact">
-                      Explore Now
-                    </Link>
-                  </Button>
-                </motion.div>
-                <motion.div variants={itemVariants} className="relative w-full h-64 md:h-96">
-                  <Image
-                    src={image}
-                    alt={title}
-                    data-ai-hint={imageHint}
-                    fill
-                    className="object-cover rounded-2xl"
-                    priority
-                  />
-                </motion.div>
-              </div>
+            <div className="grid md:grid-cols-2 gap-12 items-center">
+              <motion.div variants={itemVariants} className="text-left">
+                <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground">
+                  {title}
+                </h1>
+                <p className="mt-6 text-lg text-muted-foreground">
+                  {description}
+                </p>
+                <Button
+                  asChild
+                  size="lg"
+                  className="mt-8 rounded-full bg-foreground text-background hover:bg-foreground/80"
+                >
+                  <Link href="/contact">Get in touch</Link>
+                </Button>
+              </motion.div>
+              <motion.div variants={itemVariants} className="relative w-full h-80 md:h-96">
+                <Image
+                  src={image}
+                  alt={title}
+                  data-ai-hint={imageHint}
+                  fill
+                  className="object-cover rounded-lg"
+                  priority
+                />
+              </motion.div>
             </div>
           </div>
         </AnimatedSection>
