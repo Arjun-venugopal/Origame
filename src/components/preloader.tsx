@@ -30,43 +30,21 @@ export default function Preloader({ onComplete }: PreloaderProps) {
     if (letters) {
       gsap.set(letters, { autoAlpha: 0, y: 20 });
     }
-    gsap.set(blueWing, { transformOrigin: '25% 90%'}); // Set transform origin for flapping
+    gsap.set(blueWing, { transformOrigin: '50% 30%'}); 
 
     tl
-      .to(outline, { 
+      .to([blackBase, outline], { 
         autoAlpha: 1, 
         scale: 1,
         duration: 1.2, 
         ease: 'power3.out' 
       })
-      .to(blackBase, { 
-        autoAlpha: 1, 
-        scale: 1,
-        duration: 0.8, 
-        ease: 'power3.out' 
-      }, "-=0.8")
       .to(blueWing, { 
         autoAlpha: 1, 
         scale: 1,
         duration: 0.8, 
         ease: 'back.out(1.7)' 
-      }, "-=0.6")
-
-      // Flying animation
-      .to(blueWing, {
-        rotation: -25,
-        duration: 0.3,
-        ease: 'power2.inOut',
-        yoyo: true,
-        repeat: 3,
-      }, "+=0.2")
-       .to(iconRef.current, {
-        y: '-=15',
-        duration: 0.3,
-        ease: 'power2.inOut',
-        yoyo: true,
-        repeat: 3
-      }, "<")
+      }, "-=0.8")
 
       .to(letters, {
         autoAlpha: 1,
@@ -74,7 +52,23 @@ export default function Preloader({ onComplete }: PreloaderProps) {
         stagger: 0.05,
         duration: 0.5,
         ease: 'power3.out'
-      }, "-=1.5")
+      }, "-=1")
+
+      .to(blueWing, {
+        rotation: -20,
+        scaleY: 0.8,
+        duration: 0.25,
+        ease: 'power2.inOut',
+        yoyo: true,
+        repeat: 3,
+      }, "+=0.2")
+       .to(iconRef.current, {
+        y: '-=10',
+        duration: 0.25,
+        ease: 'power2.inOut',
+        yoyo: true,
+        repeat: 3
+      }, "<")
 
       .to([iconRef.current, letters], {
         delay: 0.5,
