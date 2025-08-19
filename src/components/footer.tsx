@@ -16,7 +16,15 @@ export default function Footer() {
   }, []);
 
   return (
-    <motion.footer className="bg-background text-foreground" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={{ visible: { transition: { staggerChildren: 0.2 } } }}>
+    <motion.footer 
+      className="bg-background text-foreground" 
+      initial="hidden" 
+      whileInView="visible" 
+      viewport={{ once: true, amount: 0.2 }} 
+      variants={{ 
+        visible: { transition: { staggerChildren: 0.2 } } 
+      }}
+    >
       <div className="container">
         
         <motion.div variants={itemVariants} className="grid md:grid-cols-2 gap-8 items-center py-12 md:py-16">

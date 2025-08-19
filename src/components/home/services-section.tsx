@@ -13,7 +13,7 @@ export default function ServicesSection() {
       title: 'Web Design',
       description: 'Design and develop visually stunning, responsive websites that engage users and drive results.',
       href: '/services/web-development',
-      highlight: true,
+      highlight: false,
     },
     {
       title: 'UI/UX Design',

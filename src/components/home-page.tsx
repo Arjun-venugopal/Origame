@@ -1,8 +1,8 @@
 
 "use client"
 
-import { useRef } from "react";
-import { motion } from "framer-motion";
+import { forwardRef } from "react";
+import { motion, MotionProps } from "framer-motion";
 import Header from "./header";
 import Footer from "./footer";
 import HeroSection from "./home/hero-section";
@@ -30,34 +30,52 @@ export const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
 };
 
-export const AnimatedSection = ({ children, className }: { children: React.ReactNode, className?: string }) => {
-  return (
-    <motion.section
-      className={className}
-      variants={sectionVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
-    >
-      {children}
-    </motion.section>
-  );
-};
+interface AnimatedSectionProps extends MotionProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+export const AnimatedSection = forwardRef<HTMLDivElement, AnimatedSectionProps>(
+  ({ children, className, ...props }, ref) => {
+    return (
+      <motion.section
+        ref={ref}
+        className={className}
+        variants={sectionVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        {...props}
+      >
+        {children}
+      </motion.section>
+    );
+  }
+);
+AnimatedSection.displayName = "AnimatedSection";
 
 
 export default function HomePage() {
-  const mainRef = useRef<HTMLDivElement>(null);
-
   return (
-    <div ref={mainRef} className="bg-background">
+    <div className="bg-background">
       <Header />
       <main>
         <HeroSection />
-        <AboutSection />
-        <ServicesSection />
-        <FeaturesSection />
-        <FaqSection />
-        <ContactSection />
+        <AnimatedSection>
+          <AboutSection />
+        </AnimatedSection>
+        <AnimatedSection>
+          <ServicesSection />
+        </AnimatedSection>
+        <AnimatedSection>
+          <FeaturesSection />
+        </AnimatedSection>
+        <AnimatedSection>
+          <FaqSection />
+        </AnimatedSection>
+        <AnimatedSection>
+          <ContactSection />
+        </AnimatedSection>
       </main>
       <Footer />
     </div>
