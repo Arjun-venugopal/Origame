@@ -60,7 +60,7 @@ export default function Header() {
   ];
 
   return (
-    <div className="fixed top-4 left-0 right-0 z-50 px-4">
+    <div className=" top-4 left-0 right-0 z-50 px-4">
       <header className=" mx-auto text-foreground">
         <div className="container">
           <div className="flex justify-between items-center h-16">
