@@ -5,7 +5,7 @@ const webDevService = {
   title: 'High-Performance Web Development',
   subtitle: 'Building the Digital Backbone of Your Business',
   description: 'We engineer robust, scalable, and secure web solutions that power your business. From lightning-fast marketing sites to complex e-commerce platforms, our development team uses cutting-edge technology to deliver exceptional performance and a seamless user experience.',
-  image: 'https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=1170',
+  image: '/images/website.avif',
   imageHint: 'web development code',
   
   features: [

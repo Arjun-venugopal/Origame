@@ -35,7 +35,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AnimatedSection, itemVariants } from '@/components/home-page';
 
-type IconName = 'Megaphone' | 'Gem' | 'WholeWord' | 'PencilRuler' | 'BarChart' | 'Target' | 'Users' | 'Mail' | 'Palette' | 'BotMessageSquare' | 'BrainCircuit' | 'Code' | 'Zap' | 'ShieldCheck' | 'ShoppingCart';
+type IconName = 'Megaphone' | 'Gem' | 'WholeWord' | 'PencilRuler' | 'BarChart' | 'Target' | 'Users' | 'Mail' | 'Palette' | 'BotMessageSquare' | 'BrainCircuit' | 'Code' | 'Zap' | 'ShieldCheck' | 'ShoppingCart' | 'Briefcase' | 'PenTool' | 'Search';
 
 const iconComponents: Record<IconName, LucideIcon> = {
   Megaphone,
@@ -53,6 +53,9 @@ const iconComponents: Record<IconName, LucideIcon> = {
   Zap,
   ShieldCheck,
   ShoppingCart,
+  Briefcase,
+  PenTool,
+  Search
 };
 
 interface Feature {
@@ -130,7 +133,7 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
                     <Button
                       asChild
                       size="lg"
-                      className="rounded-full bg-foreground text-background hover:bg-foreground/80 px-8"
+                      className="rounded-full bg-foreground  border-border backdrop-blur-lg shadow-md  text-background hover:bg-foreground/80 px-8 py-2"
                     >
                       <Link href="/contact">Get in Touch</Link>
                     </Button>
@@ -138,9 +141,9 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
                       asChild
                       size="lg"
                       variant="outline"
-                      className="rounded-full border-border hover:bg-secondary px-8"
+                      className="rounded-full border border-border backdrop-blur-md bg-background/30 hover:bg-blue-700/80 px-8 py-2 shadow-md transition-all"
                     >
-                      <Link href="#features">Learn More</Link>
+                      <Link href="/#features">Learn More</Link>
                     </Button>
                   </div>
                 </motion.div>
@@ -151,9 +154,8 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
                       return (
                         <div
                           key={index}
-                          className={`flex flex-col items-center gap-2 ${
-                            index < serviceFeatures.length - 1 ? 'border-r' : ''
-                          }`}
+                          className={`flex flex-col items-center gap-2 ${index < serviceFeatures.length - 1 ? 'border-r' : ''
+                            }`}
                         >
                           <div className="p-2 border rounded-md inline-block">
                             <Icon className="w-6 h-6 text-foreground" />
@@ -166,13 +168,13 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
                 </motion.div>
               </div>
 
-              <motion.div variants={itemVariants} className="relative w-full h-80 md:h-[500px]">
+              <motion.div variants={itemVariants} className="relative w-full h-[10cm] md:h-[14cm]">
                 <Image
                   src={image}
                   alt={title}
                   data-ai-hint={imageHint}
                   fill
-                  className="object-cover rounded-lg"
+                  className="object-contain rounded-lg"
                   priority
                 />
               </motion.div>
@@ -181,7 +183,7 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
         </AnimatedSection>
 
         {/* Features Section */}
-        <AnimatedSection id="features" className="py-20 md:py-32 bg-background">
+        <AnimatedSection id="features" className="py-20 md:py-20 bg-background">
           <div className="container">
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
               {features.map((feature, index) => {

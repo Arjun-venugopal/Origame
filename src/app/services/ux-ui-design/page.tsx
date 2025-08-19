@@ -1,11 +1,11 @@
 
 import ServiceDetailPage from '../service-detail-page';
 
-const uxUiService = {
+const uxuiService = {
   title: 'UX/UI Design Excellence',
   subtitle: 'Crafting Digital Experiences That Convert',
   description: 'Transform your digital presence with our award-winning UX/UI design services. We create stunning, user-centric interfaces that not only captivate your audience but drive meaningful engagement and business results. From initial concept to final implementation, we ensure every pixel serves a purpose.',
-  image: 'https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=1364',
+  image: "/images/uiux.avif",
   imageHint: 'ux ui',
   
   features: [
@@ -70,6 +70,6 @@ const uxUiService = {
 
 export default function UxUiDesignPage() {
     return (
-        <ServiceDetailPage service={uxUiService} />
+        <ServiceDetailPage service={uxuiService} />
     );
 }
