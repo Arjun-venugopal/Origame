@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Button } from './ui/button';
-import { Menu, X, ArrowRight, Code, Megaphone, Palette, Gem, LucideIcon, Instagram, Twitter, Linkedin } from 'lucide-react';
+import { Menu, X, Code, Megaphone, Palette, Gem, LucideIcon, Instagram, Twitter, Linkedin } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
@@ -18,7 +18,6 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
 } from "./ui/navigation-menu";
 import React from 'react';
 import { cn } from '@/lib/utils'; 
@@ -72,70 +71,11 @@ export default function Header() {
               </Link>
             </div>
 
-            <nav className="hidden md:flex items-center gap-2">
-              <NavigationMenu>
-                <NavigationMenuList>
-
-                  <NavigationMenuItem>
-                    <Link href="/" legacyBehavior passHref>
-                      <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "bg-transparent hover:bg-foreground/5 focus:bg-foreground/5")}>
-                        Home
-                      </NavigationMenuLink>
-                    </Link>
-                  </NavigationMenuItem>
-
-                  <NavigationMenuItem>
-                    <Link href="/#about" legacyBehavior passHref>
-                      <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "bg-transparent hover:bg-foreground/5 focus:bg-foreground/5")}>
-                        About
-                      </NavigationMenuLink>
-                    </Link>
-                  </NavigationMenuItem>
-
-                  <NavigationMenuItem>
-                    <NavigationMenuTrigger className="bg-transparent hover:bg-foreground/5 focus:bg-foreground/5">Services</NavigationMenuTrigger>
-                    <NavigationMenuContent>
-                      <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] bg-background/95 border-border/30 text-foreground">
-                        {services.map((component) => (
-                          <ListItem
-                            key={component.title}
-                            title={component.title}
-                            href={component.href}
-                            icon={component.icon}
-                            className="hover:bg-foreground/5 focus:bg-foreground/5"
-                          >
-                            {component.description}
-                          </ListItem>
-                        ))}
-                      </ul>
-                    </NavigationMenuContent>
-                  </NavigationMenuItem>
-
-                  <NavigationMenuItem>
-                    <Link href="/contact" legacyBehavior passHref>
-                      <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "bg-transparent hover:bg-foreground/5 focus:bg-foreground/5")}>
-                        Contact
-                      </NavigationMenuLink>
-                    </Link>
-                  </NavigationMenuItem>
-                </NavigationMenuList>
-              </NavigationMenu>
-            </nav>
-
             <div className="flex items-center gap-4">
-              
-              <div className="hidden md:block">
-                <Button asChild className="rounded-full bg-foreground text-background hover:bg-foreground/80">
-                  <Link href="/contact">
-                    Get in touch <ArrowRight className="ml-2" />
-                  </Link>
-                </Button>
-              </div>
-
               <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
                 
                 <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className="md:hidden">
+                  <Button variant="ghost" size="icon">
                     <Menu className="w-8 h-8" />
                     <span className="sr-only">Open menu</span>
                   </Button>
