@@ -62,7 +62,7 @@ export default function Header() {
 
   return (
     <div className="fixed top-4 left-0 right-0 z-50 px-4">
-      <header className="bg-foreground/5 border border-foreground/10 backdrop-blur-xl shadow-sm rounded-full max-w-6xl mx-auto text-primary-foreground">
+      <header className="bg-background/80 border border-border/30 backdrop-blur-lg shadow-sm rounded-full max-w-6xl mx-auto text-foreground">
         <div className="container">
           <div className="flex justify-between items-center h-16">
 
@@ -78,7 +78,7 @@ export default function Header() {
 
                   <NavigationMenuItem>
                     <Link href="/" legacyBehavior passHref>
-                      <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "bg-transparent hover:bg-foreground/10 focus:bg-foreground/10")}>
+                      <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "bg-transparent hover:bg-foreground/5 focus:bg-foreground/5")}>
                         Home
                       </NavigationMenuLink>
                     </Link>
@@ -86,23 +86,23 @@ export default function Header() {
 
                   <NavigationMenuItem>
                     <Link href="/#about" legacyBehavior passHref>
-                      <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "bg-transparent hover:bg-foreground/10 focus:bg-foreground/10")}>
+                      <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "bg-transparent hover:bg-foreground/5 focus:bg-foreground/5")}>
                         About
                       </NavigationMenuLink>
                     </Link>
                   </NavigationMenuItem>
 
                   <NavigationMenuItem>
-                    <NavigationMenuTrigger className="bg-transparent hover:bg-foreground/10 focus:bg-foreground/10">Services</NavigationMenuTrigger>
+                    <NavigationMenuTrigger className="bg-transparent hover:bg-foreground/5 focus:bg-foreground/5">Services</NavigationMenuTrigger>
                     <NavigationMenuContent>
-                      <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] bg-foreground/90 border-foreground/20 text-primary-foreground">
+                      <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] bg-background/95 border-border/30 text-foreground">
                         {services.map((component) => (
                           <ListItem
                             key={component.title}
                             title={component.title}
                             href={component.href}
                             icon={component.icon}
-                            className="hover:bg-primary-foreground/10 focus:bg-primary-foreground/10"
+                            className="hover:bg-foreground/5 focus:bg-foreground/5"
                           >
                             {component.description}
                           </ListItem>
@@ -113,7 +113,7 @@ export default function Header() {
 
                   <NavigationMenuItem>
                     <Link href="/contact" legacyBehavior passHref>
-                      <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "bg-transparent hover:bg-foreground/10 focus:bg-foreground/10")}>
+                      <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "bg-transparent hover:bg-foreground/5 focus:bg-foreground/5")}>
                         Contact
                       </NavigationMenuLink>
                     </Link>
@@ -125,7 +125,7 @@ export default function Header() {
             <div className="flex items-center gap-4">
               
               <div className="hidden md:block">
-                <Button asChild className="rounded-full bg-primary-foreground text-foreground hover:bg-primary-foreground/80">
+                <Button asChild className="rounded-full bg-foreground text-background hover:bg-foreground/80">
                   <Link href="/contact">
                     Get in touch <ArrowRight className="ml-2" />
                   </Link>
@@ -209,7 +209,7 @@ const ListItem = React.forwardRef<
             <Icon className="h-5 w-5 text-primary" />
             <div className="text-sm font-medium leading-none">{title}</div>
           </div>
-          <p className="line-clamp-2 text-sm leading-snug text-primary-foreground/70">
+          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
             {children}
           </p>
         </Link>
