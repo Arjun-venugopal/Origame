@@ -1,3 +1,4 @@
+
 import * as React from 'react';
 
 export const OrigameIcon = React.forwardRef<SVGSVGElement, React.SVGProps<SVGSVGElement>>(
@@ -11,18 +12,18 @@ export const OrigameIcon = React.forwardRef<SVGSVGElement, React.SVGProps<SVGSVG
       <g>
         <path
           data-shape="blue-wing"
-          d="M 50 15 L 70 30 L 50 45 L 50 15 Z"
+          d="M 50 48 L 59 30 L 78 45 L 50 58 Z"
           fill="hsl(var(--primary))"
           opacity="0.9"
         />
         <path
           data-shape="black-base"
-          d="M 50 15 L 30 30 L 50 45 L 50 15 Z"
+          d="M 50 48 L 29 42 L 50 58 Z"
           fill="hsl(var(--foreground))"
         />
         <path
           data-shape="outline"
-          d="M 50 15 L 30 30 L 50 45 L 70 30 L 50 15 M 50 45 L 50 85 L 45 80 M 50 85 L 55 80"
+          d="M 29 42 L 38 38 L 50 48 L 78 45 L 50 58 L 54 85 L 68 60 M 50 48 L 29 42"
           stroke="hsl(var(--foreground))"
           strokeWidth="2"
           strokeLinecap="round"
