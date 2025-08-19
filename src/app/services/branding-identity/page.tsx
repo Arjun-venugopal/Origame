@@ -5,7 +5,7 @@ const brandingService = {
   title: 'Branding & Identity',
   subtitle: 'Crafting Brands That Tell a Story',
   description: 'Your brand is more than a logo—it’s an experience. We specialize in creating powerful, cohesive brand identities that resonate with your audience and build lasting loyalty. From a memorable name to a complete visual system, we define the essence of your brand and bring it to life.',
-  image: "/images/website.avif",
+  image: "/images/branding.avif",
   imageHint: 'branding design',
 
   features: [

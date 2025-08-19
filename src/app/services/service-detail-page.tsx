@@ -35,7 +35,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AnimatedSection, itemVariants } from '@/components/home-page';
 
-type IconName = 'Megaphone' | 'Gem' | 'WholeWord' | 'PencilRuler' | 'BarChart' | 'Target' | 'Users' | 'Mail' | 'Palette' | 'BotMessageSquare' | 'BrainCircuit' | 'Code' | 'Zap' | 'ShieldCheck' | 'ShoppingCart' | 'Briefcase' | 'PenTool' | 'Search';
+type IconName = 'Megaphone' | 'Gem' | 'WholeWord' | 'PencilRuler' | 'BarChart' | 'Target' | 'Users' | 'Mail' | 'Palette' | 'BotMessageSquare' | 'BrainCircuit' | 'Code' | 'Zap' | 'ShieldCheck' | 'ShoppingCart' | 'Briefcase' | 'PenTool' | 'Search' | 'Milestone';
 
 const iconComponents: Record<IconName, LucideIcon> = {
   Megaphone,
@@ -55,7 +55,8 @@ const iconComponents: Record<IconName, LucideIcon> = {
   ShoppingCart,
   Briefcase,
   PenTool,
-  Search
+  Search,
+  Milestone
 };
 
 interface Feature {
@@ -79,7 +80,7 @@ interface CTA {
 }
 
 interface Service {
-  title: string;
+  title:string;
   subtitle: string;
   description: string;
   image: string;
@@ -98,14 +99,6 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
   const { title, subtitle, description, image, imageHint, features, process, cta } = service;
 
   const heroRef = React.useRef(null);
-  const processRef = React.useRef(null);
-
-  const { scrollYProgress: processScrollYProgress } = useScroll({
-    target: processRef,
-    offset: ["start end", "end start"]
-  });
-
-  const pathLength = useTransform(processScrollYProgress, [0.1, 0.8], [0, 1]);
 
   const serviceFeatures = [
     { icon: Briefcase, text: 'Development' },
@@ -141,7 +134,7 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
                       asChild
                       size="lg"
                       variant="outline"
-                      className="rounded-full border border-border backdrop-blur-md bg-background/30 hover:bg-blue-700/80 px-8 py-2 shadow-md transition-all"
+                      className="rounded-full border border-border backdrop-blur-md bg-background/30 hover:bg-primary/80 px-8 py-2 shadow-md transition-all"
                     >
                       <Link href="/#features">Learn More</Link>
                     </Button>
@@ -174,7 +167,7 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
                   alt={title}
                   data-ai-hint={imageHint}
                   fill
-                  className="object-contain rounded-lg"
+                  className="object-contain "
                   priority
                 />
               </motion.div>
@@ -209,52 +202,60 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
         </AnimatedSection>
 
         {/* Process Section */}
-        <AnimatedSection ref={processRef} className="py-20 md:py-32 bg-secondary">
+        <AnimatedSection className="py-20 md:py-32 bg-gray-900 text-white">
           <div className="container">
-            <div className="text-center max-w-3xl mx-auto">
-              <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl font-bold tracking-tight">Our Proven Process</motion.h2>
-              <motion.p variants={itemVariants} className="mt-4 text-muted-foreground">We follow a structured, collaborative process to ensure exceptional results every time, turning complexity into clarity and vision into reality.</motion.p>
-            </div>
-
-            <div className="mt-20 max-w-2xl mx-auto">
-              <div className="relative">
-                {/* The Path */}
-                <div className="absolute left-4 top-0 h-full w-0.5 -translate-x-1/2">
-                  <div className="absolute h-full w-full bg-border/50"></div>
-                  <motion.div
-                    className="absolute h-full w-full bg-primary origin-top"
-                    style={{ scaleY: pathLength, boxShadow: '0 0 10px hsl(var(--primary))' }}
+            <div className="grid lg:grid-cols-2 gap-16 items-start">
+              {/* Left Column */}
+              <motion.div variants={itemVariants} className="lg:sticky top-24">
+                <div className="inline-block bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full mb-4">
+                  HOW IT WORKS
+                </div>
+                <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white">Our Proven Process</h2>
+                <p className="mt-4 text-gray-400 max-w-lg">
+                  We follow a structured, collaborative process to ensure exceptional results every time, turning complexity into clarity and vision into reality.
+                </p>
+                <Button asChild size="lg" className="mt-8 bg-primary text-primary-foreground hover:bg-primary/90 rounded-full">
+                  <Link href="/contact">Get Started <ArrowRight className="ml-2" /></Link>
+                </Button>
+                <div className="mt-12 rounded-2xl overflow-hidden aspect-video">
+                  <Image 
+                    src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1332" 
+                    alt="Process overview"
+                    data-ai-hint="team meeting"
+                    width={1332}
+                    height={749}
+                    className="w-full h-full object-cover"
                   />
                 </div>
+              </motion.div>
 
-                <div className="space-y-16 relative">
-                  {process.map((step, index) => (
-                    <motion.div
-                      key={step.step}
-                      className="flex items-start gap-6 md:gap-8"
-                      initial={{ opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true, amount: 0.5 }}
-                      transition={{ duration: 0.5 }}
-                    >
-                      {/* Milestone */}
-                      <div className="relative z-10 flex-shrink-0">
-                        <div className="w-8 h-8 rounded-full bg-background border-2 border-primary flex items-center justify-center font-bold text-primary">
-                          {step.step}
+              {/* Right Column */}
+              <motion.div variants={itemVariants} className="relative">
+                <div className="absolute left-4 top-4 h-full w-px bg-gray-700 border-l border-dashed border-gray-600" aria-hidden="true"></div>
+                <div className="space-y-16">
+                  {process.map((step, index) => {
+                    const Icon = Milestone;
+                    return (
+                      <div key={step.step} className="relative flex items-start gap-6">
+                        <div className="relative z-10 flex-shrink-0">
+                          <div className="w-8 h-8 rounded-full bg-gray-800 border-2 border-primary flex items-center justify-center">
+                            <Icon className="w-5 h-5 text-primary" />
+                          </div>
+                        </div>
+                        <div className="bg-gray-800/50 border border-gray-700/80 rounded-2xl p-6 w-full backdrop-blur-sm">
+                          <p className="text-sm font-semibold text-primary mb-1">STEP {String(step.step).padStart(2, '0')}</p>
+                          <h3 className="text-xl font-bold text-white">{step.title}</h3>
+                          <p className="mt-2 text-gray-400">{step.description}</p>
                         </div>
                       </div>
-                      {/* Content */}
-                      <div>
-                        <h3 className="text-xl font-semibold">{step.title}</h3>
-                        <p className="mt-2 text-muted-foreground">{step.description}</p>
-                      </div>
-                    </motion.div>
-                  ))}
+                    );
+                  })}
                 </div>
-              </div>
+              </motion.div>
             </div>
           </div>
         </AnimatedSection>
+
 
         {/* CTA Section */}
         <AnimatedSection className="py-20 md:py-32">
@@ -293,3 +294,4 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
     </div>
   );
 }
+

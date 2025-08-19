@@ -5,7 +5,7 @@ const marketingService = {
   title: 'Digital Marketing that Drives Growth',
   subtitle: 'Connecting Your Brand with the Right Audience',
   description: 'Amplify your reach and accelerate growth with our data-driven digital marketing strategies. We combine creativity and analytics to deliver campaigns that not only engage but also convert. From SEO to social media, we are your partners in navigating the digital landscape.',
-  image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=1374',
+  image: '/images/digital.avif',
   imageHint: 'digital marketing',
 
   features: [
