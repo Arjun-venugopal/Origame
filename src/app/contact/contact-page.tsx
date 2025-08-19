@@ -55,7 +55,7 @@ export default function ContactClientPage() {
     ]
 
     return (
-        <section className="bg-background text-foreground py-20 md:py-32">
+        <section className="bg-background text-foreground py-32 md:py-32">
             <div className="container">
                 <div className="grid md:grid-cols-2 gap-16 items-start">
                     <div className="space-y-10">

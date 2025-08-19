@@ -33,7 +33,8 @@ export default {
         headline: ['Poppins', 'sans-serif'],
         code: ['monospace'],
         'instrument-sans': ['"Instrument Sans"', 'sans-serif'],
-        pattaya: ['Pattaya', 'sans-serif']
+        pattaya: ['Pattaya', 'sans-serif'],
+        Outfit:['Outfit', 'sans-serif']
       },
       colors: {
         background: 'hsl(var(--background))',
