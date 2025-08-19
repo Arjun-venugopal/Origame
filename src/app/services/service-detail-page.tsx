@@ -10,7 +10,6 @@ import Link from 'next/link';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { 
   ArrowRight, 
-  Check, 
   MoveRight, 
   Milestone,
   Megaphone,
@@ -28,8 +27,7 @@ import {
   Zap,
   ShieldCheck,
   ShoppingCart,
-  LucideIcon,
-  Route
+  LucideIcon
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AnimatedSection, itemVariants } from '@/components/home-page';
@@ -93,44 +91,63 @@ interface ServiceDetailPageProps {
 export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
   const { title, subtitle, description, image, imageHint, features, process, cta } = service;
   
+  const heroRef = React.useRef(null);
   const processRef = React.useRef(null);
-  const { scrollYProgress } = useScroll({
+  
+  const { scrollYProgress: heroScrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"]
+  });
+
+  const { scrollYProgress: processScrollYProgress } = useScroll({
     target: processRef,
     offset: ["start end", "end start"]
   });
-  const pathLength = useTransform(scrollYProgress, [0, 0.8], [0, 1]);
+
+  const pathLength = useTransform(processScrollYProgress, [0, 0.8], [0, 1]);
+  const imageY = useTransform(heroScrollYProgress, [0, 1], ["0%", "50%"]);
 
   return (
     <div className="bg-background">
       <Header />
       <main>
         {/* Hero Section */}
-        <AnimatedSection className="relative pt-40 pb-24 md:pt-48 md:pb-32 overflow-hidden bg-background isolate">
-            <Image
-            src={image}
-            alt={title}
-            data-ai-hint={imageHint}
-            fill
-            className="absolute inset-0 -z-10 h-full w-full object-cover object-center"
-            />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background/80 via-background/90 to-background"></div>
+        <AnimatedSection ref={heroRef} className="relative pt-40 pb-24 md:pt-48 md:pb-32 overflow-hidden bg-background isolate">
+            <motion.div
+              className="absolute inset-0 -z-10 h-full w-full"
+              style={{ y: imageY }}
+            >
+              <Image
+                src={image}
+                alt={title}
+                data-ai-hint={imageHint}
+                fill
+                className="object-cover object-center"
+                priority
+              />
+            </motion.div>
+
+            <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background/50 via-background/80 to-background"></div>
+            
             <div className="container relative z-10">
-            <div className="text-center max-w-4xl mx-auto">
-                <motion.div variants={itemVariants} className="inline-block bg-primary/10 text-primary px-4 py-2 rounded-full font-semibold text-sm mb-4">
-                {subtitle}
-                </motion.div>
-                <motion.h1 variants={itemVariants} className="text-4xl md:text-6xl font-bold tracking-tighter leading-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
-                {title}
-                </motion.h1>
-                <motion.p variants={itemVariants} className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-                {description}
-                </motion.p>
-                <motion.div variants={itemVariants} className="mt-8 flex gap-4 justify-center">
-                <Link href="/contact">
-                    <Button size="lg" className="rounded-full shadow-lg">Get Started <ArrowRight className="ml-2" /></Button>
-                </Link>
-                </motion.div>
-            </div>
+              <div className="text-center max-w-4xl mx-auto">
+                  <motion.div variants={itemVariants} className="inline-block bg-primary/10 text-primary px-4 py-2 rounded-full font-semibold text-sm mb-4">
+                  {subtitle}
+                  </motion.div>
+                  <motion.h1 variants={itemVariants} className="text-4xl md:text-6xl font-bold tracking-tighter leading-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground from-50% to-foreground/70">
+                  {title}
+                  </motion.h1>
+                  <motion.p variants={itemVariants} className="mt-6 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
+                  {description}
+                  </motion.p>
+                  <motion.div variants={itemVariants} className="mt-8 flex gap-4 justify-center">
+                    <Button asChild size="lg" className="rounded-full shadow-lg group">
+                      <Link href="/contact">
+                        Get Started <ArrowRight className="ml-2 transition-transform group-hover:translate-x-1" />
+                      </Link>
+                    </Button>
+                  </motion.div>
+              </div>
             </div>
         </AnimatedSection>
 
@@ -201,7 +218,7 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
                          <div className="absolute w-0.5 h-16 bg-border -top-16 left-1/2 -translate-x-1/2 md:hidden"></div>
                          <motion.div
                            className="z-10"
-                           style={{ scale: useTransform(scrollYProgress, [index/process.length * 0.8, (index+1)/process.length * 0.8], [0, 1]) }}
+                           style={{ scale: useTransform(processScrollYProgress, [index/process.length * 0.8, (index+1)/process.length * 0.8], [0, 1]) }}
                          >
                            <Milestone className="w-10 h-10 p-2 rounded-full bg-primary text-primary-foreground shadow-lg" />
                          </motion.div>
