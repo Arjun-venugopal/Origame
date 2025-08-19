@@ -30,6 +30,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
     if (letters) {
       gsap.set(letters, { autoAlpha: 0, y: 20 });
     }
+    gsap.set(blueWing, { transformOrigin: '25% 90%'}); // Set transform origin for flapping
 
     tl
       .to(outline, { 
@@ -51,15 +52,21 @@ export default function Preloader({ onComplete }: PreloaderProps) {
         ease: 'back.out(1.7)' 
       }, "-=0.6")
 
-      .to(iconRef.current, { 
-        x: '+=10',
-        y: '-=10',
-        rotation: -5,
-        duration: 0.5,
+      // Flying animation
+      .to(blueWing, {
+        rotation: -25,
+        duration: 0.3,
+        ease: 'power2.inOut',
+        yoyo: true,
+        repeat: 3,
+      }, "+=0.2")
+       .to(iconRef.current, {
+        y: '-=15',
+        duration: 0.3,
         ease: 'power2.inOut',
         yoyo: true,
         repeat: 3
-      }, "+=0.2")
+      }, "<")
 
       .to(letters, {
         autoAlpha: 1,
