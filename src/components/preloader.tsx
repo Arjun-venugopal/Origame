@@ -22,63 +22,48 @@ export default function Preloader({ onComplete }: PreloaderProps) {
 
     const blueWing = iconRef.current?.querySelector('[data-shape="blue-wing"]');
     const blackBase = iconRef.current?.querySelector('[data-shape="black-base"]');
-    const outline = iconRef.current?.querySelector('[data-shape="outline"]');
+    const outline = iconRef.current?.querySelector('[data-shape="outline"]') as SVGPathElement;
     const letters = textRef.current?.children;
 
     gsap.set(preloaderRef.current, { autoAlpha: 1 });
-    gsap.set([blueWing, blackBase, outline], { autoAlpha: 0, scale: 0.5, transformOrigin: '50% 50%' });
+    gsap.set([blueWing, blackBase], { autoAlpha: 0 });
+    gsap.set(outline, { autoAlpha: 1 });
     if (letters) {
       gsap.set(letters, { autoAlpha: 0, y: 20 });
     }
-    gsap.set(blueWing, { transformOrigin: '50% 30%'}); 
-
+    
+    let length = 0;
+    if (outline) {
+      length = outline.getTotalLength();
+      gsap.set(outline, { strokeDasharray: length, strokeDashoffset: length });
+    }
+    
     tl
-      .to([blackBase, outline], { 
-        autoAlpha: 1, 
-        scale: 1,
-        duration: 1.2, 
-        ease: 'power3.out' 
+      .to(outline, { 
+        strokeDashoffset: 0,
+        duration: 2,
+        ease: 'power2.inOut' 
       })
-      .to(blueWing, { 
-        autoAlpha: 1, 
-        scale: 1,
-        duration: 0.8, 
-        ease: 'back.out(1.7)' 
-      }, "-=0.8")
-
+      .to([blueWing, blackBase], {
+        autoAlpha: 1,
+        duration: 1,
+        ease: 'power2.out'
+      }, "-=1")
       .to(letters, {
         autoAlpha: 1,
         y: 0,
         stagger: 0.05,
         duration: 0.5,
         ease: 'power3.out'
-      }, "-=1")
-
-      .to(blueWing, {
-        rotation: -20,
-        scaleY: 0.8,
-        duration: 0.25,
-        ease: 'power2.inOut',
-        yoyo: true,
-        repeat: 3,
-      }, "+=0.2")
-       .to(iconRef.current, {
-        y: '-=10',
-        duration: 0.25,
-        ease: 'power2.inOut',
-        yoyo: true,
-        repeat: 3
-      }, "<")
-
+      }, "-=1.5")
       .to([iconRef.current, letters], {
-        delay: 0.5,
+        delay: 0.8,
         autoAlpha: 0,
         y: -40,
         stagger: 0.1,
         duration: 0.6,
         ease: 'power3.in'
       })
-
       .to(preloaderRef.current, {
         yPercent: -100,
         duration: 1.2,
