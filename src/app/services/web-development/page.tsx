@@ -1,5 +1,4 @@
 
-import { Code } from 'lucide-react';
 import ServiceDetailPage from '../service-detail-page';
 
 const webDevService = {
@@ -37,36 +36,26 @@ const webDevService = {
       step: 1,
       title: 'Technical Discovery',
       description: 'Defining the project architecture, tech stack, and scope.',
-      image: 'https://placehold.co/600x400.png',
-      imageHint: 'technical discovery'
     },
     {
       step: 2,
       title: 'Agile Development Sprints',
       description: 'Iterative development cycles with regular demos and feedback sessions.',
-      image: 'https://placehold.co/600x400.png',
-      imageHint: 'agile development'
     },
     {
       step: 3,
       title: 'Rigorous Quality Assurance',
       description: 'Comprehensive testing across devices and browsers to ensure perfection.',
-      image: 'https://placehold.co/600x400.png',
-      imageHint: 'quality assurance'
     },
     {
       step: 4,
       title: 'Seamless Deployment',
       description: 'A smooth and carefully planned launch of your website or application.',
-      image: 'https://placehold.co/600x400.png',
-      imageHint: 'website deployment'
     },
     {
       step: 5,
       title: 'Ongoing Support & Maintenance',
       description: 'Reliable support and updates to keep your digital assets running smoothly.',
-      image: 'https://placehold.co/600x400.png',
-      imageHint: 'server maintenance'
     }
   ],
   cta: {

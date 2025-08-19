@@ -1,5 +1,4 @@
 
-import { LineChart } from 'lucide-react';
 import ServiceDetailPage from '../service-detail-page';
 
 const marketingService = {
@@ -37,36 +36,26 @@ const marketingService = {
       step: 1,
       title: 'Audit & Analysis',
       description: 'We start by analyzing your current digital footprint and identifying opportunities.',
-      image: 'https://placehold.co/600x400.png',
-      imageHint: 'data analysis'
     },
     {
       step: 2,
       title: 'Strategy & Goal Setting',
       description: 'Developing a custom marketing roadmap with clear, measurable KPIs.',
-      image: 'https://placehold.co/600x400.png',
-      imageHint: 'marketing strategy'
     },
     {
       step: 3,
       title: 'Campaign Execution',
       description: 'Launching and managing multi-channel campaigns tailored to your audience.',
-      image: 'https://placehold.co/600x400.png',
-      imageHint: 'campaign launch'
     },
     {
       step: 4,
       title: 'Performance Tracking',
       description: 'Continuously monitoring campaign performance and providing transparent reports.',
-      image: 'https://placehold.co/600x400.png',
-      imageHint: 'analytics dashboard'
     },
     {
       step: 5,
       title: 'Optimization & Scaling',
       description: 'Refining strategies based on data to maximize ROI and scale your success.',
-      image: 'https://placehold.co/600x400.png',
-      imageHint: 'business growth'
     }
   ],
   cta: {

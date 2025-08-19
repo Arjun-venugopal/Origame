@@ -63,8 +63,6 @@ interface ProcessStep {
     step: number;
     title: string;
     description: string;
-    image: string;
-    imageHint: string;
 }
 
 interface CTA {
@@ -89,30 +87,6 @@ interface Service {
 interface ServiceDetailPageProps {
     service: Service;
 }
-
-const ProcessCard = ({ step, title, description, image, imageHint }: ProcessStep) => (
-  <motion.div
-    variants={itemVariants}
-    className="group relative flex flex-col rounded-2xl overflow-hidden bg-secondary/50 border-border/50 hover:border-primary/50 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl"
-  >
-    <div className="relative w-full h-48">
-      <Image
-        src={image}
-        alt={imageHint}
-        data-ai-hint={imageHint}
-        fill
-        className="object-cover w-full h-full transition-transform duration-500 ease-in-out group-hover:scale-105"
-      />
-    </div>
-    <div className="p-6 flex-grow flex flex-col">
-      <div className="flex items-start gap-4 mb-2">
-        <div className="text-primary font-bold text-4xl leading-none">0{step}</div>
-        <h3 className="text-xl font-semibold pt-1">{title}</h3>
-      </div>
-      <p className="text-muted-foreground ml-14 flex-grow">{description}</p>
-    </div>
-  </motion.div>
-);
 
 
 export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
@@ -181,15 +155,35 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
         {/* Process Section */}
         <AnimatedSection className="py-20 md:py-32">
           <div className="container">
-            <div className="text-center max-w-2xl mx-auto">
+            <div className="text-center max-w-3xl mx-auto">
               <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl font-bold tracking-tight">Our Proven Process</motion.h2>
-              <motion.p variants={itemVariants} className="mt-4 text-muted-foreground">We follow a structured, collaborative process to ensure exceptional results every time.</motion.p>
+              <motion.p variants={itemVariants} className="mt-4 text-muted-foreground">We follow a structured, collaborative process to ensure exceptional results every time, turning complexity into clarity and vision into reality.</motion.p>
             </div>
 
-            <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {process.map((step) => (
-                <ProcessCard key={step.step} {...step} />
-              ))}
+            <div className="mt-20 max-w-4xl mx-auto">
+              <div className="relative">
+                {/* The vertical line */}
+                <div className="absolute left-10 top-0 h-full w-0.5 bg-border -z-10" aria-hidden="true"></div>
+                
+                {process.map((step, index) => (
+                  <motion.div 
+                    key={step.step}
+                    variants={itemVariants}
+                    className="relative pl-24 pb-16"
+                  >
+                    <div className="absolute left-10 top-1 -translate-x-1/2">
+                      <div className="w-6 h-6 rounded-full bg-background border-2 border-primary flex items-center justify-center">
+                        <div className="w-3 h-3 rounded-full bg-primary"></div>
+                      </div>
+                    </div>
+                    <div className="relative">
+                        <p className="text-primary font-semibold mb-1">Step 0{step.step}</p>
+                        <h3 className="text-2xl font-bold mb-3">{step.title}</h3>
+                        <p className="text-muted-foreground">{step.description}</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
             </div>
           </div>
         </AnimatedSection>
