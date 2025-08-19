@@ -12,11 +12,6 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const [isLoaded, setIsLoaded] = useState(false);
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -30,15 +25,10 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pattaya&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased bg-background text-foreground">
-        {isClient && (
-          <>
-            {!isLoaded && <Preloader onComplete={() => setIsLoaded(true)} />}
-            <div className={isLoaded ? '' : 'hidden'}>
-              {children}
-            </div>
-          </>
-        )}
-        {!isClient && children}
+          <Preloader onComplete={() => setIsLoaded(true)} />
+          <div className={isLoaded ? 'opacity-100 transition-opacity duration-500' : 'opacity-0'}>
+            {children}
+          </div>
         <Toaster />
       </body>
     </html>

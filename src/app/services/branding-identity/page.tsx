@@ -81,8 +81,6 @@ const brandingService = {
 
 export default function BrandingIdentityPage() {
     return (
-        <ServiceDetailPage service={brandingService}>
-            <Gem />
-        </ServiceDetailPage>
+        <ServiceDetailPage service={brandingService} />
     );
 }

@@ -1,5 +1,5 @@
 
-"use client";
+"use client"
 
 import { useRef } from "react";
 import { motion } from "framer-motion";
@@ -53,21 +53,11 @@ export default function HomePage() {
       <Header />
       <main>
         <HeroSection />
-        <AnimatedSection>
-            <AboutSection />
-        </AnimatedSection>
-        <AnimatedSection>
-            <ServicesSection />
-        </AnimatedSection>
-        <AnimatedSection>
-            <FeaturesSection />
-        </AnimatedSection>
-        <AnimatedSection>
-            <FaqSection />
-        </AnimatedSection>
-        <AnimatedSection>
-            <ContactSection />
-        </AnimatedSection>
+        <AboutSection />
+        <ServicesSection />
+        <FeaturesSection />
+        <FaqSection />
+        <ContactSection />
       </main>
       <Footer />
     </div>

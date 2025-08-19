@@ -24,7 +24,7 @@ const formSchema = z.object({
   message: z.string().min(10, "Message must be at least 10 characters."),
 })
 
-export default function ContactPage() {
+export default function ContactClientPage() {
     const { toast } = useToast()
 
     const form = useForm<z.infer<typeof formSchema>>({

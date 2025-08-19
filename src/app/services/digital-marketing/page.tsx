@@ -81,8 +81,6 @@ const marketingService = {
 
 export default function DigitalMarketingPage() {
     return (
-        <ServiceDetailPage service={marketingService}>
-            <LineChart />
-        </ServiceDetailPage>
+        <ServiceDetailPage service={marketingService} />
     );
 }

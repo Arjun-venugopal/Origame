@@ -88,7 +88,6 @@ interface Service {
 
 interface ServiceDetailPageProps {
     service: Service;
-    children: React.ReactNode;
 }
 
 const ProcessCard = ({ step, title, description, image, imageHint }: ProcessStep) => (
@@ -116,7 +115,7 @@ const ProcessCard = ({ step, title, description, image, imageHint }: ProcessStep
 );
 
 
-export default function ServiceDetailPage({ service, children }: ServiceDetailPageProps) {
+export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
   const { title, subtitle, description, image, imageHint, features, process, cta } = service;
 
   return (

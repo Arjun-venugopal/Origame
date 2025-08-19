@@ -13,20 +13,20 @@ import { itemVariants } from "../home-page"
   export default function FaqSection() {
     const faqs = [
         {
-          question: "What services do you offer?",
-          answer: "We offer a wide range of services including website development, social media promotion and management, and creative design. You can find more details on our services page."
+          question: "What makes Origame different from other agencies?",
+          answer: "Our core philosophy is 'intentional design.' Like origami, we believe every fold—every decision in the design and development process—must have a purpose. We combine this meticulous approach with a deep empathy for your users to create experiences that are not only beautiful but also highly effective and aligned with your business goals."
         },
         {
-          question: "How long does a project typically take?",
-          answer: "The timeline for each project varies depending on its scope and complexity. We work closely with you to establish a clear timeline during the discovery phase."
+          question: "What is your typical project timeline?",
+          answer: "Project timelines vary based on scope and complexity, but a standard website project often takes 6-12 weeks from discovery to launch. We'll provide a detailed project plan with clear milestones after our initial consultation."
         },
         {
-          question: "What is your design process?",
-          answer: "Our design process is collaborative and iterative. We start with discovery and strategy, move to concept and design, and finish with development and execution, ensuring your vision is realized."
+          question: "How do you handle project communication and collaboration?",
+          answer: "We use a collaborative approach with regular check-ins, transparent communication channels (like Slack or Teams), and a dedicated project manager to ensure you're always informed and involved in the process."
         },
         {
-          question: "How much does it cost to work with you?",
-          answer: "Project costs depend on the specific services required. We provide a detailed proposal after our initial consultation to give you a clear understanding of the investment."
+          question: "Do you offer support after the project is launched?",
+          answer: "Yes, we offer a range of ongoing support and maintenance packages to ensure your digital assets remain secure, updated, and optimized for performance. We're your long-term partner for digital success."
         }
       ];
 
@@ -36,7 +36,7 @@ import { itemVariants } from "../home-page"
                 <div className="grid md:grid-cols-3 gap-12">
                     <div className="md:col-span-1 text-center md:text-left">
                         <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl font-bold tracking-tight">Frequently Asked Questions</motion.h2>
-                        <motion.p variants={itemVariants} className="mt-4 text-muted-foreground">Find answers to common questions about our services and process.</motion.p>
+                        <motion.p variants={itemVariants} className="mt-4 text-muted-foreground">Your questions, answered. Here’s what you need to know about partnering with us.</motion.p>
                     </div>
                     <motion.div variants={itemVariants} className="md:col-span-2">
                         <Accordion type="single" collapsible className="w-full space-y-4">

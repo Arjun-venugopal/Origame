@@ -68,7 +68,7 @@ export default function HeroSection() {
             className="max-w-none mx-auto lg:mx-0 text-center lg:text-left"
           >
             <h1 className="text-4xl sm:text-6xl md:text-[1.6cm] lg:text-[1.7cm] font-instrument-sans font-bold tracking-tighter text-foreground leading-tight">
-              Crafting your fantasies with a twist of <br />
+              We build digital experiences with a twist of <br />
               <span className="text-primary font-pattaya text-6xl sm:text-7xl md:text-[2cm] lg:text-8xl inline-block  lg:ml-[5.2cm]">
                 #creativity
               </span>
@@ -81,9 +81,7 @@ export default function HeroSection() {
             className="flex flex-col items-center lg:items-start lg:pl-24 lg:pt-24 gap-5"
           >
             <p className="text-muted-foreground max-w-md text-center lg:text-left">
-              We are more than just a design studio—we are a
-              creative powerhouse dedicated to transforming ideas
-              into stunning visuals and immersive experiences.
+              We are a creative powerhouse dedicated to transforming ideas into stunning visuals, seamless user experiences, and powerful digital solutions that drive growth for your business.
             </p>
             <Link href="/contact">
               <Button

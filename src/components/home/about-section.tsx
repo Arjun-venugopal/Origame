@@ -15,10 +15,10 @@ export default function AboutSection() {
         <motion.p variants={itemVariants} className="text-center md:text-left mb-2 md:mb-0 text-sm text-muted-foreground ">Origame</motion.p>
         <div className="text-center md:text-left lg:ml-[10cm] xl:ml-[16cm] mx-auto">
           <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl  xl:text-5xl font-bold tracking-tight leading-tight">
-            Folding Vision into Reality.
+            We Fold Vision into Reality.
           </motion.h2>
           <motion.p variants={itemVariants} className="mt-6 md:text-[.4cm] text-muted-foreground max-w-3xl">
-            We believe that great design is like origami. It starts with a simple sheet of potential—blank, unassuming, and full of promise. With precision, creativity, and care, that sheet is folded, layer by layer, into something beautiful, functional, and inspiring. At the heart of this process is intention: every crease, every angle, every detail is purposeful.
+            Like origami, great design transforms simple potential into something beautiful and functional. It begins with a deep understanding of your vision and a commitment to purpose. At Origame, every strategy, pixel, and line of code is crafted with intention to create inspiring digital experiences.
           </motion.p>
         </div>
 
@@ -33,10 +33,10 @@ export default function AboutSection() {
               className="z-0"
             />
             <div className="relative z-10">
-              <h3 className="font-semibold text-lg">Design with Heart</h3>
+              <h3 className="font-semibold text-lg">Empathy-Driven Design</h3>
             </div>
             <div className="relative z-10">
-              <p className="text-sm">Where empathy meets creativity. We craft visuals that connect deeply, inspire trust, and leave a lasting emotional imprint.</p>
+              <p className="text-sm">We craft visuals that connect deeply, build trust, and create lasting impact by putting your audience at the heart of our design process.</p>
             </div>
           </motion.div>
 
@@ -50,10 +50,10 @@ export default function AboutSection() {
               className="z-0"
             />
             <div className="relative z-10">
-              <h3 className="font-semibold text-lg">Vision Beyond the Visible</h3>
+              <h3 className="font-semibold text-lg">Future-Forward Vision</h3>
             </div>
             <div className="relative z-10">
-              <p className="text-sm">Guided by intuition and foresight, we design solutions that anticipate needs, set trends, and stand the test of time.</p>
+              <p className="text-sm">Guided by foresight and strategy, we design scalable solutions that anticipate market trends and stand the test of time.</p>
             </div>
           </motion.div>
 

@@ -81,8 +81,6 @@ const webDevService = {
 
 export default function WebDevelopmentPage() {
     return (
-        <ServiceDetailPage service={webDevService}>
-            <Code />
-        </ServiceDetailPage>
+        <ServiceDetailPage service={webDevService} />
     );
 }

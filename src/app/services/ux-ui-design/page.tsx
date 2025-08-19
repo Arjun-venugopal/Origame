@@ -81,8 +81,6 @@ const uxUiService = {
 
 export default function UxUiDesignPage() {
     return (
-        <ServiceDetailPage service={uxUiService}>
-            <Palette />
-        </ServiceDetailPage>
+        <ServiceDetailPage service={uxUiService} />
     );
 }

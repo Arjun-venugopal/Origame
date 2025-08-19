@@ -8,9 +8,9 @@ import { itemVariants } from '../home-page';
 
 export default function FeaturesSection() {
   const features = [
-    { icon: PenTool, title: "Discovery & Strategy", description: "We begin by learning about your brand, goals, and audience through research and strategy sessions." },
-    { icon: Layers, title: "Concept & Design", description: "Our team brainstorms and develops unique visual concepts that align with your brand identity." },
-    { icon: Code, title: "Development & Execution", description: "Once the concept is approved, we bring the design to life with modern precision and creativity." },
+    { icon: PenTool, title: "Insightful Strategy", description: "We start by deeply understanding your brand, goals, and audience to build a roadmap for success." },
+    { icon: Layers, title: "Creative Design", description: "Our team designs unique and compelling visual concepts that capture your brand's essence and engage your audience." },
+    { icon: Code, title: "Flawless Execution", description: "We bring your vision to life with precision, using modern technology to deliver a polished and powerful final product." },
   ];
 
   return (
@@ -27,7 +27,7 @@ export default function FeaturesSection() {
               <div className="w-[22cm] h-px bg-primary-foreground/50"></div>
             </div>
             <p className="mt-4 text-primary-foreground/80">
-              We create bold solutions that elevate your brand through impactful storytelling, dynamic design, cutting-edge technology, and strategic insights, captivating your audience.
+              We craft bold digital solutions that elevate your brand. Through impactful storytelling, dynamic design, and cutting-edge technology, we captivate your audience and drive results.
             </p> 
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
