@@ -27,7 +27,10 @@ import {
   Zap,
   ShieldCheck,
   ShoppingCart,
-  LucideIcon
+  LucideIcon,
+  Briefcase,
+  PenTool,
+  Search
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AnimatedSection, itemVariants } from '@/components/home-page';
@@ -101,6 +104,12 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
 
   const pathLength = useTransform(processScrollYProgress, [0.1, 0.8], [0, 1]);
 
+  const serviceFeatures = [
+    { icon: Briefcase, text: 'Development' },
+    { icon: PenTool, text: 'Design' },
+    { icon: Search, text: 'Marketing' },
+  ];
+
   return (
     <div className="bg-background">
       <Header />
@@ -108,23 +117,56 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
         {/* Hero Section */}
         <AnimatedSection ref={heroRef} className="pt-32 pb-20 md:pt-40 md:pb-24">
           <div className="container">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
-              <motion.div variants={itemVariants} className="text-left">
-                <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground">
-                  {title}
-                </h1>
-                <p className="mt-6 text-lg text-muted-foreground">
-                  {description}
-                </p>
-                <Button
-                  asChild
-                  size="lg"
-                  className="mt-8 rounded-full bg-foreground text-background hover:bg-foreground/80"
-                >
-                  <Link href="/contact">Get in touch</Link>
-                </Button>
-              </motion.div>
-              <motion.div variants={itemVariants} className="relative w-full h-80 md:h-96">
+            <div className="grid md:grid-cols-2 gap-8 items-center">
+              <div className="flex flex-col justify-between h-full">
+                <motion.div variants={itemVariants} className="text-left">
+                  <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground leading-tight">
+                    {title}
+                  </h1>
+                  <p className="mt-6 text-lg text-muted-foreground max-w-lg">
+                    {description}
+                  </p>
+                  <div className="mt-8 flex gap-4">
+                    <Button
+                      asChild
+                      size="lg"
+                      className="rounded-full bg-foreground text-background hover:bg-foreground/80 px-8"
+                    >
+                      <Link href="/contact">Get in Touch</Link>
+                    </Button>
+                    <Button
+                      asChild
+                      size="lg"
+                      variant="outline"
+                      className="rounded-full border-border hover:bg-secondary px-8"
+                    >
+                      <Link href="#features">Learn More</Link>
+                    </Button>
+                  </div>
+                </motion.div>
+                <motion.div variants={itemVariants} className="mt-12 border-t pt-6">
+                  <div className="grid grid-cols-3">
+                    {serviceFeatures.map((item, index) => {
+                      const Icon = item.icon;
+                      return (
+                        <div
+                          key={index}
+                          className={`flex flex-col items-center gap-2 ${
+                            index < serviceFeatures.length - 1 ? 'border-r' : ''
+                          }`}
+                        >
+                          <div className="p-2 border rounded-md inline-block">
+                            <Icon className="w-6 h-6 text-foreground" />
+                          </div>
+                          <span className="text-sm font-medium">{item.text}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </motion.div>
+              </div>
+
+              <motion.div variants={itemVariants} className="relative w-full h-80 md:h-[500px]">
                 <Image
                   src={image}
                   alt={title}
@@ -139,7 +181,7 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
         </AnimatedSection>
 
         {/* Features Section */}
-        <AnimatedSection className="py-20 md:py-32 bg-background">
+        <AnimatedSection id="features" className="py-20 md:py-32 bg-background">
           <div className="container">
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
               {features.map((feature, index) => {
