@@ -7,6 +7,7 @@ import { AsteriskIcon } from './icons';
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { itemVariants } from './home-page';
+import { ArrowRight } from 'lucide-react';
 
 export default function Footer() {
   const [year, setYear] = useState(new Date().getFullYear());
@@ -16,17 +17,17 @@ export default function Footer() {
   }, []);
 
   return (
-    <motion.footer 
-      className="bg-background text-foreground" 
-      initial="hidden" 
-      whileInView="visible" 
-      viewport={{ once: true, amount: 0.2 }} 
-      variants={{ 
-        visible: { transition: { staggerChildren: 0.2 } } 
+    <motion.footer
+      className="bg-background text-foreground"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
+      variants={{
+        visible: { transition: { staggerChildren: 0.2 } }
       }}
     >
       <div className="container">
-        
+
         <motion.div variants={itemVariants} className="grid md:grid-cols-2 gap-8 items-center py-12 md:py-16">
           <div className="text-center md:text-left">
             <h2 className="text-3xl font-bold tracking-tight">Interested in working together?</h2>
@@ -60,8 +61,11 @@ export default function Footer() {
         <hr className="border-border" />
 
         <motion.div variants={itemVariants} className="py-6 my-4">
-          <h1 className="text-7xl md:text-8xl lg:text-[5cm] font-bold text-center tracking-tighter">Origame</h1>
+          <h1 className="text-7xl md:text-8xl lg:text-[5cm] font-bold text-center tracking-tighter flex items-center justify-center gap-4">
+            Origame ➲
+          </h1>
         </motion.div>
+
 
         <hr className="border-border" />
 

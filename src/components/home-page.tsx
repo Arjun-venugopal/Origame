@@ -11,6 +11,7 @@ import ServicesSection from "./home/services-section";
 import FeaturesSection from "./home/features-section";
 import FaqSection from "./home/faq-section";
 import ContactSection from "./home/contact-section";
+import Up from "./up";
 
 const sectionVariants = {
   hidden: { opacity: 0, y: 50 },
@@ -78,6 +79,7 @@ export default function HomePage() {
         </AnimatedSection>
       </main>
       <Footer />
+      <Up />
     </div>
   );
 }
