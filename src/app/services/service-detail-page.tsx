@@ -7,7 +7,7 @@ import Footer from '@/components/footer';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { 
   ArrowRight, 
   Check, 
@@ -28,7 +28,8 @@ import {
   Zap,
   ShieldCheck,
   ShoppingCart,
-  LucideIcon
+  LucideIcon,
+  Route
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AnimatedSection, itemVariants } from '@/components/home-page';
@@ -91,6 +92,13 @@ interface ServiceDetailPageProps {
 
 export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
   const { title, subtitle, description, image, imageHint, features, process, cta } = service;
+  
+  const processRef = React.useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: processRef,
+    offset: ["start end", "end start"]
+  });
+  const pathLength = useTransform(scrollYProgress, [0, 0.8], [0, 1]);
 
   return (
     <div className="bg-background">
@@ -153,36 +161,60 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
         </AnimatedSection>
         
         {/* Process Section */}
-        <AnimatedSection className="py-20 md:py-32">
+        <AnimatedSection ref={processRef} className="py-20 md:py-32">
           <div className="container">
             <div className="text-center max-w-3xl mx-auto">
               <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl font-bold tracking-tight">Our Proven Process</motion.h2>
               <motion.p variants={itemVariants} className="mt-4 text-muted-foreground">We follow a structured, collaborative process to ensure exceptional results every time, turning complexity into clarity and vision into reality.</motion.p>
             </div>
 
-            <div className="mt-20 max-w-4xl mx-auto">
-              <div className="relative">
-                {/* The vertical line */}
-                <div className="absolute left-10 top-0 h-full w-0.5 bg-border -z-10" aria-hidden="true"></div>
-                
-                {process.map((step, index) => (
-                  <motion.div 
-                    key={step.step}
-                    variants={itemVariants}
-                    className="relative pl-24 pb-16"
-                  >
-                    <div className="absolute left-10 top-1 -translate-x-1/2">
-                      <div className="w-6 h-6 rounded-full bg-background border-2 border-primary flex items-center justify-center">
-                        <div className="w-3 h-3 rounded-full bg-primary"></div>
+            <div className="mt-20 max-w-5xl mx-auto">
+              <div className="relative grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-x-8 gap-y-12">
+                <div className="absolute top-0 md:left-1/2 w-full h-full -translate-x-1/2 hidden md:block">
+                  <svg width="2" height="100%" className="w-full h-full" preserveAspectRatio="none">
+                    <motion.path 
+                      d="M 1 0 V 1000"
+                      stroke="hsl(var(--border))"
+                      strokeWidth="2"
+                      strokeDasharray="8 8"
+                      fill="none"
+                      style={{ pathLength: pathLength }}
+                    />
+                  </svg>
+                </div>
+
+                {process.map((step, index) => {
+                  const isEven = index % 2 === 0;
+                  const cardVariants = {
+                    hidden: { opacity: 0, x: isEven ? -50 : 50 },
+                    visible: { opacity: 1, x: 0, transition: { duration: 0.5 } }
+                  };
+                  return (
+                    <React.Fragment key={step.step}>
+                      {isEven ? (
+                        <motion.div variants={cardVariants}>
+                          <ProcessCard step={step} alignment="right" />
+                        </motion.div>
+                      ) : <div className="hidden md:block"></div>}
+                      
+                      <div className="flex items-center justify-center relative">
+                         <div className="absolute w-0.5 h-16 bg-border -top-16 left-1/2 -translate-x-1/2 md:hidden"></div>
+                         <motion.div
+                           className="z-10"
+                           style={{ scale: useTransform(scrollYProgress, [index/process.length * 0.8, (index+1)/process.length * 0.8], [0, 1]) }}
+                         >
+                           <Milestone className="w-10 h-10 p-2 rounded-full bg-primary text-primary-foreground shadow-lg" />
+                         </motion.div>
                       </div>
-                    </div>
-                    <div className="relative">
-                        <p className="text-primary font-semibold mb-1">Step 0{step.step}</p>
-                        <h3 className="text-2xl font-bold mb-3">{step.title}</h3>
-                        <p className="text-muted-foreground">{step.description}</p>
-                    </div>
-                  </motion.div>
-                ))}
+
+                      {!isEven ? (
+                         <motion.div variants={cardVariants}>
+                           <ProcessCard step={step} alignment="left" />
+                         </motion.div>
+                      ) : <div className="hidden md:block"></div>}
+                    </React.Fragment>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -224,4 +256,19 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
       <Footer />
     </div>
   );
+}
+
+
+function ProcessCard({ step, alignment }: { step: ProcessStep, alignment: 'left' | 'right' }) {
+  return (
+    <Card className={`bg-background/80 backdrop-blur-sm border-border/50 hover:border-primary/50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 text-${alignment}`}>
+      <CardHeader>
+        <p className="text-primary font-semibold mb-1">Step 0{step.step}</p>
+        <CardTitle>{step.title}</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p className="text-muted-foreground">{step.description}</p>
+      </CardContent>
+    </Card>
+  )
 }
