@@ -14,8 +14,9 @@ import {
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Check, Facebook, Instagram, Twitter } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast"
+import Link from "next/link"
 
 const formSchema = z.object({
     name: z.string().min(2, "Name must be at least 2 characters."),
@@ -69,26 +70,26 @@ export default function ContactClientPage() {
                             <ul className="space-y-4">
                                 {features.map((feature, index) => (
                                     <li key={index} className="flex items-center gap-3">
-                                        <div className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center">
-                                            <Check className="w-4 h-4 text-white" />
+                                        <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center">
+                                            <Check className="w-4 h-4 text-primary" />
                                         </div>
-                                        <span className="text-gray-300">{feature.text}</span>
+                                        <span className="text-muted-foreground">{feature.text}</span>
                                     </li>
                                 ))}
                             </ul>
                             <div className="flex items-center gap-4 pt-4">
                                 <Link href="#">
-                                    <Button variant="outline" size="icon" className="bg-white/10 border-white/20 hover:bg-white/20 text-white rounded-lg">
+                                    <Button variant="outline" size="icon" className="bg-secondary border-transparent hover:bg-secondary/80 text-foreground rounded-lg">
                                         <Twitter className="w-5 h-5" />
                                     </Button>
                                 </Link>
                                 <Link href="#">
-                                    <Button variant="outline" size="icon" className="bg-white/10 border-white/20 hover:bg-white/20 text-white rounded-lg">
+                                    <Button variant="outline" size="icon" className="bg-secondary border-transparent hover:bg-secondary/80 text-foreground rounded-lg">
                                         <Facebook className="w-5 h-5" />
                                     </Button>
                                 </Link>
                                 <Link href="#">
-                                    <Button variant="outline" size="icon" className="bg-white/10 border-white/20 hover:bg-white/20 text-white rounded-lg">
+                                    <Button variant="outline" size="icon" className="bg-secondary border-transparent hover:bg-secondary/80 text-foreground rounded-lg">
                                         <Instagram className="w-5 h-5" />
                                     </Button>
                                 </Link>
