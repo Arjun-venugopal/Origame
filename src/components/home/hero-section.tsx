@@ -70,7 +70,7 @@ export default function HeroSection() {
             <h1 className="text-4xl sm:text-6xl md:text-[1.6cm] lg:text-[1.7cm] font-instrument-sans font-bold tracking-tighter text-foreground leading-tight">
               Crafting your fantasies
               with a twist of<br />
-              <span className="text-primary font-pattaya text-6xl sm:text-7xl md:text-[2cm] lg:text-8xl inline-block  lg:ml-[5.2cm]">
+              <span className="text-primary font-pattaya text-6xl sm:text-7xl md:text-[2cm] lg:text-[2.5cm] inline-block  lg:ml-[5.2cm]">
                 #creativity
               </span>
             </h1>
@@ -112,7 +112,7 @@ export default function HeroSection() {
             quality={100}
             width={1200}
             height={600}
-            className="rounded-lg shadow-lg w-full h-[6cm] md:h-[10cm] object-cover aspect-[2/1]"
+            className="rounded-lg shadow-lg w-full h-[6cm] md:h-[8cm] object-cover aspect-[2/1]"
           />
           <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 bg-background/50 backdrop-blur-sm p-3 sm:p-4 rounded-md text-foreground">
             <div className="flex items-center">
