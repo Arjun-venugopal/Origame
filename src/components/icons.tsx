@@ -1,7 +1,7 @@
 
-import * as React from 'react';
+import React from 'react';
 
-export const OrigameIcon = React.forwardRef<SVGSVGElement, React.SVGProps<SVGSVGElement>>(
+export const OrigamiBirdIcon = React.forwardRef<SVGSVGElement, React.SVGProps<SVGSVGElement>>(
   (props, ref) => (
     <svg
       ref={ref}
@@ -12,48 +12,47 @@ export const OrigameIcon = React.forwardRef<SVGSVGElement, React.SVGProps<SVGSVG
       <g>
         <path
           data-shape="blue-wing"
-          d="M 50 48 L 59 30 L 78 45 L 50 58 Z"
-          fill="hsl(var(--primary))"
-          opacity="0.9"
+          d="M 40 40 L 80 20 L 70 50 Z"
+          fill="hsl(207 97% 49%)"
         />
         <path
           data-shape="black-base"
-          d="M 50 48 L 29 42 L 50 58 Z"
+          d="M 40 40 L 70 50 L 50 80 L 20 70 Z"
           fill="hsl(var(--foreground))"
         />
         <path
           data-shape="outline"
-          d="M 29 42 L 38 38 L 50 48 L 78 45 L 50 58 L 54 85 L 68 60 M 50 48 L 29 42"
+          d="M 20 70 L 40 40 L 80 20 L 70 50 L 50 80 Z"
           stroke="hsl(var(--foreground))"
-          strokeWidth="2"
-          strokeLinecap="round"
+          strokeWidth="3"
           strokeLinejoin="round"
+          strokeLinecap="round"
           fill="none"
         />
       </g>
     </svg>
   )
 );
-OrigameIcon.displayName = 'OrigameIcon';
+OrigamiBirdIcon.displayName = 'OrigamiBirdIcon';
+
 
 export const AsteriskIcon = React.forwardRef<SVGSVGElement, React.SVGProps<SVGSVGElement>>(
-  (props, ref) => (
-    <svg
-      ref={ref}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      xmlns="http://www.w3.org/2000/svg"
-      {...props}
-    >
-      <path d="M12 2v20" />
-      <path d="M4.22 4.22l15.56 15.56" />
-      <path d="M2 12h20" />
-      <path d="M19.78 4.22L4.22 19.78" />
-    </svg>
-  )
-);
+    (props, ref) => (
+      <svg
+        ref={ref}
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        {...props}
+      >
+        <path
+          d="M12 2V22M22 12H2M19.07 4.93L4.93 19.07M19.07 19.07L4.93 4.93"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    )
+  );
 AsteriskIcon.displayName = 'AsteriskIcon';

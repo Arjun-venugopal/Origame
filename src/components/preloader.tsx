@@ -2,7 +2,7 @@
 "use client";
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
-import { OrigameIcon } from '@/components/icons';
+import { OrigamiBirdIcon } from '@/components/icons';
 
 interface PreloaderProps {
   onComplete: () => void;
@@ -90,7 +90,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
   return (
     <div ref={preloaderRef} className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background">
       <div className="relative z-10 flex flex-col items-center">
-        <OrigameIcon ref={iconRef} className="w-32 h-32 text-primary mb-4" />
+        <OrigamiBirdIcon ref={iconRef} className="w-32 h-32 text-primary mb-4" />
         <div ref={textRef} className="flex text-2xl font-semibold text-foreground tracking-wider">
           {'Origame.in'.split('').map((char, index) => (
             <span key={index} className="inline-block">
