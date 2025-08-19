@@ -41,7 +41,8 @@ export default function ContactClientPage() {
     })
 
     function onSubmit(values: z.infer<typeof formSchema>) {
-        console.log(values)
+        // The form data is no longer logged to the console.
+        // In a real application, you would send this data to a server.
         toast({
             title: "Message Sent!",
             description: "Thanks for reaching out. We'll get back to you soon.",
@@ -79,17 +80,17 @@ export default function ContactClientPage() {
                             </ul>
                             <div className="flex items-center gap-4 pt-4">
                                 <Link href="#">
-                                    <Button variant="outline" size="icon" className="bg-secondary border-transparent hover:bg-secondary/80 text-foreground rounded-lg">
+                                    <Button variant="outline" size="icon" className="bg-secondary border-transparent hover:bg-primary/50 text-foreground rounded-lg">
                                         <Twitter className="w-5 h-5" />
                                     </Button>
                                 </Link>
                                 <Link href="#">
-                                    <Button variant="outline" size="icon" className="bg-secondary border-transparent hover:bg-secondary/80 text-foreground rounded-lg">
+                                    <Button variant="outline" size="icon" className="bg-secondary border-transparent hover:bg-primary/50 text-foreground rounded-lg">
                                         <Facebook className="w-5 h-5" />
                                     </Button>
                                 </Link>
                                 <Link href="#">
-                                    <Button variant="outline" size="icon" className="bg-secondary border-transparent hover:bg-secondary/80 text-foreground rounded-lg">
+                                    <Button variant="outline" size="icon" className="bg-secondary border-transparent hover:bg-primary/50 text-foreground rounded-lg">
                                         <Instagram className="w-5 h-5" />
                                     </Button>
                                 </Link>
@@ -97,7 +98,7 @@ export default function ContactClientPage() {
                         </div>
                     </div>
 
-                    <div>
+                    <div className="border p-6 rounded-lg shadow-md">
                         <Form {...form}>
                             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                                 <div className="grid sm:grid-cols-2 gap-6">
