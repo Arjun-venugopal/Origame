@@ -35,29 +35,30 @@ const webDevService = {
     {
       step: 1,
       title: 'Technical Discovery',
-      description: 'Defining the project architecture, tech stack, and scope.',
+      description: 'We begin by defining the project architecture, selecting the right tech stack, and outlining the full scope of work. This phase ensures alignment on requirements, scalability, security, and performance benchmarks before development begins.',
     },
     {
       step: 2,
       title: 'Agile Development Sprints',
-      description: 'Iterative development cycles with regular demos and feedback sessions.',
+      description: 'Using Agile methodology, we work in focused development sprints with regular stand-ups, demos, and feedback loops. This iterative process ensures flexibility, faster delivery, and continuous improvement at every stage.',
     },
     {
       step: 3,
       title: 'Rigorous Quality Assurance',
-      description: 'Comprehensive testing across devices and browsers to ensure perfection.',
+      description: 'Our QA team conducts end-to-end testing—including functionality, usability, performance, security, and cross-device/browser compatibility—to guarantee a flawless and reliable user experience before launch.',
     },
     {
       step: 4,
       title: 'Seamless Deployment',
-      description: 'A smooth and carefully planned launch of your website or application.',
+      description: 'We manage a smooth, risk-free deployment of your website or application. From server setup and CI/CD pipelines to database migrations and DNS configurations, we ensure everything is production-ready with zero downtime.',
     },
     {
       step: 5,
       title: 'Ongoing Support & Maintenance',
-      description: 'Reliable support and updates to keep your digital assets running smoothly.',
+      description: 'After launch, we provide continuous monitoring, updates, bug fixes, and feature enhancements. Our proactive maintenance ensures your digital assets remain secure, up-to-date, and optimized for long-term growth.',
     }
   ],
+  
   cta: {
     title: 'Have a Project in Mind?',
     description: "Let's discuss your requirements and how our development expertise can bring your vision to life.",

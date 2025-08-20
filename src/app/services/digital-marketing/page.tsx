@@ -35,29 +35,30 @@ const marketingService = {
     {
       step: 1,
       title: 'Audit & Analysis',
-      description: 'We start by analyzing your current digital footprint and identifying opportunities.',
+      description: 'We begin by conducting a deep dive into your current digital footprint—reviewing your website, social channels, content, SEO, paid media, and competitors. This allows us to uncover gaps, strengths, and hidden opportunities that set the foundation for growth.',
     },
     {
       step: 2,
       title: 'Strategy & Goal Setting',
-      description: 'Developing a custom marketing roadmap with clear, measurable KPIs.',
+      description: 'We collaborate with you to define clear objectives and KPIs. Using data-driven insights, we design a tailored marketing roadmap that aligns with your business goals, target audience, and industry trends—ensuring every move has purpose and direction.',
     },
     {
       step: 3,
       title: 'Campaign Execution',
-      description: 'Launching and managing multi-channel campaigns tailored to your audience.',
+      description: 'Our team brings the strategy to life by launching and managing multi-channel campaigns across SEO, social media, paid ads, email marketing, and content. Each campaign is optimized for reach, engagement, and conversion—crafted to resonate with your audience.',
     },
     {
       step: 4,
       title: 'Performance Tracking',
-      description: 'Continuously monitoring campaign performance and providing transparent reports.',
+      description: 'We continuously track performance using advanced analytics and reporting tools. From engagement metrics to conversion rates, we provide clear, transparent insights so you can see exactly how your campaigns are performing in real time.',
     },
     {
       step: 5,
       title: 'Optimization & Scaling',
-      description: 'Refining strategies based on data to maximize ROI and scale your success.',
+      description: 'With data as our guide, we refine strategies to boost performance, reduce wasted spend, and maximize ROI. Once proven, we scale winning campaigns to reach wider audiences and drive sustainable long-term growth.',
     }
   ],
+  
   cta: {
       title: 'Ready to Dominate the Digital Space?',
       description: 'Let\'s talk about how our digital marketing expertise can help you achieve your business goals and outperform the competition.',

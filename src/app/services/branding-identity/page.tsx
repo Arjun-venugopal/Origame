@@ -35,29 +35,39 @@ const brandingService = {
     {
       step: 1,
       title: 'Immersion & Discovery',
-      description: 'We dive deep into your world—your vision, market, and audience.',
+      description: 'We dive deep into your world—understanding your vision, mission, audience, competitors, and market trends. This phase helps us uncover insights and opportunities that shape the foundation of your brand.',
     },
     {
       step: 2,
       title: 'Strategy & Naming',
-      description: 'Defining the core strategy and crafting the perfect name for your brand.',
+      description: 'We define the strategic direction of your brand—its positioning, purpose, and personality. Alongside, we brainstorm and refine naming options to create a name that is memorable, relevant, and aligned with your identity.',
     },
     {
       step: 3,
       title: 'Visual Identity Creation',
-      description: 'Designing the logo, color palette, typography, and overall visual language.',
+      description: 'We bring your brand to life visually—designing a distinctive logo, establishing a color palette, choosing typography, and developing a cohesive visual system that resonates with your audience across all touchpoints.',
     },
     {
       step: 4,
       title: 'Messaging & Storytelling',
-      description: 'Crafting the brand voice, tagline, and core messaging pillars.',
+      description: 'We craft your unique voice and narrative—developing a compelling tagline, messaging pillars, and storytelling framework that captures your essence and emotionally connects with your audience.',
     },
     {
       step: 5,
       title: 'Guideline & Asset Delivery',
-      description: 'Delivering a comprehensive brand book and all necessary assets.',
+      description: 'We compile everything into a clear, actionable brand book. You’ll receive logo files, templates, design assets, and usage guidelines to ensure consistency and scalability of your brand across platforms.',
+    },
+    {
+      step: 6,
+      title: 'Launch & Activation',
+      description: 'We help you roll out your brand seamlessly—whether through digital platforms, marketing campaigns, or product packaging—ensuring your new identity makes a strong and lasting first impression.',
+    },
+    {
+      step: 7,
+      title: 'Ongoing Support',
+      description: 'A brand evolves with time. We offer continuous support, consulting, and updates to ensure your brand stays relevant, adaptive, and aligned with your long-term goals.',
     }
-  ],
+  ],  
   cta: {
       title: 'Ready to Define Your Legacy?',
       description: "Let's collaborate to build a brand that not only looks good but feels right and performs even better.",

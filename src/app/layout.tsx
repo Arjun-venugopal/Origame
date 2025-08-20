@@ -16,7 +16,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <title>Origame Reimagined</title>
+        <title>Origame</title>
         <meta name="description" content="Crafting Digital Experiences with Precision and Flair." />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -27,7 +27,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased bg-background text-foreground">
           <Preloader onComplete={() => setIsLoaded(true)} />
-          <div className={isLoaded ? 'opacity-100 transition-opacity duration-500' : 'opacity-0'}>
+          <div className={isLoaded ? 'opacity-100 transition-opacity duration-200' : 'opacity-0'}>
             {children}
           </div>
         <Toaster />
