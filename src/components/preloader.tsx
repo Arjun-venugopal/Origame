@@ -29,20 +29,20 @@ export default function Preloader({ onComplete }: PreloaderProps) {
       .to(letters, {
         autoAlpha: 1,
         stagger: 0.05,
-        duration: 0.5,
+        duration: 0.4,
         ease: 'power3.out',
-        delay: 0.5
+        delay: 0.3
       })
       .to(letters, {
-        delay: 0.8,
+        delay: 0.5,
         autoAlpha: 0,
         stagger: 0.05,
-        duration: 0.4,
+        duration: 0.3,
         ease: 'power3.in'
       })
       .to(preloaderRef.current, {
         autoAlpha: 0,
-        duration: 0.8,
+        duration: 0.4,
         ease: 'power2.inOut'
       }, "-=0.2");
 
@@ -51,8 +51,8 @@ export default function Preloader({ onComplete }: PreloaderProps) {
   return (
     <div ref={preloaderRef} className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background pointer-events-none">
       <div className="relative z-10 flex flex-col items-center">
-        <div ref={textRef} className="flex text-2xl font-semibold text-foreground tracking-wider">
-          {'Origame.in'.split('').map((char, index) => (
+        <div ref={textRef} className="flex text-4xl font-pattaya text-primary font-bold text-foreground tracking-wider">
+          {'Origame'.split('').map((char, index) => (
             <span key={index} className="inline-block">
               {char === ' ' ? '\u00A0' : char}
             </span>
