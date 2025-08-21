@@ -5,7 +5,7 @@ const uxuiService = {
   title: 'UX/UI Design Excellence',
   subtitle: 'Crafting Digital Experiences That Convert',
   description: 'Transform your digital presence with our award-winning UX/UI design services. We create stunning, user-centric interfaces that not only captivate your audience but drive meaningful engagement and business results. From initial concept to final implementation, we ensure every pixel serves a purpose.',
-  image: "/images/ui-ux.avif",
+  image: "/images/UX-UI.avif",
   imageHint: 'ux ui',
 
   features: [

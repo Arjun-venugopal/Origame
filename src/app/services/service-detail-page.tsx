@@ -219,7 +219,7 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
                 </Button>
                 <div className="mt-12 rounded-2xl overflow-hidden aspect-video">
                   <Image 
-                    src="/images/process.avif" 
+                    src="/images/Process.avif" 
                     alt="Process overview"
                     data-ai-hint="team meeting"
                     width={1332}

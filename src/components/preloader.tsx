@@ -14,7 +14,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
   useEffect(() => {
     const tl = gsap.timeline({
       onComplete: () => {
-        setTimeout(onComplete, 300);
+        setTimeout(onComplete, 200);
       },
     });
 

@@ -78,7 +78,7 @@ export default function ContactClientPage() {
                             </ul>
                             <div className="flex items-center gap-4 pt-4">
                                 <Link href="#">
-                                    <Button variant="outline" size="icon" className="bg-secondary border-transparent hover:bg-primary/50 text-foreground rounded-lg">
+                                    <Button variant="outline" size="icon" className="bg-secondary border-transparent hover:bg-primary/70 text-foreground rounded-lg">
                                         <Twitter className="w-5 h-5" />
                                     </Button>
                                 </Link>
