@@ -87,7 +87,7 @@ export default function ContactClientPage() {
                                         <Facebook className="w-5 h-5" />
                                     </Button>
                                 </Link>
-                                <Link href="#">
+                                <Link href="https://www.instagram.com/origame.in/?igsh=dmpuMHhxOTlnbzE%3D#">
                                     <Button variant="outline" size="icon" className="bg-secondary border-transparent hover:bg-primary/50 text-foreground rounded-lg">
                                         <Instagram className="w-5 h-5" />
                                     </Button>
