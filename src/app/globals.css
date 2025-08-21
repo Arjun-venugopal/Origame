@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 body {
-  font-family: 'Poppins', sans-serif,' Instrument-Sans','Pattaya';
+  font-family: 'Poppins', sans-serif,' Instrument-Sans','Pattaya','Outfit';
 }
 
 @layer base {
