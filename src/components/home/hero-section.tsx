@@ -106,12 +106,12 @@ export default function HeroSection() {
           className="mt-16 relative"
         >
           <Image
-            src="https://images.unsplash.com/photo-1636709133279-f4529ad96089?q=80&w=687"
+            src="/images/Hero.png"
             alt="Lithodeme Residence"
             quality={100}
             width={1200}
             height={600}
-            className="rounded-lg shadow-lg w-full h-[6cm] md:h-[8cm] object-cover aspect-[2/1]"
+            className="rounded-lg shadow-lg w-full h-[6cm] lg:h-[12cm] object-cover aspect-[2/1]"
           />
           <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 bg-background/50 backdrop-blur-sm p-3 sm:p-4 rounded-md text-foreground">
             <div className="flex items-center">

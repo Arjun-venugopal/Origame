@@ -3,6 +3,7 @@
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { itemVariants } from '../home-page';
 
@@ -15,7 +16,13 @@ export default function ContactSection() {
             className="absolute inset-0 w-full h-full bg-background/5"
             style={{ zIndex: 1 }}
           />
-          
+          <Image
+            src="https://images.unsplash.com/photo-1579548122080-c35fd6820ecb?q=80&w=1170"
+            alt="Abstract background"
+            fill
+            className="inset-0 object-cover"
+          />
+
           <div className="relative z-10">
             <h2 className="text-3xl font-bold text-background">
               Ready to Fold Your Ideas into Reality?
@@ -25,7 +32,7 @@ export default function ContactSection() {
             </p>
             <Link href="/contact">
               <Button variant="secondary" size="lg" className="mt-8 bg-background text-foreground hover:bg-background/90">
-                Get in Touch <ArrowRight className="ml-2"/>
+                Get in Touch <ArrowRight className="ml-2" />
               </Button>
             </Link>
           </div>
