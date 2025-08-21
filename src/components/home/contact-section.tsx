@@ -8,7 +8,7 @@ import { itemVariants } from '../home-page';
 
 export default function ContactSection() {
   return (
-    <section id="contact" className="py-20 md:py-32">
+    <section id="contact" className="py-24 md:py-34">
       <div className="container">
         <motion.div variants={itemVariants} className="relative bg-foreground rounded-lg shadow-2xl p-8 sm:p-12 text-center overflow-hidden">
           <div

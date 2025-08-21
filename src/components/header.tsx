@@ -56,12 +56,11 @@ export default function Header() {
   const navLinks = [
     { title: 'Home', href: '/' },
     { title: 'About', href: '/#about' },
-    { title: 'Contact', href: '/contact' },
   ];
 
   return (
     <div className="fixed top-4 left-0 right-0 z-50 px-4">
-      <header className="container mx-auto bg-background/70 border border-border/50 backdrop-blur-lg rounded-full shadow-sm text-foreground">
+      <header className="container mx-auto bg-background/50  backdrop-blur-lg rounded-full shadow-sm text-foreground">
         <div className="flex justify-between items-center h-16">
 
           <div className="flex items-center gap-4">
@@ -175,7 +174,7 @@ const ListItem = React.forwardRef<
           href={href!}
           ref={ref}
           className={cn(
-            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
+            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-primary/20  focus:bg-accent/20",
             className
           )}
           {...props}

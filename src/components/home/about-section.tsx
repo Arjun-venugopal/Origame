@@ -10,11 +10,11 @@ import { itemVariants } from '../home-page';
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-10 md:py-24 bg-background">
+    <section id="about" className="py-20 md:py-34 bg-background">
       <div className="container">
         <motion.p variants={itemVariants} className="text-center md:text-left mb-2 md:mb-0 text-sm text-muted-foreground ">Origame</motion.p>
         <div className="text-center md:text-left lg:ml-[10cm] xl:ml-[16cm] mx-auto">
-          <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl  xl:text-5xl font-bold tracking-tight leading-tight">
+          <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl text-Outfit xl:text-5xl font-bold tracking-tight leading-tight">
             We Fold Vision into Reality.
           </motion.h2>
           <motion.p variants={itemVariants} className="mt-6 md:text-[.4cm] text-muted-foreground max-w-3xl">

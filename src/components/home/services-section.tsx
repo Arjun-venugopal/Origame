@@ -36,7 +36,7 @@ export default function ServicesSection() {
   ];
 
   return (
-    <section id="services" className="py-20 md:py-20 bg-background">
+    <section id="services" className="py-20 md:py-34 bg-background">
       <div className="container px-4">
         <motion.div variants={itemVariants} className="flex justify-between items-center mb-12">
             <div className='flex flex-col gap-2'>

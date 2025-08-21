@@ -61,11 +61,10 @@ export default function Footer() {
         <hr className="border-border" />
 
         <motion.div variants={itemVariants} className="py-6 my-4">
-          <h1 className="text-7xl md:text-8xl lg:text-[5cm] font-bold text-center tracking-tighter flex items-center justify-center gap-4">
+          <h1 className="text-6xl md:text-8xl lg:text-[5cm] font-bold text-center tracking-tighter flex items-center justify-center gap-4">
             Origame ➲
           </h1>
         </motion.div>
-
 
         <hr className="border-border" />
 

@@ -202,7 +202,7 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
         </AnimatedSection>
 
         {/* Process Section */}
-        <AnimatedSection className="py-20 md:py-32 bg-bla text-white">
+        <AnimatedSection className="py-20 md:py-32 bg-primary/15 text-white">
           <div className="container">
             <div className="grid lg:grid-cols-2 gap-16 items-start">
               {/* Left Column */}
@@ -230,7 +230,7 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
               </motion.div>
 
               {/* Right Column */}
-              <motion.div variants={itemVariants} className="relative lg:mt-[7cm]">
+              <motion.div variants={itemVariants} className="relative lg:mt-[8cm]">
                 <div className="absolute left-4 top-4 h-full w-px bg-gray-700 border-l border-dashed border-gray-600" aria-hidden="true"></div>
                 <div className="space-y-16 ">
                   {process.map((step, index) => {
@@ -244,7 +244,7 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
                         </div>
                         <div className=" border border-gray-700/80 rounded-2xl p-6 w-full backdrop-blur-sm">
                           <p className="text-sm font-semibold text-primary mb-1">STEP {String(step.step).padStart(2, '0')}</p>
-                          <h3 className="text-xl font-bold text-primary">{step.title}</h3>
+                          <h3 className="text-xl font-bold text-black">{step.title}</h3>
                           <p className="mt-2 text-muted-foreground">{step.description}</p>
                         </div>
                       </div>
