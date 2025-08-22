@@ -10,12 +10,12 @@ export default function NotFound() {
   return (
     <div className="bg-background">
       <Header />
-      <main className="flex flex-col items-center justify-center min-h-[calc(100vh-128px)] bg-background text-foreground text-center px-4 py-16">
+      <main className="flex flex-col items-center justify-center min-h-[calc(100vh-128px)] bg-background text-foreground text-center px-4 py-32">
         <div className="max-w-lg">
           <div className="relative w-full h-64 mb-8">
             <Image
-              src="https://images.unsplash.com/photo-1594322436404-5a0526db4d13?q=80&w=1129"
-              alt="404 Not Found illustration"
+              src="/"
+              alt="404 Not Found "
               data-ai-hint="lost robot"
               layout="fill"
               objectFit="contain"

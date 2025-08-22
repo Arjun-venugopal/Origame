@@ -1,3 +1,4 @@
+
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
@@ -6,6 +7,9 @@ const nextConfig: NextConfig = {
   },
   eslint: {
     ignoreDuringBuilds: true,
+  },
+  devIndicators: {
+    buildActivity: false,
   },
   images: {
     remotePatterns: [
@@ -21,7 +25,6 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
-      
       {
         protocol: 'https',
         hostname: 'unsplash.com',
