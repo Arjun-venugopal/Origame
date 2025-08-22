@@ -50,21 +50,12 @@ export default function NotFound() {
     <div className="bg-background">
       <Header />
       <motion.main
-        className="flex flex-col items-center justify-center min-h-[calc(100vh-192px)] bg-background text-foreground text-center px-4 py-16"
+        className="flex flex-col items-center justify-center min-h-[calc(100vh-192px)] bg-background text-foreground text-center px-4 py-16 lg:py-[6cm]"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
       >
-        <motion.div variants={itemVariants} className="relative w-64 h-64 md:w-80 md:h-80 mb-8">
-          <Image
-            src="https://placehold.co/400x400.png"
-            alt="Lost astronaut"
-            data-ai-hint="lost astronaut"
-            layout="fill"
-            objectFit="contain"
-            className="rounded-lg"
-          />
-        </motion.div>
+        
 
         <div className="flex justify-center text-8xl md:text-9xl font-bold text-primary tracking-tighter -mt-8 mb-4">
           {'404'.split('').map((char, i) => (

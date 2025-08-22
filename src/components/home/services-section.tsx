@@ -48,7 +48,7 @@ export default function ServicesSection() {
         <div className="grid lg:grid-cols-2 gap-12 items-start">
             <motion.div variants={itemVariants}>
                 <div className="relative w-full h-[300px] md:h-[500px] rounded-3xl overflow-hidden">
-                    <Image src="/images/Service.avif" 
+                    <Image src="/images/service.avif" 
                     alt="Team collaboration" 
                     data-ai-hint="team collaboration" 
                     fill 
