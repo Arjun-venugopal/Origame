@@ -34,9 +34,11 @@ export default function Footer() {
             <p className="text-muted-foreground mt-2">We're excited to hear about your vision and explore how we can bring it to life together.</p>
           </div>
           <div className="flex justify-center md:justify-end">
+            <Link href="/contact">
             <Button size="lg" className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg">
               Let's Work Together
             </Button>
+            </Link>
           </div>
         </motion.div>
 
