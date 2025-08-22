@@ -1,5 +1,5 @@
 
-"use client"; 
+"use client";
 
 import { useState } from 'react';
 import Link from 'next/link';
@@ -21,7 +21,7 @@ import {
   navigationMenuTriggerStyle,
 } from "./ui/navigation-menu";
 import React from 'react';
-import { cn } from '@/lib/utils'; 
+import { cn } from '@/lib/utils';
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -73,13 +73,16 @@ export default function Header() {
             <NavigationMenuList>
               {navLinks.map((link) => (
                 <NavigationMenuItem key={link.title}>
-                  <Link href={link.href} passHref>
-                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                      {link.title}
+                  <Link href={link.href} passHref legacyBehavior>
+                    <NavigationMenuLink asChild>
+                      <a className={navigationMenuTriggerStyle()}>
+                        {link.title}
+                      </a>
                     </NavigationMenuLink>
                   </Link>
                 </NavigationMenuItem>
               ))}
+
               <NavigationMenuItem>
                 <NavigationMenuTrigger>Services</NavigationMenuTrigger>
                 <NavigationMenuContent>
@@ -104,11 +107,11 @@ export default function Header() {
           </NavigationMenu>
 
           <div className="flex items-center gap-4">
-             <Button asChild className="hidden md:flex rounded-full bg-foreground text-background hover:bg-foreground/90 font-semibold h-10 px-6">
-                <Link href="/contact">Get in touch</Link>
+            <Button asChild className="hidden md:flex rounded-full bg-foreground text-background hover:bg-foreground/90 font-semibold h-10 px-6">
+              <Link href="/contact">Get in touch</Link>
             </Button>
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-              
+
               <SheetTrigger asChild className="md:hidden">
                 <Button variant="ghost" size="icon">
                   <Menu className="w-8 h-8" />
@@ -120,39 +123,39 @@ export default function Header() {
                 side="left"
                 className="bg-primary text-primary-foreground p-0 flex flex-col w-full h-full"
               >
-                  <div className="flex justify-between items-center p-6 border-b border-primary-foreground/20">
-                    <SheetClose asChild>
-                      <Button variant="secondary" size="icon" className="rounded-full bg-primary-foreground text-primary hover:bg-primary-foreground/90 w-12 h-12">
-                        <X className="w-6 h-6" />
-                        <span className="sr-only">Close menu</span>
-                      </Button>
-                    </SheetClose>
-                    <Button asChild className="rounded-full bg-foreground text-background hover:bg-foreground/90 font-semibold h-12 px-6">
-                      <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>Contact</Link>
+                <div className="flex justify-between items-center p-6 border-b border-primary-foreground/20">
+                  <SheetClose asChild>
+                    <Button variant="secondary" size="icon" className="rounded-full bg-primary-foreground text-primary hover:bg-primary-foreground/90 w-12 h-12">
+                      <X className="w-6 h-6" />
+                      <span className="sr-only">Close menu</span>
                     </Button>
-                  </div>
+                  </SheetClose>
+                  <Button asChild className="rounded-full bg-foreground text-background hover:bg-foreground/90 font-semibold h-12 px-6">
+                    <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>Contact</Link>
+                  </Button>
+                </div>
 
-                  <div className="flex-1 flex flex-col justify-center">
-                      <nav className="flex flex-col">
-                      {[...navLinks, {title: "Services", href: "/#services"}].map((link, index) => (
-                          <Link
-                          key={link.title}
-                          href={link.href}
-                          onClick={() => setMobileMenuOpen(false)}
-                          className="flex items-center gap-6 px-6 py-5 text-3xl font-medium transition-colors hover:bg-primary-foreground/10 border-b border-primary-foreground/20"
-                          >
-                          <span className="text-lg text-primary-foreground/50 w-6 text-right">0{index + 1}</span>
-                          {link.title}
-                          </Link>
-                      ))}
-                      </nav>
-                  </div>
+                <div className="flex-1 flex flex-col justify-center">
+                  <nav className="flex flex-col">
+                    {[...navLinks, { title: "Services", href: "/#services" }].map((link, index) => (
+                      <Link
+                        key={link.title}
+                        href={link.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex items-center gap-6 px-6 py-5 text-3xl font-medium transition-colors hover:bg-primary-foreground/10 border-b border-primary-foreground/20"
+                      >
+                        <span className="text-lg text-primary-foreground/50 w-6 text-right">0{index + 1}</span>
+                        {link.title}
+                      </Link>
+                    ))}
+                  </nav>
+                </div>
 
-                  <div className="grid grid-cols-3 items-center p-4 border-t border-primary-foreground/20">
-                      <Link href="#" className="flex justify-center p-4 hover:bg-primary-foreground/10 rounded-lg transition-colors border-r border-primary-foreground/20"><Twitter className="w-6 h-6" /></Link>
-                      <Link href="#" className="flex justify-center p-4 hover:bg-primary-foreground/10 rounded-lg transition-colors border-r border-primary-foreground/20"><Instagram className="w-6 h-6" /></Link>
-                      <Link href="#" className="flex justify-center p-4 hover:bg-primary-foreground/10 rounded-lg transition-colors"><Linkedin className="w-6 h-6" /></Link>
-                  </div>
+                <div className="grid grid-cols-3 items-center p-4 border-t border-primary-foreground/20">
+                  <Link href="#" className="flex justify-center p-4 hover:bg-primary-foreground/10 rounded-lg transition-colors border-r border-primary-foreground/20"><Twitter className="w-6 h-6" /></Link>
+                  <Link href="#" className="flex justify-center p-4 hover:bg-primary-foreground/10 rounded-lg transition-colors border-r border-primary-foreground/20"><Instagram className="w-6 h-6" /></Link>
+                  <Link href="#" className="flex justify-center p-4 hover:bg-primary-foreground/10 rounded-lg transition-colors"><Linkedin className="w-6 h-6" /></Link>
+                </div>
 
               </SheetContent>
             </Sheet>
@@ -181,13 +184,13 @@ const ListItem = React.forwardRef<
         >
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-               <Icon className="h-6 w-6" />
+              <Icon className="h-6 w-6" />
             </div>
             <div className="flex flex-col">
-                <div className="text-sm font-medium leading-none">{title}</div>
-                 <p className="line-clamp-2 text-sm leading-snug text-muted-foreground mt-1">
-                    {children}
-                </p>
+              <div className="text-sm font-medium leading-none">{title}</div>
+              <p className="line-clamp-2 text-sm leading-snug text-muted-foreground mt-1">
+                {children}
+              </p>
             </div>
           </div>
         </Link>
