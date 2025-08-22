@@ -73,7 +73,7 @@ export default function Header() {
             <NavigationMenuList>
               {navLinks.map((link) => (
                 <NavigationMenuItem key={link.title}>
-                  <Link href={link.href} legacyBehavior passHref>
+                  <Link href={link.href} passHref>
                     <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                       {link.title}
                     </NavigationMenuLink>
